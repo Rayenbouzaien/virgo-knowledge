@@ -1,0 +1,79 @@
+# Virgo — Project Map
+
+> Central knowledge graph for the Virgo GitHub Mastery project. This note is both a navigable map and a seed for Obsidian's Graph View.
+
+## Core graph
+
+```mermaid
+flowchart TD
+    V["Virgo — GitHub Mastery"] --> H["Dashboard"]
+    V --> R["12-Week Roadmap"]
+    V --> D["GitHub Domain Map"]
+    V --> O["Repository Operations"]
+    V --> A["Automation & CI/CD"]
+    V --> S["Security Baseline"]
+    V --> L["Official Resources"]
+    V --> T["Reusable Templates"]
+    V --> W["GitHub Repository Auditor"]
+
+    H --> R
+    H --> D
+    H --> O
+    H --> A
+    H --> S
+    H --> W
+
+    R --> D
+    R --> O
+    R --> A
+    R --> S
+    R --> L
+
+    D --> O
+    D --> A
+    D --> S
+    D --> L
+
+    O --> T
+    O --> W
+    A --> W
+    S --> A
+    L --> R
+```
+
+## Navigate the knowledge graph
+
+### Project entry point
+- [[00 - Home/Dashboard|Dashboard]]
+
+### Learning and planning
+- [[01 - Roadmap/12-Week Roadmap|12-Week Roadmap]]
+- [[02 - GitHub Domains/Domain Map|GitHub Domain Map]]
+- [[06 - Learning/Official Resources|Official Resources]]
+
+### Engineering practice
+- [[03 - Repository Operations/Repository Audit|Repository Audit]]
+- [[04 - Automation and CI-CD/Workflow Catalogue|Workflow Catalogue]]
+- [[05 - Security/Security Baseline|Security Baseline]]
+
+### Reusable assets and implementation
+- [[07 - Templates/Repository README Template|Repository README Template]]
+- [[08 - Work Items/GitHub Repository Auditor|GitHub Repository Auditor]]
+
+## How to read this map
+
+1. Start at the Dashboard.
+2. Use the Roadmap to determine the current learning milestone.
+3. Use the Domain Map to understand how GitHub capabilities relate.
+4. Apply the relevant operational, automation, and security practices to a real repository.
+5. Record reusable knowledge and implementation evidence in the relevant notes.
+
+## Graph View setup
+
+For a useful global graph:
+- Open **Graph view** from the left ribbon, or use the command palette and search for **Open graph view**.
+- In Graph settings, enable **Arrows** and **Existing files only**.
+- Add a group for this project's notes using the folder path or a tag if you later add a common tag such as `#virgo`.
+- Use this note as the starting point; its wikilinks connect the project notes into Obsidian's native graph.
+
+> Mermaid shows the intended conceptual relationships. Obsidian's native Graph View is generated from the actual internal links between notes, not from Mermaid edges.
