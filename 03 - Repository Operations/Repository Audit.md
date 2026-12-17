@@ -47,3 +47,12 @@ Use one copy of this checklist per repository. Record evidence and date; do not 
 - Highest-value improvement:
 - Evidence links:
 - Follow-up issues:
+
+## Connected notes
+- [[../02 - GitHub Domains/Domain Map|Domain map]] — audit categories.
+- [[../04 - Automation and CI-CD/Workflow Catalogue|Workflow catalogue]] — CI and automation checks.
+- [[../05 - Security/Security Baseline|Security baseline]] — detailed security criteria.
+- [[../07 - Templates/Repository README Template|README template]] — documentation standard.
+- [[../08 - Work Items/GitHub Repository Auditor|GitHub Repository Auditor]] — automates selected checks.
+- [[../06 - Learning/Official Resources|Official resources]]
+- [[../00 - Home/Virgo Project Map|Project map]]
