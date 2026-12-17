@@ -30,3 +30,6 @@
 
 ## Status
 Project initialized. Repository inventory and baseline evidence have not yet been recorded.
+
+## Graph navigation
+- [[Virgo Project Map]]
