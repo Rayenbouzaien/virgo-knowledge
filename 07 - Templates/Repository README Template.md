@@ -41,3 +41,9 @@ State known constraints honestly.
 
 ## License
 State the chosen license or explain that no license has been selected.
+
+## Connected notes
+- [[../03 - Repository Operations/Repository Audit|Repository audit]] — documentation acceptance criteria.
+- [[../02 - GitHub Domains/Domain Map|Domain map]] — repository and community domains.
+- [[../06 - Learning/Official Resources|Official resources]]
+- [[../00 - Home/Virgo Project Map|Project map]]
