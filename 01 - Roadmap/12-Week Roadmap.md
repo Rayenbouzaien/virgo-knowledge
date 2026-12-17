@@ -26,3 +26,11 @@ A week is complete only when:
 
 ## Strategy
 Audit all repositories first, then improve one flagship repository end-to-end. Roll proven standards out to other repositories afterward.
+
+## Connected notes
+- [[../02 - GitHub Domains/Domain Map|Domain map]] — capabilities covered by the roadmap.
+- [[../03 - Repository Operations/Repository Audit|Repository audit]] — practical baseline assessment.
+- [[../04 - Automation and CI-CD/Workflow Catalogue|Workflow catalogue]] — automation and quality milestones.
+- [[../05 - Security/Security Baseline|Security baseline]] — security workstream.
+- [[../06 - Learning/Official Resources|Official resources]] — primary references.
+- [[../00 - Home/Virgo Project Map|Project map]]
