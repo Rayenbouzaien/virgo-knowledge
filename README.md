@@ -1,0 +1,27 @@
+# Virgo — GitHub Mastery Workspace
+
+Virgo is an Obsidian-based learning and engineering workspace for building a credible, secure, automated, and well-maintained GitHub presence.
+
+## Open in Obsidian
+Clone this repository, then open the cloned `virgo` folder as an Obsidian vault.
+
+## Workspace map
+- [[00 - Home/Dashboard]] — starting point
+- [[01 - Roadmap/12-Week Roadmap]] — structured learning path
+- [[02 - GitHub Domains/Domain Map]] — GitHub capability map
+- [[03 - Repository Operations/Repository Audit]] — repository quality baseline
+- [[04 - Automation and CI-CD/Workflow Catalogue]] — automation patterns
+- [[05 - Security/Security Baseline]] — repository security controls
+- [[06 - Learning/Official Resources]] — primary documentation
+- [[07 - Templates/Repository README Template]] — reusable standards
+- [[08 - Work Items/GitHub Repository Auditor]] — practical portfolio project
+
+## Working principles
+1. Verify current GitHub capabilities against official documentation.
+2. Prefer practical implementation and evidence over checklists alone.
+3. Never commit credentials, tokens, private keys, or personal data.
+4. Record decisions, trade-offs, test results, and follow-up work.
+5. Keep this vault portable: avoid machine-specific paths and secrets.
+
+## Scope
+This repository contains the Virgo project only. Other projects belong in the separate `me-work` Obsidian vault and should not be invented or added here without an agreed scope.
