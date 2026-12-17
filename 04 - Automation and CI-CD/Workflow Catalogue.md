@@ -40,3 +40,11 @@ jobs:
 ```
 
 This is a skeleton, not a production-ready workflow. Replace the placeholder with a verified full commit SHA and actual project commands before committing.
+
+## Connected notes
+- [[../02 - GitHub Domains/Domain Map|Domain map]] — automation and quality domains.
+- [[../03 - Repository Operations/Repository Audit|Repository audit]] — identifies automation needs.
+- [[../05 - Security/Security Baseline|Security baseline]] — secure workflow requirements.
+- [[../08 - Work Items/GitHub Repository Auditor|GitHub Repository Auditor]] — CI-enabled practical project.
+- [[../06 - Learning/Official Resources|Official resources]]
+- [[../00 - Home/Virgo Project Map|Project map]]
