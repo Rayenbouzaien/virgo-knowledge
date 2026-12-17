@@ -29,3 +29,11 @@ Feature availability can depend on repository visibility, organization policy, a
 
 ## Evidence
 Record the setting, date checked, scope, and any limitation. Do not paste secret values or recovery codes into this vault.
+
+## Connected notes
+- [[../02 - GitHub Domains/Domain Map|Domain map]] — security capability overview.
+- [[../03 - Repository Operations/Repository Audit|Repository audit]] — security review checklist.
+- [[../04 - Automation and CI-CD/Workflow Catalogue|Workflow catalogue]] — secure workflow implementation.
+- [[../08 - Work Items/GitHub Repository Auditor|GitHub Repository Auditor]] — reports only what permissions can verify.
+- [[../06 - Learning/Official Resources|Official resources]]
+- [[../00 - Home/Virgo Project Map|Project map]]
