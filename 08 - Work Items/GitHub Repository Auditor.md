@@ -27,3 +27,12 @@ Build a small tool that audits selected repositories against a configurable set 
 
 ## Acceptance criteria
 Every finding includes a rule identifier, status, explanation, and evidence source. API errors and insufficient permissions are reported as unknown rather than silently treated as failures.
+
+## Connected notes
+- [[../03 - Repository Operations/Repository Audit|Repository audit]] — initial audit criteria.
+- [[../02 - GitHub Domains/Domain Map|Domain map]] — capability coverage.
+- [[../05 - Security/Security Baseline|Security baseline]] — security indicators and permissions.
+- [[../04 - Automation and CI-CD/Workflow Catalogue|Workflow catalogue]] — CI for the tool.
+- [[../07 - Templates/Repository README Template|README template]] — documentation standard.
+- [[../06 - Learning/Official Resources|Official resources]] — API and security references.
+- [[../00 - Home/Virgo Project Map|Project map]]
