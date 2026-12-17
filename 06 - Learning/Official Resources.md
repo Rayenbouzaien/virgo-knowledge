@@ -19,3 +19,11 @@ For each feature investigated, record:
 - Implementation performed.
 - Verification evidence.
 - Date last checked.
+
+## Connected notes
+- [[../01 - Roadmap/12-Week Roadmap|12-week roadmap]] — topics to study.
+- [[../02 - GitHub Domains/Domain Map|Domain map]] — capability taxonomy.
+- [[../03 - Repository Operations/Repository Audit|Repository audit]] — operational application.
+- [[../04 - Automation and CI-CD/Workflow Catalogue|Workflow catalogue]] — Actions documentation context.
+- [[../05 - Security/Security Baseline|Security baseline]] — security documentation context.
+- [[../00 - Home/Virgo Project Map|Project map]]
