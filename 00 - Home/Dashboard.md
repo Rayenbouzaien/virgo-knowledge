@@ -8,7 +8,7 @@
 
 The repository inventory and approved cleanup are complete: 30 repositories inventoried, 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). The CV and GitHub profile screenshot have now been supplied and reviewed.
 
-The initial profile assessment is complete. The public special profile repository `Rayenbouzaien/Rayenbouzaien` now contains the completed CV-based profile README. It uses a professional dark navy visual direction with restrained cyan/violet accents, technology icons, social links near the top, selected work, experience, achievements, education, and a limited set of dynamic GitHub statistics/activity components. A new section introduces the planned 13-project zodiac-inspired collection and clearly distinguishes planned concepts from completed work. The README was committed and read back from GitHub to verify the change.
+The public special profile repository `Rayenbouzaien/Rayenbouzaien` contains a CV-based profile README. Content is restricted to information supported by the CV or the user's actual GitHub presence, plus a short section describing the planned 13-project collection. Do not add individual projects or claims that the user has not explicitly confirmed. The README was updated to use a simple two-column language table and a repository-generated contribution graph. The GitHub Actions workflow was created and its first run was queued; the generated SVG and successful run still need verification.
 
 Do not start the Repository Auditor or Taurus. Both are deferred.
 
