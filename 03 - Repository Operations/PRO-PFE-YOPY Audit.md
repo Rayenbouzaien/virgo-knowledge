@@ -338,3 +338,75 @@ Semgrep also completed with **0 findings across 180 PHP files** in run #52. The 
 A one-time history-rewrite workflow file was removed in commit [2f682e56](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/2f682e56) after its use. The active history rewrite is not being repeated.
 
 **Current status remains not green:** the final JavaScript fixes await run #54; Composer manifest/lock mismatch and npm advisories remain open; dependency refresh run #5 failed before reaching Composer; the next dependency refresh must be triggered after run #54 confirms the test corrections.
+
+
+## 13.8 Final remediation and CI verification — 2026-12-18
+
+**Status:** The main cleanup, reachable-history rewrite, dependency remediation, application-level fixes, and automated CI baseline are complete. The YOPY audit remains open for a controlled dynamic SQL injection retest, GitHub branch protection, historical GitHub cache/PR-ref cleanup, and coverage-quality follow-up.
+
+### 13.8.1 Git history and branch-tip cleanup
+
+- Rewrote reachable Git history using `git-filter-repo`. The rewrite job verified **2,542 reachable Git objects** before publishing rewritten refs.
+- The main ref was moved onto the sanitized history through the Git data API after the Actions push was rejected because the workflow token lacked permission to update workflow files.
+- Current verification covers **10 branch tips**. All 10 have the same root `.gitignore` blob and zero tracked instances of:
+  - session-cookie files, real `.env` files, application/test logs;
+  - SQLMap output directories and SQLite databases;
+  - `node_modules/`, `vendor/`, generated coverage;
+  - Python bytecode/cache and PHPUnit result cache;
+  - the old cookie-bearing pentest reports and obsolete target files.
+- Main currently contains 428 tracked files. Dependency lockfiles and source assets remain; game paths and required media were preserved.
+- The one-time history-rewrite workflow was removed after use. The reusable dependency-refresh workflow remains.
+
+**Historical limitation:** This verifies current branch refs and their reachable object graphs. GitHub may retain internal pull-request refs, cached commit/blob views, and old objects outside the refs we rewrote. Existing collaborator clones can also retain old history. Collaborators should use fresh clones rather than pushing old clones back to the repository. Consult [GitHub's sensitive-data removal guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) and request GitHub Support assistance if the old sensitive views remain accessible. The user confirmed all local XAMPP installations were deleted, so the local PHP session store is presumed gone; this does not independently verify GitHub's internal caches.
+
+### 13.8.2 Application security and correctness fixes
+
+- **Behavior API input hardening:** request body capped at 1 MiB; `events` must be a sequential JSON list; maximum 500 events per request; SQL placeholder indices are generated server-side rather than taken from attacker-controlled JSON keys; client responses no longer expose raw database exception text.
+- **Parent dashboard XSS hardening:** escape dynamic child names, emojis, session labels, insight descriptions, notifications and report fields; remove unsafe inline event handlers in dynamic child/report cards; use DOM event listeners and `textContent` for toast messages; validate article URLs to HTTP(S).
+- **Mode selection:** escape profile emoji and validate theme classes against the known theme map.
+- **Behavior analysis:** fixed long-pause detection for sessions whose first event timestamp is zero; corrected by-reference reflection calls in the related unit tests.
+- **Test isolation:** fixed the chainable GSAP test double, reset closure-owned memory-game state between tests, stabilized fake-timer handling, and corrected the BehaviorCollector idle/session-duration and flush assertions.
+- **Documentation:** root and nested READMEs describe the PHP/JavaScript/Bootstrap/MySQL application and deterministic rule-based analysis without claiming ML/LLM functionality. Added declared Python test dependencies. PHPUnit coverage source paths were corrected, but the CI report still shows 0.00% coverage; coverage is therefore **not** treated as verified.
+
+### 13.8.3 Dependency remediation
+
+Merged [dependency security PR #31](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/pull/31), merge commit [`868781a`](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/868781aabf7ac49d5de7228830079c69f18ca019).
+
+- Updated Jest, Jest's jsdom environment, and jsdom to the current patched major versions; applied non-breaking npm lockfile updates.
+- Updated PHPUnit to **10.5.67** and PHPMailer to **7.5.0** within the declared constraints.
+- Composer audit: **no advisories**.
+- npm audit: **18 moderate advisories remain**; the previous critical and high advisories were eliminated. These are in the npm development/test dependency tree; no production npm dependencies are declared.
+- pip-audit: passed with no reported advisories.
+
+Five stale Dependabot PRs with unrelated tree changes after the history rewrite were closed as superseded; they were not merged.
+
+### 13.8.4 Final main-branch CI evidence
+
+Final successful run: [YOPY CI and Security #50402306808](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50402306808), main commit `dde4d23f17a79ac4cdccaa602dcd00d1b85bfa42`.
+
+| Check | Result |
+|---|---|
+| JavaScript/Jest | **118 passed / 118** |
+| PHP/PHPUnit 10.5.67 | **72 passed / 72**, 111 assertions, 3 warnings |
+| Python/pytest | **82 passed** |
+| PHP syntax validation | Passed across tracked PHP files |
+| Composer dependency audit | Passed; no advisories |
+| npm dependency audit | Passed at high severity threshold; 18 moderate advisories remain |
+| pip-audit | Passed |
+| Semgrep PHP | Passed; zero blocking findings across 181 PHP files |
+| CodeQL JavaScript | Passed |
+| CodeQL Python | Passed |
+
+The Dependency Review job is configured for pull requests and is skipped on push runs. The dependency PR's PR-triggered workflow run was marked `action_required` before jobs started because the branch update came from the Actions bot; the dependency-refresh workflow itself ran the JavaScript and PHP suites before the PR was merged. Dependency Review therefore still needs a normal approved PR run.
+
+### 13.8.5 Remaining work — do not mark YOPY security-cleared
+
+1. **Dynamic SQL injection retest:** not performed. No local XAMPP/database remained, and no isolated disposable test database was provisioned. The earlier SQLMap report (17 potential-injection cases and 13 inconclusive cases) remains historical, unverified evidence. The Behavior API fix and Semgrep scan are not a substitute for a fresh SQLMap/DAST retest.
+2. **Branch protection:** not configured. The repository's existing ruleset named `nothing` is disabled; branch protection was not changed. The available GitHub integration did not expose repository-administration write access.
+3. **GitHub historical caches/PR refs:** current branch history is rewritten, but internal PR refs and cached URLs may need GitHub Support review. Existing clones must not push old history.
+4. **PHP coverage and warnings:** PHPUnit passes, but reports 3 warnings and 0.00% coverage. The suite's coverage instrumentation/configuration needs a separate correction before any coverage percentage is claimed.
+5. **Dependency Review:** approve/run a normal PR workflow after enabling or verifying the repository's dependency graph and Actions approval settings.
+
+**Recommended branch ruleset for `main`:** require pull requests; require the checks `JavaScript tests`, `npm dependency audit`, `PHP unit tests`, `Composer dependency audit`, `Python tests and dependency audit`, `PHP syntax validation`, `PHP static security analysis`, `CodeQL static analysis (javascript)`, `CodeQL static analysis (python)`, and `Dependency review`; require the branch to be up to date; block force pushes and deletion. Do not enforce this until Dependency Review has been successfully exercised on a normal PR.
+
+**Conclusion:** YOPY's current branch tips are clean, its reachable history has been rewritten, dependency remediation is merged, and the automated main-branch CI baseline is green. The audit is still **in progress**, not security-cleared, until the dynamic SQLMap retest and branch ruleset are completed.
