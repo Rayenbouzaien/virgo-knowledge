@@ -8,7 +8,7 @@
 
 ## Purpose
 
-This inventory records the user's initial disposition for every repository. These classifications were confirmed by the user. On 2026-12-18, the user explicitly authorized deletion of all 19 repositories marked **Delete**, following their own inspection of the repositories and projects. The user also confirmed the three **Archive** decisions. No GitHub changes have yet been executed: the currently connected GitHub toolset exposes repository reads but no repository delete or archive mutation operations. Do not represent any repository as deleted or archived until its state is verified on GitHub.
+This inventory records the user's initial disposition and the verified cleanup outcome. On 2026-12-18, the user executed the cleanup script after explicitly authorizing all 19 deletions and three archives. The three archive operations completed and were independently verified through the GitHub API with `archived: true`. All 19 repositories marked Delete were independently checked through the GitHub API and returned HTTP 404 / Not Found, confirming they are no longer accessible at their former repository paths. The script's subsequent `FAILED` lines were false negatives: its deletion command printed GitHub's success message, then its verification treated the expected 404 for a successfully deleted repository as a failure. Do not interpret those verification messages as failed deletions.
 
 ## Public repositories (21)
 
@@ -58,16 +58,23 @@ This inventory records the user's initial disposition for every repository. Thes
 - **Delete** — proposed removal; inspect first and obtain explicit confirmation before deleting.
 - **Needs information** — temporary state when purpose or relevance is unclear.
 
+## Cleanup execution and verification — 2026-12-18
+
+- **Archived and verified:** `MLM`, `classquiz-survey-platform`, `cookit-full`.
+- **Deleted and verified absent (HTTP 404):** `Flask-Web-App-Noteblock`, `Tp6`, `ai-night-challenge`, `dijkistra`, `ex1_tp_java`, `ha5aton`, `ha5atonn`, `iot`, `proto_medic`, `projet-web-design`, `prototype`, `tp-web-design`, `tp3`, `tp-stat`, `vecna`, `mern_project`, `aethera`, `cookit`, `prototype_medic`.
+- **Script diagnostic defect:** the script emitted `✓ Deleted repository ...` after the deletion command, but then emitted `FAILED ... gh: Not Found (HTTP 404)` because the post-delete check treated the expected absence response as an error. Independent API checks returned 404 for all 19 targets. The deletion operations succeeded; the failure labels were misleading.
+- No Keep or Improve repository was included in the cleanup target list.
+
 ## Next steps
 
-1. User has confirmed the 19 Delete and 3 Archive decisions; repositories remain unchanged until an authorized write-capable GitHub integration or user-side action is available.
+1. Repository cleanup is complete and independently verified.
 2. Retain the five Keep repositories and schedule the three Improve repositories for focused work.
-3. After repository cleanup is completed, the user will provide their CV and a screenshot of their GitHub account page.
+3. Proceed to the GitHub profile review. The user will provide their CV and a screenshot of their GitHub account page.
 4. Use those materials and the agreed repository priorities to create the personalized profile repository named exactly `Rayenbouzaien` and its profile README/page.
 
 ## Data limitations
 
-The connected listing returned 30 unique repositories: 21 public and 9 private. It supplied names, visibility, archived/fork flags, and default branches. This classification reflects the user's stated preference, not a technical audit of repository contents.
+The initial connected listing returned 30 unique repositories: 21 public and 9 private. Following cleanup, 8 repositories remain: 5 Keep and 3 Improve. The three archived repositories are preserved but archived; the 19 Delete targets are absent. The cleanup status was checked using GitHub API reads after execution.
 
 ## Related notes
 
