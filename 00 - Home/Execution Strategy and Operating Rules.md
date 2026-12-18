@@ -71,13 +71,15 @@ These rules are mandatory for all Virgo work:
 9. **Do not invent project state.** Distinguish completed, in progress, proposed, blocked, and not yet started.
 10. **Explain technical decisions.** The user is learning GitHub; explain the purpose of important settings, workflows, and tools rather than silently performing configuration.
 
-## Current position
+## Current position — updated 2026-12-18
 
 - The private Obsidian knowledge base has been separated from the Virgo software repository.
-- The Virgo software repository currently contains its project README and is at the requirements/planning stage for its first software deliverable.
-- The first immediate work is **Phase 1: review the current GitHub profile and improve its presentation**.
-- The next work after that is the repository inventory and manual audit.
-- The Repository Auditor requirements PR in the software repository is intentionally deferred until the user reaches the automation/tooling phase. Do not treat it as the current next action.
+- The Virgo software repository currently contains its project README and remains at the requirements/planning stage for its first software deliverable.
+- The initial GitHub inventory covered 30 repositories (21 public, 9 private). The user supplied classifications for all repositories.
+- Repository cleanup is complete and independently verified: 19 repositories deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). See [[../03 - Repository Operations/GitHub Account Repository Inventory|GitHub Account Repository Inventory]] for exact names and verification details.
+- The next active task is **Phase 1: review the current GitHub profile and improve its presentation**. In the next chat within this project, obtain/use the user's CV and screenshot of their GitHub account page as the inputs for profile review. Do not ask the user to repeat the repository classifications or cleanup decisions.
+- The next profile work should assess the visible profile, identity/presentation, profile README, and pinned repositories before making changes. Create or refine the special profile repository named exactly `Rayenbouzaien` only after reviewing the supplied materials and current account state.
+- The Repository Auditor requirements PR in the software repository is intentionally deferred until the automation/tooling phase. Do not treat it as the current next action.
 - The Projects board and other GitHub configuration tasks should be scheduled when their relevant phase is reached.
 
 ## Related notes
