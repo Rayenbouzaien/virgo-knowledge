@@ -1,6 +1,6 @@
 # Repository Audit — cryptanalysis-toolkit
 
-**Status:** In progress — initial remote inspection  
+**Status:** Paused — user is actively developing this repository; resume after the project is finished next week (target: week of 2026-12-21). Initial remote findings are preserved; no remediation started.  
 **Audit date:** 2026-12-18  
 **Repository:** [Rayenbouzaien/cryptanalysis-toolkit](https://github.com/Rayenbouzaien/cryptanalysis-toolkit)  
 **Visibility:** Private  
@@ -93,7 +93,7 @@ Required next evidence:
 
 The repository has substantial technical documentation, a broad test suite, a modular architecture, and explicit attention to confidence semantics, bounded resources, data provenance, and Windows compatibility. Its principal visible weaknesses are repository hygiene (tracked bytecode), missing CI, incomplete metadata, and unresolved provenance/licensing questions. The actual current test health and security-alert state are not yet verified.
 
-**No changes have been made to `cryptanalysis-toolkit`.** This note records observations only.
+**Audit paused by user decision:** the user is actively working on this repository and expects to finish next week. Resume the remaining runtime verification and remediation discussion after that work is complete. No changes have been made to `cryptanalysis-toolkit`.
 
 ## Evidence sources
 
