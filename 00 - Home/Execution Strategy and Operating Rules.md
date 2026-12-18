@@ -41,8 +41,8 @@ It is not the first task and must not displace profile improvement, repository i
 
 | Phase | Focus | Expected outcome |
 |---|---|---|
-| 1 | GitHub profile | Professional, accurate profile presentation and personalized profile README |
-| 2 | Repository inventory and manual audit | Complete inventory, evidence-based assessment, and Keep / Improve / Archive / Delete proposals |
+| 1 | GitHub profile | Accurate professional presentation and personalized profile README |
+| 2 | Repository inventory and manual audit | Complete inventory and evidence-based assessment |
 | 3 | Repository cleanup and prioritization | Approved cleanup actions; select a flagship repository |
 | 4 | Repository standards | Consistent documentation, license decisions, templates, labels, and contribution guidance where appropriate |
 | 5 | Security baseline | Account and repository security controls reviewed, configured where available, and verified |
@@ -70,17 +70,19 @@ These rules are mandatory for all Virgo work:
 8. **Verify outcomes.** A task is complete only when its result is checked. Record evidence, limitations, and remaining work.
 9. **Do not invent project state.** Distinguish completed, in progress, proposed, blocked, and not yet started.
 10. **Explain technical decisions.** The user is learning GitHub; explain the purpose of important settings, workflows, and tools rather than silently performing configuration.
+11. **Keep the scope focused.** Answer the current phase and immediate next action. Do not expand into distant roadmap details unless requested.
 
 ## Current position — updated 2026-12-18
 
 - The private Obsidian knowledge base has been separated from the Virgo software repository.
-- The Virgo software repository currently contains its project README and remains at the requirements/planning stage for its first software deliverable.
 - The initial GitHub inventory covered 30 repositories (21 public, 9 private). The user supplied classifications for all repositories.
 - Repository cleanup is complete and independently verified: 19 repositories deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). See [[../03 - Repository Operations/GitHub Account Repository Inventory|GitHub Account Repository Inventory]] for exact names and verification details.
-- The next active task is **Phase 1: review the current GitHub profile and improve its presentation**. In the next chat within this project, obtain/use the user's CV and screenshot of their GitHub account page as the inputs for profile review. Do not ask the user to repeat the repository classifications or cleanup decisions.
-- The next profile work should assess the visible profile, identity/presentation, profile README, and pinned repositories before making changes. Create or refine the special profile repository named exactly `Rayenbouzaien` only after reviewing the supplied materials and current account state.
-- The Repository Auditor requirements PR in the software repository is intentionally deferred until the automation/tooling phase. Do not treat it as the current next action.
-- The Projects board and other GitHub configuration tasks should be scheduled when their relevant phase is reached.
+- The user supplied a CV and GitHub account screenshot. The initial profile assessment has been completed.
+- The CV identifies the user as a third-year Computer Science / Software Engineering student at ESST, with expected graduation in June 2027. Do not describe the user as already graduated.
+- The user is developing a collection of 13 zodiac-inspired projects. Virgo is first; Taurus is planned next but explicitly deferred; Didymoi replaces Gemini; Ophiuchus is the 13th. The user agreed that the collection should have a shared umbrella identity while each project keeps its own identity. The umbrella name and visual system remain undecided. Keep this as secondary portfolio context, not the main professional positioning.
+- GitHub profile API lookup returned a profile with username `Rayenbouzaien` and no display name set. A lookup for the special profile repository `Rayenbouzaien/Rayenbouzaien` returned 404; the profile README repository does not currently exist at that path.
+- **Immediate next task:** prepare a concise, evidence-based profile README draft for the user to review. Do not create or modify the profile repository until the draft is approved.
+- The Repository Auditor remains deferred to the automation phase. Taurus is also deferred. Do not start either now.
 
 ## Related notes
 
