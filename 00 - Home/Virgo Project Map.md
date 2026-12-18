@@ -7,6 +7,7 @@
 ```mermaid
 flowchart TD
     V["Virgo — GitHub Mastery"] --> H["Dashboard"]
+    V --> X["Execution Strategy and Operating Rules"]
     V --> R["12-Week Roadmap"]
     V --> D["GitHub Domain Map"]
     V --> O["Repository Operations"]
@@ -16,6 +17,7 @@ flowchart TD
     V --> T["Reusable Templates"]
     V --> W["GitHub Repository Auditor"]
 
+    H --> X
     H --> R
     H --> D
     H --> O
@@ -23,17 +25,16 @@ flowchart TD
     H --> S
     H --> W
 
+    X --> R
+    X --> O
     R --> D
     R --> O
     R --> A
     R --> S
-    R --> L
-
     D --> O
     D --> A
     D --> S
     D --> L
-
     O --> T
     O --> W
     A --> W
@@ -45,6 +46,7 @@ flowchart TD
 
 ### Project entry point
 - [[00 - Home/Dashboard|Dashboard]]
+- [[00 - Home/Execution Strategy and Operating Rules|Execution Strategy and Operating Rules]]
 
 ### Learning and planning
 - [[01 - Roadmap/12-Week Roadmap|12-Week Roadmap]]
@@ -62,11 +64,12 @@ flowchart TD
 
 ## How to read this map
 
-1. Start at the Dashboard.
-2. Use the Roadmap to determine the current learning milestone.
-3. Use the Domain Map to understand how GitHub capabilities relate.
-4. Apply the relevant operational, automation, and security practices to a real repository.
-5. Record reusable knowledge and implementation evidence in the relevant notes.
+1. Start at the Dashboard and read the Execution Strategy.
+2. Follow the current phase in the Roadmap.
+3. Use the Domain Map to understand the GitHub capabilities relevant to that phase.
+4. Apply the relevant practices to the real GitHub account or a real repository.
+5. Record decisions, progress, evidence, and lessons in this knowledge base.
+6. Build software automation only when it supports a demonstrated need in the primary workstream.
 
 ## Graph View setup
 
