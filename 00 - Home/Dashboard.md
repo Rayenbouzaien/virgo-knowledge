@@ -6,7 +6,7 @@
 
 **Phase 2 — Repository audits (in progress)**
 
-Phase 1 is complete. The user chose to audit all eight retained repositories sequentially. Current repository: `PRO-PFE-YOPY`; its initial remote inspection is recorded in [[../03 - Repository Operations/PRO-PFE-YOPY Audit|its audit record]]. The `Netvis3d` audit is paused after its initial remote inspection. The `cryptanalysis-toolkit` audit is also paused while the user completes active development there next week.
+Phase 1 is complete. The user chose to audit all eight retained repositories sequentially. Current repository: `PRO-PFE-YOPY`; its initial audit and a substantial security/repository-hygiene remediation are recorded in [[../03 - Repository Operations/PRO-PFE-YOPY Audit|its audit record]]. The current tips of all seven branches have been cleaned and verified; historical Git objects still require a coordinated history-purge decision. The `Netvis3d` audit is paused after its initial remote inspection. The `cryptanalysis-toolkit` audit is also paused while the user completes active development there next week.
 
 The repository inventory and approved cleanup are complete: 30 repositories inventoried, 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve).
 
@@ -72,7 +72,7 @@ Next: continue the `Netvis3d` audit with local test execution and follow-up evid
 
 ## Status
 
-The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published. The contribution graph workflow is now verified successful, and both generated SVGs are present on `main`. Phase 1 is complete: the user confirmed the live profile visual review, and streak-stat number contrast was corrected and verified in the README. Current phase: sequential manual audits of all 8 retained repositories; `Netvis3d` is currently under audit, while `cryptanalysis-toolkit` is paused during active development. The Repository Auditor and Taurus remain deferred.
+The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published. The contribution graph workflow is now verified successful, and both generated SVGs are present on `main`. Phase 1 is complete: the user confirmed the live profile visual review, and streak-stat number contrast was corrected and verified in the README. Current phase: sequential manual audits of all 8 retained repositories; `PRO-PFE-YOPY` is the active audit and its branch-tip security/hygiene remediation is complete, while application testing and history cleanup remain pending. `Netvis3d` is paused, and `cryptanalysis-toolkit` is paused during active development. The Repository Auditor and Taurus remain deferred.
 
 ## Graph navigation
 
