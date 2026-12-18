@@ -6,7 +6,7 @@
 
 **Phase 2 — Repository audits (in progress)**
 
-Phase 1 is complete. The user chose to audit all eight retained repositories sequentially. Current repository: `Netvis3d`; its initial remote inspection is recorded in [[../03 - Repository Operations/Netvis3d Audit|its audit record]]. The `cryptanalysis-toolkit` audit is paused while the user completes active development, then will resume.
+Phase 1 is complete. The user chose to audit all eight retained repositories sequentially. Current repository: `PRO-PFE-YOPY`; its initial remote inspection is recorded in [[../03 - Repository Operations/PRO-PFE-YOPY Audit|its audit record]]. The `Netvis3d` audit is paused after its initial remote inspection. The `cryptanalysis-toolkit` audit is also paused while the user completes active development there next week.
 
 The repository inventory and approved cleanup are complete: 30 repositories inventoried, 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve).
 
