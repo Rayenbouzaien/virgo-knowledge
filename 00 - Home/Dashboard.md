@@ -4,11 +4,21 @@
 
 ## Current phase
 
-**Phase 1 — GitHub profile and account presentation (next)**
+**Phase 1 — GitHub profile and account presentation (in progress)**
 
-Repository inventory and cleanup are complete: 19 repositories were deleted and 3 were archived, with all outcomes independently verified. The next task is the GitHub profile review. The user plans to continue in a new chat in this same project and will provide their CV and a screenshot of their GitHub account page.
+The repository inventory and approved cleanup are complete: 30 repositories inventoried, 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). The CV and GitHub profile screenshot have now been supplied and reviewed.
 
-Do not start building the Repository Auditor yet. Profile work and the manual repository inventory/audit come first.
+The initial profile assessment is complete. The immediate next task is to prepare the profile README for review. The special profile repository `Rayenbouzaien` was checked through GitHub and returned 404; it does not currently exist at that path.
+
+Do not start the Repository Auditor or Taurus. Both are deferred.
+
+## Relevant profile context
+
+- Current status: third-year Computer Science / Software Engineering student at ESST, expected to graduate in **June 2027**.
+- The CV reports TryHackMe global Top 3%, Vecn'a Algorithm 2.0 Hackathon first prize, cybersecurity/GRC experience, software testing, networking, and software engineering projects. Treat CV claims as user-provided evidence until independently verified where necessary.
+- The user is developing a collection of 13 projects inspired by the zodiac: Virgo is the first; Taurus is planned next but deferred; Didymoi is used instead of Gemini; Ophiuchus is the 13th sign.
+- The collection will have a shared umbrella identity, while each project retains its own identity. The umbrella name and visual system are not yet decided.
+- Keep the collection as a secondary portfolio identity. The GitHub profile must communicate the user's real technical work and current student status clearly.
 
 ## Execution strategy
 
@@ -49,7 +59,7 @@ Do not start building the Repository Auditor yet. Profile work and the manual re
 
 ## Status
 
-The Obsidian knowledge base and Virgo software repository have been separated. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). The next active task is GitHub profile review and improvement. Profile materials (CV and account-page screenshot) are expected from the user in the next chat. The Repository Auditor remains deferred to a later automation phase.
+The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README repository lookup returned 404, so the next task is to prepare the profile README for review. The Repository Auditor and Taurus remain deferred.
 
 ## Graph navigation
 
