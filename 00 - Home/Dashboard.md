@@ -6,7 +6,7 @@
 
 **Phase 2 — Repository audits (in progress)**
 
-Phase 1 is complete. The user chose to audit all eight retained repositories sequentially. The first repository, `cryptanalysis-toolkit`, is undergoing its initial remote inspection. Findings and verification gaps are recorded in [[../03 - Repository Operations/cryptanalysis-toolkit Audit|its audit record]].
+Phase 1 is complete. The user chose to audit all eight retained repositories sequentially. Current repository: `Netvis3d`; its initial remote inspection is recorded in [[../03 - Repository Operations/Netvis3d Audit|its audit record]]. The `cryptanalysis-toolkit` audit is paused while the user completes active development, then will resume.
 
 The repository inventory and approved cleanup are complete: 30 repositories inventoried, 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve).
 
@@ -23,7 +23,7 @@ The graph workflow issue is resolved. The profile repository uses Git's SHA-256 
 - Earlier failed runs remain in Actions history; they are superseded by the successful run.
 - Visual review completed by the user. The profile layout and graph were accepted; the streak card's current streak, longest streak, and total contribution numbers were adjusted to near-white (`EAF6FF`) for readability.
 
-Next: continue the `cryptanalysis-toolkit` audit with local test execution and follow-up evidence. Then agree on its remediation priorities before proceeding to the next retained repository. Do not start the Repository Auditor or Taurus yet; both remain deferred.
+Next: continue the `Netvis3d` audit with local test execution and follow-up evidence. Then agree on its remediation priorities before proceeding to the next retained repository. Resume `cryptanalysis-toolkit` after the user's current development work finishes. Do not start the Repository Auditor or Taurus yet; both remain deferred.
 
 ## Relevant profile context
 
@@ -72,7 +72,7 @@ Next: continue the `cryptanalysis-toolkit` audit with local test execution and f
 
 ## Status
 
-The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published. The contribution graph workflow is now verified successful, and both generated SVGs are present on `main`. Phase 1 is complete: the user confirmed the live profile visual review, and streak-stat number contrast was corrected and verified in the README. Current phase: sequential manual audits of all 8 retained repositories; first up is `cryptanalysis-toolkit`. The Repository Auditor and Taurus remain deferred.
+The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published. The contribution graph workflow is now verified successful, and both generated SVGs are present on `main`. Phase 1 is complete: the user confirmed the live profile visual review, and streak-stat number contrast was corrected and verified in the README. Current phase: sequential manual audits of all 8 retained repositories; `Netvis3d` is currently under audit, while `cryptanalysis-toolkit` is paused during active development. The Repository Auditor and Taurus remain deferred.
 
 ## Graph navigation
 
