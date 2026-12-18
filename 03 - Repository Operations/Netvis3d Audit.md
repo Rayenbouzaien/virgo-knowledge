@@ -1,6 +1,6 @@
 # Repository Audit — Netvis3d
 
-**Status:** In progress — initial remote inspection  
+**Status:** Paused — user selected PRO-PFE-YOPY as the current audit target.  
 **Audit date:** 2026-12-18  
 **Repository:** [Rayenbouzaien/Netvis3d](https://github.com/Rayenbouzaien/Netvis3d)  
 **Visibility:** Public  
@@ -8,7 +8,7 @@
 **Primary language (GitHub metadata):** Python  
 **Latest repository update (metadata):** 2026-05-26
 
-> This is a first-pass audit based on repository metadata and tracked files. The test suite has not been executed in this audit. Findings marked pending require local/runtime or GitHub settings verification.
+> This is a first-pass audit based on repository metadata and tracked files. The test suite has not been executed in this audit. The user switched the active audit to PRO-PFE-YOPY; preserve these findings and resume this audit later. Findings marked pending require local/runtime or GitHub settings verification.
 
 ## 1. Identity and purpose
 
