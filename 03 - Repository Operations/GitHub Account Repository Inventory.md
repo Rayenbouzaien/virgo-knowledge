@@ -70,7 +70,7 @@ This inventory records the user's initial disposition and the verified cleanup o
 1. Repository cleanup is complete and independently verified.
 2. Profile README and contribution graph work are complete.
 3. Audit the eight retained repositories sequentially, adapting criteria to each repository's purpose and stack.
-4. First active repository under audit: [`PRO-PFE-YOPY`](https://github.com/Rayenbouzaien/PRO-PFE-YOPY). Initial remote inspection and branch-tip security/hygiene remediation are recorded in [[PRO-PFE-YOPY Audit]]. Current tips of all seven branches were cleaned and verified; historical Git objects and application-level testing remain pending.
+4. First active repository under audit: [`PRO-PFE-YOPY`](https://github.com/Rayenbouzaien/PRO-PFE-YOPY). Initial inspection, reachable-history rewrite, current branch-tip cleanup, dependency remediation, application fixes, and final CI evidence are recorded in [[PRO-PFE-YOPY Audit]]. All 10 current branch tips are clean and the main CI run is green; dynamic SQLMap retesting, branch protection, historical GitHub cache/PR-ref review, and PHPUnit coverage follow-up remain pending.
 5. The `Netvis3d` audit is paused after its initial remote inspection; see [[Netvis3d Audit]].
 6. The `cryptanalysis-toolkit` audit is paused while the user finishes active development there next week; see [[cryptanalysis-toolkit Audit]].
 7. After each audit, agree on prioritized improvements, implement only approved changes, verify them, and update this knowledge base before moving to the next repository.
