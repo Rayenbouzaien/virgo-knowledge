@@ -8,7 +8,7 @@
 
 ## Purpose
 
-This inventory records the user's initial disposition for every repository. These are planning classifications, not executed GitHub actions. In particular, **Delete** means proposed for deletion; no repository has been deleted. Actual deletion requires a separate explicit confirmation after inspection.
+This inventory records the user's initial disposition for every repository. These classifications were confirmed by the user. On 2026-12-18, the user explicitly authorized deletion of all 19 repositories marked **Delete**, following their own inspection of the repositories and projects. The user also confirmed the three **Archive** decisions. No GitHub changes have yet been executed: the currently connected GitHub toolset exposes repository reads but no repository delete or archive mutation operations. Do not represent any repository as deleted or archived until its state is verified on GitHub.
 
 ## Public repositories (21)
 
@@ -60,11 +60,10 @@ This inventory records the user's initial disposition for every repository. Thes
 
 ## Next steps
 
-1. Treat these as the user's initial classifications; do not execute destructive actions based on this table alone.
-2. Inspect repositories proposed for deletion and archive, checking purpose, contents, forks, dependencies, and any unique work worth preserving.
-3. Inspect the Keep and Improve repositories to establish priorities and concrete remediation.
-4. After repository classification and cleanup decisions are settled, the user will provide their CV and a screenshot of their GitHub account page.
-5. Use those materials and the agreed repository priorities to create the personalized profile repository named exactly `Rayenbouzaien` and its profile README/page.
+1. User has confirmed the 19 Delete and 3 Archive decisions; repositories remain unchanged until an authorized write-capable GitHub integration or user-side action is available.
+2. Retain the five Keep repositories and schedule the three Improve repositories for focused work.
+3. After repository cleanup is completed, the user will provide their CV and a screenshot of their GitHub account page.
+4. Use those materials and the agreed repository priorities to create the personalized profile repository named exactly `Rayenbouzaien` and its profile README/page.
 
 ## Data limitations
 
