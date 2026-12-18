@@ -8,7 +8,7 @@
 
 The repository inventory and approved cleanup are complete: 30 repositories inventoried, 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). The CV and GitHub profile screenshot have now been supplied and reviewed.
 
-The public special profile repository `Rayenbouzaien/Rayenbouzaien` contains a CV-based profile README. Content is restricted to information supported by the CV or the user's actual GitHub presence, plus a short section describing the planned 13-project collection. Do not add individual projects or claims that the user has not explicitly confirmed. The README was updated to use a simple two-column language table and a repository-generated contribution graph. The GitHub Actions workflow was created and its first run was queued; the generated SVG and successful run still need verification.
+The public special profile repository `Rayenbouzaien/Rayenbouzaien` contains a CV-based profile README. Content is restricted to information supported by the CV or the user's actual GitHub presence, plus a short section describing the planned 13-project collection. Do not add individual projects or claims that the user has not explicitly confirmed. The README uses a simple two-column language table and a repository-generated contribution graph. The first two graph workflow runs failed at checkout: the logs show Git attempting to fetch the event's commit SHA, which was not available as a remote ref. The workflow has been updated to explicitly check out `main`; run #3 is queued and must be verified, including the generated SVG files and rendered README, before calling the graph fixed.
 
 Do not start the Repository Auditor or Taurus. Both are deferred.
 
@@ -59,7 +59,7 @@ Do not start the Repository Auditor or Taurus. Both are deferred.
 
 ## Status
 
-The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published and verified. The next task is to review its live rendering and refine visual assets or dynamic components if needed. The Repository Auditor and Taurus remain deferred.
+The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published and verified. The contribution graph workflow is being debugged; do not mark it complete until the workflow succeeds, both SVG files exist, and the rendered profile displays the graph. The Repository Auditor and Taurus remain deferred.
 
 ## Graph navigation
 
