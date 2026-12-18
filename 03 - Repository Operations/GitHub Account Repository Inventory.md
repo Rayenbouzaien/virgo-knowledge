@@ -70,8 +70,9 @@ This inventory records the user's initial disposition and the verified cleanup o
 1. Repository cleanup is complete and independently verified.
 2. Profile README and contribution graph work are complete.
 3. Audit the eight retained repositories sequentially, adapting criteria to each repository's purpose and stack.
-4. First repository under audit: [`cryptanalysis-toolkit`](https://github.com/Rayenbouzaien/cryptanalysis-toolkit). Its initial remote inspection is recorded in [[cryptanalysis-toolkit Audit]].
-5. After each audit, agree on prioritized improvements, implement only approved changes, verify them, and update this knowledge base before moving to the next repository.
+4. First active repository under audit: [`PRO-PFE-YOPY`](https://github.com/Rayenbouzaien/PRO-PFE-YOPY). Its initial remote inspection is recorded in [[PRO-PFE-YOPY Audit]].
+5. The `cryptanalysis-toolkit` audit is paused while the user finishes active development there next week; see [[cryptanalysis-toolkit Audit]].
+6. After each audit, agree on prioritized improvements, implement only approved changes, verify them, and update this knowledge base before moving to the next repository.
 
 ## Data limitations
 
