@@ -4,9 +4,9 @@ The roadmap is outcome-driven. It prioritizes improving the user's real GitHub p
 
 | Week | Focus | Required outcome |
 |---|---|---|
-| 1 | Profile and account presentation | **Next:** review current profile using the user's CV and account screenshot; improve profile README and pinned repositories after assessment |
-| 2 | Repository inventory and classification | **Completed at inventory/classification level:** 30 repositories inventoried and user-classified. A deeper technical audit of retained repositories remains future work where useful. |
-| 3 | Approved cleanup and prioritization | **Cleanup completed:** 19 deletions and 3 archives independently verified; 8 repositories retained. Select a flagship after profile review and retained-repository assessment. |
+| 1 | Profile and account presentation | **In progress:** CV and profile screenshot reviewed; prepare the profile README draft for user approval |
+| 2 | Repository inventory and classification | **Completed:** 30 repositories inventoried and user-classified. |
+| 3 | Approved cleanup and prioritization | **Cleanup completed:** 19 deletions and 3 archives independently verified; 8 repositories retained (5 Keep, 3 Improve). |
 | 4 | Repository standards | README and setup quality improved; license decisions documented; contribution guidance and templates added where appropriate |
 | 5 | Git workflow, Issues and Projects | Branching, commits, pull requests, reviews, labels, milestones, and project tracking practiced |
 | 6 | Security baseline | Account 2FA and relevant repository security controls reviewed, configured where available, and verified |
@@ -28,7 +28,7 @@ A week or phase is complete only when:
 ## Strategy
 
 1. Improve the GitHub profile first.
-2. Inventory and manually audit all repositories.
+2. Inventory and manually audit repositories.
 3. Agree on repository classifications and cleanup actions.
 4. Select one flagship repository and improve it end-to-end.
 5. Apply proven standards and controls to other repositories.
@@ -41,8 +41,11 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - Repository inventory and user classification: completed (30 repositories).
 - Approved cleanup: completed and independently verified (19 deleted, 3 archived).
 - Remaining inventory: 8 repositories (5 Keep, 3 Improve).
-- Current next step: GitHub profile review. The user will continue in a new chat in the same Virgo project and provide a CV and screenshot of the GitHub account page.
-- Do not repeat the cleanup or ask for repository classifications again. Do not start the Repository Auditor.
+- CV and GitHub profile screenshot received; initial profile assessment completed.
+- Current next step: prepare a profile README draft for user approval. The special profile repository lookup for `Rayenbouzaien/Rayenbouzaien` returned 404, so it does not currently exist at that path.
+- User context for accurate profile wording: third-year Computer Science / Software Engineering student; expected graduation June 2027.
+- Portfolio context: 13 zodiac-inspired projects with a shared umbrella identity planned; Virgo is first. Taurus is deferred. Didymoi replaces Gemini; Ophiuchus is the 13th. The umbrella identity is not yet named or designed.
+- Do not repeat repository cleanup or ask for repository classifications again. Do not start the Repository Auditor or Taurus.
 
 ## Connected notes
 
