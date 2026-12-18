@@ -4,7 +4,7 @@ The roadmap is outcome-driven. It prioritizes improving the user's real GitHub p
 
 | Week | Focus | Required outcome |
 |---|---|---|
-| 1 | Profile and account presentation | **In progress:** CV/GitHub-backed README content and language layout are in place. Contribution graph workflow is verified successful; both SVGs are committed to `main`. Remaining task: visually verify the rendered profile in light and dark themes. |
+| 1 | Profile and account presentation | **Completed:** CV/GitHub-backed README, language layout, contribution graph, and streak-card readability reviewed and accepted by the user. |
 | 2 | Repository inventory and classification | **Completed:** 30 repositories inventoried and user-classified. |
 | 3 | Approved cleanup and prioritization | **Completed:** 19 deletions and 3 archives independently verified; 8 repositories retained (5 Keep, 3 Improve). |
 | 4 | Repository standards | README and setup quality improved; license decisions documented; contribution guidance and templates added where appropriate |
@@ -46,7 +46,8 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - Contribution graph: fixed and verified. The repository uses Git SHA-256 object format; workflow checkout now initializes with `git init --object-format=sha256`, configures the Actions token, fetches `main`, and checks out `FETCH_HEAD`. The generated light and dark SVGs are staged, committed only when changed, and pushed with an explicit `git push origin HEAD:main`.
 - Verification evidence: workflow run #5 / ID `50333523526` completed successfully. All steps passed, including checkout, generation, and commit/push. Both `dist/github-contribution-grid-snake.svg` and `dist/github-contribution-grid-snake-dark.svg` were confirmed present on `main`. Commit: `67874a6de0bed29a9f3502721db698349f331144402fc6fc1f245dade3186caa`.
 - Earlier failed runs remain in Actions history but are superseded; do not treat them as the current workflow status.
-- **Next action:** inspect the live rendered GitHub profile and verify the contribution graph in both light and dark themes. Only then close Week 1 / Phase 1.
+- **Phase 1 closure:** user confirmed the visual review. The streak card was adjusted so current streak, longest streak, and total contribution numbers use `EAF6FF`; README changes were committed and fetched back for verification (commits `7edab02` and `54ae600`).
+- **Next action:** choose one flagship repository from the 8 retained repositories (5 Keep, 3 Improve) for a structured audit covering README/setup, architecture, tests, security, dependencies, and CI/CD. Repository Auditor remains deferred until manual audit criteria are validated.
 - Do not repeat repository cleanup or ask for repository classifications again. Do not start the Repository Auditor or Taurus.
 
 ## Connected notes
