@@ -308,3 +308,33 @@ Runs #1–#3 of `dependency-refresh.yml` failed. The job log shows that the earl
 - Repository rulesets: https://github.com/Rayenbouzaien/PRO-PFE-YOPY/settings/rules
 
 **Current conclusion:** The CI/security workflow is no longer absent, but it is not green. The missing Python requirements file reference has been corrected. JavaScript tests, npm advisories, Composer lock consistency, Dependency Graph availability, complete CodeQL execution, and active branch protection remain unresolved or awaiting the current run's result.
+
+
+### 13.7 Follow-up test-harness corrections and latest validation
+
+Additional root causes were identified from the Jest run:
+- `BehaviorCollector.test.js` installed fake timers before loading the class into a VM sandbox, then replaced them per test. The sandbox retained the original timer functions, so later `advanceTimersByTime()` calls did not advance callbacks created inside the sandbox. The suite now keeps one fake-timer implementation for the full test file, resets the fake clock between cases, and clears timer state.
+- The consecutive-flush test had an incorrect call-count expectation because the nested setup had already recorded an event before the test recorded another. The test now clears the beacon mock after the first flush before asserting the second flush.
+- The memory-game test file loads the game script once per worker, so closure-owned game state persisted across tests. The suite now invokes the existing reset helper before each case.
+
+Commits:
+- [719e914b](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/719e914b) — initial BehaviorCollector fake-timer isolation correction.
+- [82c5f6a5](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/82c5f6a5) — initial memory-game state reset correction.
+- [bc1906d1](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/bc1906d1) — keep the VM-captured fake timer implementation stable and correct consecutive-flush assertion.
+- [9b7d8d96](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/9b7d8d96) — reset closure-owned memory-game state between cases.
+
+The dependency-refresh run #5 used commit `a735e45e` (before the final two test corrections) and reached the JavaScript suite. It reported **3 failed, 115 passed**. The three failures were:
+- idle-duration value expected 2 seconds but received 0;
+- session-duration expected greater than zero but received 0;
+- consecutive flush beacon assertion.
+
+These three failures directly correspond to the timer and mock corrections above. The next full main-branch CI run is #54 at commit `2f682e56`; it was queued at the time of this update, so the corrections are not yet marked as verified.
+
+The Python test/audit job passed in run #52:
+- **82 Python tests passed**.
+- The pip-audit step completed successfully.
+Semgrep also completed with **0 findings across 180 PHP files** in run #52. The overall run did not finish cleanly because the JavaScript job was cancelled by a later commit and PHP/npm audit jobs still failed.
+
+A one-time history-rewrite workflow file was removed in commit [2f682e56](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/2f682e56) after its use. The active history rewrite is not being repeated.
+
+**Current status remains not green:** the final JavaScript fixes await run #54; Composer manifest/lock mismatch and npm advisories remain open; dependency refresh run #5 failed before reaching Composer; the next dependency refresh must be triggered after run #54 confirms the test corrections.
