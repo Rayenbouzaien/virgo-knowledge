@@ -4,7 +4,7 @@ The roadmap is outcome-driven. It prioritizes improving the user's real GitHub p
 
 | Week | Focus | Required outcome |
 |---|---|---|
-| 1 | Profile and account presentation | **In progress:** special profile repository created; CV-based README draft prepared; refine professional visual design and dynamic components, then obtain approval before publishing |
+| 1 | Profile and account presentation | **Completed:** CV-based profile README published to the special profile repository and read back for verification; includes the planned 13-project collection. Next: inspect the rendered profile and refine visual assets if needed. |
 | 2 | Repository inventory and classification | **Completed:** 30 repositories inventoried and user-classified. |
 | 3 | Approved cleanup and prioritization | **Cleanup completed:** 19 deletions and 3 archives independently verified; 8 repositories retained (5 Keep, 3 Improve). |
 | 4 | Repository standards | README and setup quality improved; license decisions documented; contribution guidance and templates added where appropriate |
@@ -42,9 +42,9 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - Approved cleanup: completed and independently verified (19 deleted, 3 archived).
 - Remaining inventory: 8 repositories (5 Keep, 3 Improve).
 - CV and GitHub profile screenshot received; initial profile assessment completed.
-- Current next step: prepare a profile README draft for user approval. The special profile repository lookup for `Rayenbouzaien/Rayenbouzaien` returned 404, so it does not currently exist at that path.
+- Profile README: published to `Rayenbouzaien/Rayenbouzaien` and verified by fetching the committed file. Next step is a visual review of the rendered GitHub profile.
 - User context for accurate profile wording: third-year Computer Science / Software Engineering student; expected graduation June 2027.
-- Portfolio context: 13 zodiac-inspired projects with a shared umbrella identity planned; Virgo is first. Taurus is deferred. Didymoi replaces Gemini; Ophiuchus is the 13th. The umbrella identity is not yet named or designed.
+- Portfolio context: the published README introduces a long-term collection of 13 zodiac-inspired projects. Virgo is first and Taurus is planned next. Didymoi replaces Gemini; Ophiuchus is the 13th. The collection is clearly marked as planned scope rather than completed work.
 - Do not repeat repository cleanup or ask for repository classifications again. Do not start the Repository Auditor or Taurus.
 
 ## Connected notes
