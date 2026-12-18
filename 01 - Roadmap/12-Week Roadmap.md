@@ -47,7 +47,7 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - Verification evidence: workflow run #5 / ID `50333523526` completed successfully. All steps passed, including checkout, generation, and commit/push. Both `dist/github-contribution-grid-snake.svg` and `dist/github-contribution-grid-snake-dark.svg` were confirmed present on `main`. Commit: `67874a6de0bed29a9f3502721db698349f331144402fc6fc1f245dade3186caa`.
 - Earlier failed runs remain in Actions history but are superseded; do not treat them as the current workflow status.
 - **Phase 1 closure:** user confirmed the visual review. The streak card was adjusted so current streak, longest streak, and total contribution numbers use `EAF6FF`; README changes were committed and fetched back for verification (commits `7edab02` and `54ae600`).
-- **Next action:** choose one flagship repository from the 8 retained repositories (5 Keep, 3 Improve) for a structured audit covering README/setup, architecture, tests, security, dependencies, and CI/CD. Repository Auditor remains deferred until manual audit criteria are validated.
+- **Phase 2 start:** user selected a sequential audit of all eight retained repositories, one by one. First: `cryptanalysis-toolkit`. Initial remote inspection is recorded in [[../03 - Repository Operations/cryptanalysis-toolkit Audit|the audit record]]. Local test execution and settings/security evidence remain pending. Repository Auditor remains deferred until manual audit criteria are validated.
 - Do not repeat repository cleanup or ask for repository classifications again. Do not start the Repository Auditor or Taurus.
 
 ## Connected notes
