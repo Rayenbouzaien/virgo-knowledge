@@ -1,12 +1,13 @@
 # Repository Audit — PRO-PFE-YOPY
 
-**Status:** In progress — initial remote inspection  
+**Status:** In progress — security and repository-hygiene remediation completed; application-level audit pending  
 **Audit date:** 2026-12-18  
 **Repository:** [Rayenbouzaien/PRO-PFE-YOPY](https://github.com/Rayenbouzaien/PRO-PFE-YOPY)  
 **Visibility:** Public  
 **Default branch:** `main`  
 **Repository size reported by GitHub:** 310,221 KB (approximately 303 MiB)  
-**Latest inspected tree SHA:** `ee43c98db74944f14c16253a779a79566db5adfe`
+**Initial inspected tree SHA:** `ee43c98db74944f14c16253a779a79566db5adfe`  
+**Remediated `main` commit:** `7b4a7d482385b570b49acbf2dec6cdeadf892836`
 
 > This is a remote first-pass audit of GitHub metadata and tracked files. No code was changed and no tests were executed. The repository is public, so tracked files and historical content must be treated as externally accessible.
 
@@ -180,3 +181,71 @@ The audit is not complete. Do not make broad cleanup changes while the PFE is ac
 - Test runner: https://github.com/Rayenbouzaien/PRO-PFE-YOPY/blob/main/yopy-platform/TEST_RUNNER.md
 - Composer manifest: https://github.com/Rayenbouzaien/PRO-PFE-YOPY/blob/main/yopy-platform/composer.json
 - Pull requests: https://github.com/Rayenbouzaien/PRO-PFE-YOPY/pulls
+
+## 12. Security and repository-hygiene remediation — 2026-12-18
+
+**Status:** Current branch tips remediated and verified. Historical Git objects are not yet purged. Application-level security review and runtime testing remain pending.
+
+### 12.1 Exposed material found
+
+The initial `main` audit found a tracked PHP session cookie in the pentest cookie file. Follow-up searches found further sensitive material:
+- A tracked local password-reset email log containing an email address and reset URL/token.
+- SQLMap report files that persisted PHP session-cookie values in recorded command lines.
+- Target definition files containing account identifiers, sample passwords, and CSRF/reset-flow values.
+- SQLMap output directories containing generated logs and SQLite session databases.
+
+The user confirmed that YOPY ran only on local XAMPP installations and that all project/XAMPP installations were deleted. The associated local PHP session storage is therefore presumed removed. No session value or reset token is reproduced in this knowledge record.
+
+### 12.2 Changes made to `main`
+
+Commit: [7b4a7d4](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/7b4a7d482385b570b49acbf2dec6cdeadf892836)
+
+- Removed **7,677 tracked files** (approximately **47.1 MB**) from the current tree.
+- Removed tracked `node_modules/` (5,675 files) and Composer `vendor/` (1,738 files); retained dependency manifests and lockfiles.
+- Removed generated coverage directories (186 files), Python bytecode/cache files (10), SQLMap generated output (59 files), SQLite session artifacts (5), application/test logs, and the tracked session-cookie file.
+- Removed generated pentest reports containing recorded session-cookie values and old target lists containing local test account/reset/CSRF values. Retained the general pentest report, admin/API target definitions, and runner source.
+- Added a root-level `.gitignore` covering environment files, credentials/cookies, dependency directories, coverage, logs, SQLMap output, Python caches, local databases/session stores, and common temporary/OS files.
+- Added a root README describing the actual stack and deterministic/rule-based analysis without claiming ML/LLM usage.
+- Added `cookies.example.txt` with a non-functional placeholder.
+- Updated the pentest README to require disposable local accounts, synthetic data, and ignored local cookie/output files.
+- Updated the SQLMap PowerShell runner to default to the retained admin target list and redact the cookie argument in its generated summary report.
+
+### 12.3 Other branch tips remediated
+
+The cleanup was applied to all seven branch tips, not just the default branch. Each non-main branch also received the same root `.gitignore`.
+
+| Branch | Final tip commit | Cleanup evidence |
+|---|---|---|
+| `main` | [7b4a7d4](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/7b4a7d482385b570b49acbf2dec6cdeadf892836) | 7,677 files removed |
+| `RahmaJnayah-dash` | [5713051](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/571305154e7def9a8b818bea35d41ca27d05df4a) | 86 files removed; ignore rules applied |
+| `arsalen` | [42df629](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/42df629c4d8e61b4efc9e8a4aaa1b3a8b62c1caf) | 7,663 files removed; ignore rules applied |
+| `backup` | [acf18ec](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/acf18ec7819255320234b90229ebc7a59212ef20) | 86 files removed; ignore rules applied |
+| `dash` | [aca1ff1](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/aca1ff1226ca991e64d5af195ca30744be592330) | Local runtime log removed; ignore rules applied |
+| `rayen` | [e924549](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/e924549a4837e7e5fe7f32559d668d4082bb36c1) | Local `.env` and runtime log removed; ignore rules applied |
+| `revert-6-arsalen` | [91720f2](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/91720f2681b52e869f9fc59593489603d4af75d9) | 86 files removed; ignore rules applied |
+
+Verification against every current branch-tip recursive tree:
+- All seven branches contain a root `.gitignore`.
+- Zero tracked `cookies.txt` files or real `.env` files.
+- Zero tracked `.log` files or local SQLite/database artifacts.
+- Zero tracked `node_modules/` or `vendor/` files.
+- Zero tracked coverage output, SQLMap output, or Python bytecode/cache files.
+
+The remediated `main` tree contains 537 entries (424 blobs), compared with 9,423 entries in the initial tree.
+
+### 12.4 Important limitation — Git history is not yet purged
+
+These changes remove sensitive files from the **current tips** of all seven branches. They do not erase the old blobs from historical commits. The original session cookie, reset URL/token, and cookie-bearing pentest reports may still be retrievable by commit SHA or other retained Git references until history cleanup is completed.
+
+No history rewrite was performed. Rewriting history across a shared repository is a force-push operation that changes commit IDs and can disrupt collaborators, tags, pull requests, and existing clones. The next security decision is to authorize a coordinated history rewrite using `git-filter-repo` (including all affected branches and tags) or request GitHub Support's sensitive-data removal process. Do not describe the historical exposure as fully erased until that work is independently verified.
+
+### 12.5 Validation limits and remaining work
+
+- No PHP, JavaScript, or Python tests were run: no local project runtime/database was available in this remote-only session.
+- The SQLMap runner was reviewed and updated remotely but was not executed in PowerShell.
+- Dependency vulnerability audits, code-level authorization/session/CSRF review, and controlled SQL injection retesting remain pending.
+- No GitHub Actions workflow, branch protection, push protection, or repository security setting was enabled or changed in this pass.
+- The earlier SQLMap report's 17 potential-injection and 13 inconclusive cases remain unverified historical evidence; no exploitability conclusion is made.
+- The root README and ignore rules are in place. Repository description/topics, license decision, CI, and the legacy `yopy admin/` directory review remain open.
+
+**Current conclusion:** The current branch tips have been cleaned and verified, and the pentest runner's report output has been hardened. The repository is not yet security-cleared because historical sensitive blobs remain reachable and the application has not undergone a fresh runtime/security test cycle.
