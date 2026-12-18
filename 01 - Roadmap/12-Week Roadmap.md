@@ -4,7 +4,7 @@ The roadmap is outcome-driven. It prioritizes improving the user's real GitHub p
 
 | Week | Focus | Required outcome |
 |---|---|---|
-| 1 | Profile and account presentation | **Completed:** CV-based profile README published to the special profile repository and read back for verification; includes the planned 13-project collection. Next: inspect the rendered profile and refine visual assets if needed. |
+| 1 | Profile and account presentation | **In progress:** profile README content tightened to CV/GitHub-backed facts and the planned 13-project collection only; language layout changed to a compact table; a GitHub Actions workflow now generates the contribution graph. Verify that the workflow succeeds and the SVG renders before marking this visual task complete. |
 | 2 | Repository inventory and classification | **Completed:** 30 repositories inventoried and user-classified. |
 | 3 | Approved cleanup and prioritization | **Cleanup completed:** 19 deletions and 3 archives independently verified; 8 repositories retained (5 Keep, 3 Improve). |
 | 4 | Repository standards | README and setup quality improved; license decisions documented; contribution guidance and templates added where appropriate |
