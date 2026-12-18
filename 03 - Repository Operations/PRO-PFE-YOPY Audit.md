@@ -209,6 +209,7 @@ Commit: [7b4a7d4](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/7b4a7d482
 - Added `cookies.example.txt` with a non-functional placeholder.
 - Updated the pentest README to require disposable local accounts, synthetic data, and ignored local cookie/output files.
 - Updated the SQLMap PowerShell runner to default to the retained admin target list and redact the cookie argument in its generated summary report.
+- Rewrote the nested application README to remove stale AI-assisted claims, link to the actual setup/architecture documentation, and match the deterministic rule-based analysis direction.
 
 ### 12.3 Other branch tips remediated
 
@@ -248,4 +249,4 @@ No history rewrite was performed. Rewriting history across a shared repository i
 - The earlier SQLMap report's 17 potential-injection and 13 inconclusive cases remain unverified historical evidence; no exploitability conclusion is made.
 - The root README and ignore rules are in place. Repository description/topics, license decision, CI, and the legacy `yopy admin/` directory review remain open.
 
-**Current conclusion:** The current branch tips have been cleaned and verified, and the pentest runner's report output has been hardened. The repository is not yet security-cleared because historical sensitive blobs remain reachable and the application has not undergone a fresh runtime/security test cycle.
+**Current conclusion:** The current branch tips have been cleaned and verified, the root and nested READMEs have been aligned with the deterministic implementation, and the pentest runner's report output has been hardened. The repository is not yet security-cleared because historical sensitive blobs remain reachable and the application has not undergone a fresh runtime/security test cycle.
