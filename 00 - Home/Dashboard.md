@@ -23,7 +23,7 @@ The graph workflow issue is resolved. The profile repository uses Git's SHA-256 
 - Earlier failed runs remain in Actions history; they are superseded by the successful run.
 - Visual review completed by the user. The profile layout and graph were accepted; the streak card's current streak, longest streak, and total contribution numbers were adjusted to near-white (`EAF6FF`) for readability.
 
-Next: continue the `Netvis3d` audit with local test execution and follow-up evidence. Then agree on its remediation priorities before proceeding to the next retained repository. Resume `cryptanalysis-toolkit` after the user's current development work finishes. Do not start the Repository Auditor or Taurus yet; both remain deferred.
+Next: continue the `PRO-PFE-YOPY` audit with application-level code review, clean-checkout setup verification, isolated test execution, and controlled security retesting. Do not mark it security-cleared until historical sensitive blobs are purged and verification is complete. Resume `cryptanalysis-toolkit` after the user's current development work finishes. `Netvis3d` remains paused. Do not start the Repository Auditor or Taurus yet; both remain deferred.
 
 ## Relevant profile context
 
