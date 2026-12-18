@@ -71,6 +71,8 @@ These rules are mandatory for all Virgo work:
 9. **Do not invent project state.** Distinguish completed, in progress, proposed, blocked, and not yet started.
 10. **Explain technical decisions.** The user is learning GitHub; explain the purpose of important settings, workflows, and tools rather than silently performing configuration.
 11. **Keep the scope focused.** Answer the current phase and immediate next action. Do not expand into distant roadmap details unless requested.
+12. **Profile content must be evidence-based.** Use only facts present in the user's CV or their actual GitHub repositories, plus the explicitly requested description of the 13-project collection. Do not invent, infer, or showcase individual projects, achievements, technologies, experience, or claims without evidence and user approval.
+13. **Respect the portfolio scope.** The profile README should mention the 13-project collection as a collection. Do not create a project showcase or describe individual collection projects unless the user asks.
 
 ## Current position — updated 2026-12-18
 
