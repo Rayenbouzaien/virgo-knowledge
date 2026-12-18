@@ -4,9 +4,9 @@ The roadmap is outcome-driven. It prioritizes improving the user's real GitHub p
 
 | Week | Focus | Required outcome |
 |---|---|---|
-| 1 | Profile and account presentation | Current profile reviewed; personalized profile README improved; profile presentation and pinned repositories considered |
-| 2 | Repository inventory and manual audit | Complete repository inventory; each repository assessed using the audit checklist; Keep / Improve / Archive / Delete proposals recorded |
-| 3 | Approved cleanup and flagship selection | Approved cleanup actions completed; one flagship repository selected; no destructive action without explicit approval |
+| 1 | Profile and account presentation | **Next:** review current profile using the user's CV and account screenshot; improve profile README and pinned repositories after assessment |
+| 2 | Repository inventory and classification | **Completed at inventory/classification level:** 30 repositories inventoried and user-classified. A deeper technical audit of retained repositories remains future work where useful. |
+| 3 | Approved cleanup and prioritization | **Cleanup completed:** 19 deletions and 3 archives independently verified; 8 repositories retained. Select a flagship after profile review and retained-repository assessment. |
 | 4 | Repository standards | README and setup quality improved; license decisions documented; contribution guidance and templates added where appropriate |
 | 5 | Git workflow, Issues and Projects | Branching, commits, pull requests, reviews, labels, milestones, and project tracking practiced |
 | 6 | Security baseline | Account 2FA and relevant repository security controls reviewed, configured where available, and verified |
@@ -35,6 +35,14 @@ A week or phase is complete only when:
 6. Build the Repository Auditor only after the manual audit process has established useful, evidence-based rules.
 
 The schedule is a guide, not a reason to skip prerequisites. If a phase takes longer, continue until its outcome is verified.
+
+## Progress checkpoint — 2026-12-18
+
+- Repository inventory and user classification: completed (30 repositories).
+- Approved cleanup: completed and independently verified (19 deleted, 3 archived).
+- Remaining inventory: 8 repositories (5 Keep, 3 Improve).
+- Current next step: GitHub profile review. The user will continue in a new chat in the same Virgo project and provide a CV and screenshot of the GitHub account page.
+- Do not repeat the cleanup or ask for repository classifications again. Do not start the Repository Auditor.
 
 ## Connected notes
 
