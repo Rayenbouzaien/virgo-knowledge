@@ -4,7 +4,7 @@ The roadmap is outcome-driven. It prioritizes improving the user's real GitHub p
 
 | Week | Focus | Required outcome |
 |---|---|---|
-| 1 | Profile and account presentation | **In progress:** profile README content tightened to CV/GitHub-backed facts and the planned 13-project collection only; language layout changed to a compact table; a GitHub Actions workflow now generates the contribution graph. Verify that the workflow succeeds and the SVG renders before marking this visual task complete. |
+| 1 | Profile and account presentation | **In progress:** profile README content tightened to CV/GitHub-backed facts and the planned 13-project collection only; language layout changed to a compact table; contribution graph workflow checkout failure diagnosed and fixed by explicitly checking out `main`. Verify the new run, generated SVGs, and rendered README before marking complete. |
 | 2 | Repository inventory and classification | **Completed:** 30 repositories inventoried and user-classified. |
 | 3 | Approved cleanup and prioritization | **Cleanup completed:** 19 deletions and 3 archives independently verified; 8 repositories retained (5 Keep, 3 Improve). |
 | 4 | Repository standards | README and setup quality improved; license decisions documented; contribution guidance and templates added where appropriate |
@@ -21,7 +21,7 @@ The roadmap is outcome-driven. It prioritizes improving the user's real GitHub p
 
 A week or phase is complete only when:
 - The capability or improvement has been applied to the real GitHub account or a real repository.
-- The result is verified (profile review, repository state, settings evidence, workflow run, test output, release, etc.).
+- The result is verified (profile review, repository state, settings evidence, workflow run, test output, etc.).
 - The relevant note records decisions and lessons.
 - Remaining limitations are explicit.
 
@@ -45,6 +45,7 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - Profile README: published to `Rayenbouzaien/Rayenbouzaien` and verified by fetching the committed file. Next step is a visual review of the rendered GitHub profile.
 - User context for accurate profile wording: third-year Computer Science / Software Engineering student; expected graduation June 2027.
 - Portfolio context: the published README introduces a long-term collection of 13 zodiac-inspired projects. Virgo is first and Taurus is planned next. Didymoi replaces Gemini; Ophiuchus is the 13th. The collection is clearly marked as planned scope rather than completed work.
+- Contribution graph: the first two GitHub Actions runs failed during checkout. Logs identified the cause: checkout attempted to fetch the event commit SHA as a remote ref, but Git could not find that ref. The workflow was amended to set `ref: main` explicitly. The new run (#3) was queued; success and SVG rendering remain unverified.
 - Do not repeat repository cleanup or ask for repository classifications again. Do not start the Repository Auditor or Taurus.
 
 ## Connected notes
@@ -52,7 +53,7 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - [[../00 - Home/Execution Strategy and Operating Rules|Execution strategy and operating rules]] — priorities and mandatory assistant workflow.
 - [[../02 - GitHub Domains/Domain Map|Domain map]] — capabilities covered by the roadmap.
 - [[../03 - Repository Operations/Repository Audit|Repository audit]] — practical baseline assessment.
-- [[../04 - Automation and CI-CD/Workflow Catalogue|Workflow catalogue]] — automation and quality milestones.
+- [[../04 - Automation and CI-CD/Workflow Catalogue|workflow catalogue]] — automation and quality milestones.
 - [[../05 - Security/Security Baseline|Security baseline]] — security workstream.
 - [[../06 - Learning/Official Resources|Official resources]] — primary references.
 - [[../00 - Home/Virgo Project Map|Project map]]
