@@ -8,7 +8,7 @@
 
 The repository inventory and approved cleanup are complete: 30 repositories inventoried, 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). The CV and GitHub profile screenshot have now been supplied and reviewed.
 
-The public special profile repository `Rayenbouzaien/Rayenbouzaien` contains a CV-based profile README. Content is restricted to information supported by the CV or the user's actual GitHub presence, plus a short section describing the planned 13-project collection. Do not add individual projects or claims that the user has not explicitly confirmed. The README uses a simple two-column language table and a repository-generated contribution graph. The first two graph workflow runs failed at checkout: the logs show Git attempting to fetch the event's commit SHA, which was not available as a remote ref. The workflow has been updated to explicitly check out `main`; run #3 is queued and must be verified, including the generated SVG files and rendered README, before calling the graph fixed.
+The public special profile repository `Rayenbouzaien/Rayenbouzaien` contains a CV-based profile README. Content is restricted to information supported by the CV or the user's actual GitHub presence, plus a short section describing the planned 13-project collection. Do not add individual projects or claims that the user has not explicitly confirmed. The README uses a simple two-column language table and a repository-generated contribution graph. The first three graph workflow runs failed at checkout. Run #3 exposed the actual repository-specific cause: the profile repository uses Git's SHA-256 object format, while `actions/checkout` initialized a SHA-1 repository (`fatal: mismatched algorithms: client sha1; server sha256`). The workflow now initializes Git with `git init --object-format=sha256`, configures the Actions token, fetches `main`, and checks out `FETCH_HEAD` manually. This correction is committed, but it has not yet been exercised by a new workflow run; SVG generation and rendered README remain unverified.
 
 Do not start the Repository Auditor or Taurus. Both are deferred.
 
@@ -59,7 +59,7 @@ Do not start the Repository Auditor or Taurus. Both are deferred.
 
 ## Status
 
-The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published and verified. The contribution graph workflow is being debugged; do not mark it complete until the workflow succeeds, both SVG files exist, and the rendered profile displays the graph. The Repository Auditor and Taurus remain deferred.
+The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published and verified. The contribution graph workflow has a new SHA-256-compatible checkout implementation; it is not verified until a fresh run succeeds, both SVG files exist, and the rendered profile displays the graph. The Repository Auditor and Taurus remain deferred.
 
 ## Graph navigation
 
