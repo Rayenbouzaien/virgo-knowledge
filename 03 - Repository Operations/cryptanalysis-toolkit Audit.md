@@ -8,7 +8,7 @@
 **Primary language:** Python  
 **Latest inspected commit:** `ced88120a3224f1e5c40362f02b6aeec57bf99ba` — “Default solver to assignment rules” (2026-12-18)
 
-> This is an evidence-based first pass from GitHub metadata and tracked files. Runtime tests, local environment checks, and some security/settings checks remain unverified. Do not treat this as a completed audit.
+> This is an evidence-based first pass from GitHub metadata and tracked files. Runtime tests, local environment checks, and some security/settings checks remain unverified. The user is actively working on this project and expects to finish next week, so the audit is paused to avoid assessing a moving codebase. Resume after that work is complete.
 
 ## 1. Repository identity and purpose
 
