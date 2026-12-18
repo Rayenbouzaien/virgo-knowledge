@@ -6,9 +6,20 @@
 
 **Phase 1 — GitHub profile and account presentation (in progress)**
 
-The repository inventory and approved cleanup are complete: 30 repositories inventoried, 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). The CV and GitHub profile screenshot have now been supplied and reviewed.
+The repository inventory and approved cleanup are complete: 30 repositories inventoried, 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve).
 
-The public special profile repository `Rayenbouzaien/Rayenbouzaien` contains a CV-based profile README. Content is restricted to information supported by the CV or the user's actual GitHub presence, plus a short section describing the planned 13-project collection. Do not add individual projects or claims that the user has not explicitly confirmed. The README uses a simple two-column language table and a repository-generated contribution graph. The first three graph workflow runs failed at checkout. Run #3 exposed the actual repository-specific cause: the profile repository uses Git's SHA-256 object format, while `actions/checkout` initialized a SHA-1 repository (`fatal: mismatched algorithms: client sha1; server sha256`). The SHA-256 checkout succeeded and both SVG files were generated, but the commit step failed because `git-auto-commit-action` tried to push `main` without an upstream branch. The workflow now commits the SVGs directly and pushes explicitly with `git push origin HEAD:main`, reusing the configured Actions-token authentication. This change is committed; a fresh run must still verify the push and rendered README.
+The public special profile repository `Rayenbouzaien/Rayenbouzaien` contains a CV-based profile README. Content is restricted to information supported by the CV or the user's actual GitHub presence, plus a short section describing the planned 13-project collection. Do not add individual projects or claims that the user has not explicitly confirmed. The README uses a compact language table and a repository-generated contribution graph.
+
+### Contribution graph — verified
+
+The graph workflow issue is resolved. The profile repository uses Git's SHA-256 object format, so the workflow now initializes the checkout with `git init --object-format=sha256`, fetches `main`, and checks it out. It then generates both light and dark SVGs and commits/pushes them explicitly with `git push origin HEAD:main` rather than relying on an auto-commit action's upstream-branch detection.
+
+- Latest workflow run: [Run #5 — successful](https://github.com/Rayenbouzaien/Rayenbouzaien/actions/runs/50333523526).
+- Run ID: `50333523526`; commit: `67874a6de0bed29a9f3502721db698349f331144402fc6fc1f245dade3186caa`.
+- Verified all job steps passed: setup, SHA-256 checkout, graph generation, and commit/push.
+- Verified both files exist on `main`: `dist/github-contribution-grid-snake.svg` and `dist/github-contribution-grid-snake-dark.svg`.
+- Earlier failed runs remain in Actions history; they are superseded by the successful run.
+- Remaining validation: visually inspect the rendered public profile and confirm the graph appears correctly in both light and dark themes. Do not mark Phase 1 complete until this visual review is done.
 
 Do not start the Repository Auditor or Taurus. Both are deferred.
 
@@ -59,7 +70,7 @@ Do not start the Repository Auditor or Taurus. Both are deferred.
 
 ## Status
 
-The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published and verified. The contribution graph SVG generation succeeded, but publishing failed due to a missing Git upstream. The workflow now uses an explicit push to `origin main`; verify a fresh run and rendered profile before marking it complete. The Repository Auditor and Taurus remain deferred.
+The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published. The contribution graph workflow is now verified successful, and both generated SVGs are present on `main`. Phase 1 remains open only for visual verification of the live profile, including light/dark graph rendering. The Repository Auditor and Taurus remain deferred.
 
 ## Graph navigation
 
