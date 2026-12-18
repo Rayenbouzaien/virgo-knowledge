@@ -250,3 +250,61 @@ No history rewrite was performed. Rewriting history across a shared repository i
 - The root README and ignore rules are in place. Repository description/topics, license decision, CI, and the legacy `yopy admin/` directory review remain open.
 
 **Current conclusion:** The current branch tips have been cleaned and verified, the root and nested READMEs have been aligned with the deterministic implementation, and the pentest runner's report output has been hardened. The repository is not yet security-cleared because historical sensitive blobs remain reachable and the application has not undergone a fresh runtime/security test cycle.
+
+## 13. CI, dependency, and static-analysis remediation — 2026-12-18
+
+**Status:** CI pipeline is active but not green. One workflow configuration defect was corrected; current validation run is still executing. Dependency refresh run #4 is also executing.
+
+### 13.1 Workflow inventory and observed run behavior
+
+Two workflows are now present:
+- `.github/workflows/ci-security.yml` — JavaScript tests, PHP tests, Python tests/audit, npm and Composer audits, CodeQL (JavaScript/Python), Semgrep PHP scan, and PR dependency review.
+- `.github/workflows/dependency-refresh.yml` — controlled dependency refresh and pull-request creation.
+
+The CI workflow uses branch-scoped concurrency with `cancel-in-progress: true`. Several runs (#34–#46) were cancelled when newer commits were pushed to the same branch. This is expected concurrency behavior during rapid sequential commits, not by itself a test failure. It did, however, prevent complete results from being collected for many intermediate commits.
+
+### 13.2 Confirmed workflow defects and remediation
+
+**Python dependency installation was misconfigured.**
+- The workflow attempted to install `requirements-dev.txt`, which does not exist in the repository.
+- The actual Python test imports require `pytest`, `mysql-connector-python`, `beautifulsoup4`, and `requests`.
+- Updated the workflow to install those test dependencies plus `pip-audit`.
+- Commit: [5b7d22b](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/5b7d22bc2b0a691df1e28a08b0be793c8b0e0989).
+- The next full run (#47) includes this correction; its result must be checked before marking Python CI fixed.
+
+### 13.3 Confirmed failures and security findings
+
+| Check | Observed result | Interpretation / next action |
+|---|---|---|
+| JavaScript tests | 8 failed, 110 passed, 118 total in run #43 | Genuine test failures; failures included GSAP mock API errors and a memory-game assertion. A follow-up test commit [708dad0](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/708dad00) makes the GSAP timeline mock chainable. Run #44 was cancelled before completion; run #47 is the next validation. |
+| npm audit | 28 vulnerabilities: 1 critical, 5 high, 20 moderate, 2 low | Dependency remediation remains necessary; do not treat the audit as passed. |
+| PHP tests / Composer install | `composer.json` requires PHPUnit `^10.5.62`, while `composer.lock` still resolves PHPUnit `10.5.0` | Manifest and lockfile are inconsistent. `composer validate` exits 2 and `composer install` exits 4 before PHPUnit can execute. Refresh the lockfile within the PHP 8.2-compatible constraint, then rerun tests and audit. |
+| Python CI | Failed because `requirements-dev.txt` was missing | Workflow corrected in commit 5b7d22b; validation pending. |
+| Dependency review | Failed on Dependabot PR because GitHub Dependency Graph is disabled | Enable Dependency Graph under repository Settings → Security → Code security and analysis, then rerun PR dependency review. |
+| Semgrep | Scan completed with 0 findings across 180 PHP files in run #43 | Positive static-analysis evidence for the scanned PHP files. Run #43 was later cancelled at job level due newer commits; run #47 should provide a complete confirmation. |
+| CodeQL | Runs #43 and earlier were cancelled before completion | No passing CodeQL conclusion yet; run #47 is active. |
+
+The failed JavaScript test output is not a complete application test verdict; it is the result of the current automated test suite in the runner. No tests were run against a live database or production environment.
+
+### 13.4 Dependency-refresh workflow
+
+Runs #1–#3 of `dependency-refresh.yml` failed. The job log shows that the earlier dependency refresh did not complete the full dependency update process. Run #4 was started from commit [e8c6ff7](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/e8c6ff74) after the GSAP test mock correction and is currently in progress. Do not claim dependency remediation complete until its resulting PR exists, is reviewed, merged, and the main-branch audits pass.
+
+### 13.5 Branch protection and rulesets
+
+- The repository has a ruleset named `nothing` with enforcement set to `disabled`; it does not protect `main`.
+- The branch-protection read endpoint returned HTTP 403 because the connected GitHub integration lacks the required administration permission.
+- No branch protection has been configured or verified as active.
+- The available GitHub integration in this session exposes read-only ruleset/branch-protection inspection and no ruleset creation or branch-protection write action. Therefore, this setting cannot be safely enabled from this connection.
+- Required manual action: create an active ruleset for `main` requiring pull requests and successful required status checks after the check names stabilize. Avoid requiring checks that do not yet pass.
+
+### 13.6 Current evidence links
+
+- CI run #43: https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50398673256
+- CI run #47: https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50398909048
+- Dependency refresh run #4: https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50398909000
+- CI workflow: https://github.com/Rayenbouzaien/PRO-PFE-YOPY/blob/main/.github/workflows/ci-security.yml
+- Dependency refresh workflow: https://github.com/Rayenbouzaien/PRO-PFE-YOPY/blob/main/.github/workflows/dependency-refresh.yml
+- Repository rulesets: https://github.com/Rayenbouzaien/PRO-PFE-YOPY/settings/rules
+
+**Current conclusion:** The CI/security workflow is no longer absent, but it is not green. The missing Python requirements file reference has been corrected. JavaScript tests, npm advisories, Composer lock consistency, Dependency Graph availability, complete CodeQL execution, and active branch protection remain unresolved or awaiting the current run's result.
