@@ -4,7 +4,7 @@
 
 ## Current phase
 
-**Phase 1 — GitHub profile and account presentation (in progress)**
+**Phase 1 — GitHub profile and account presentation (completed)**
 
 The repository inventory and approved cleanup are complete: 30 repositories inventoried, 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve).
 
@@ -19,9 +19,9 @@ The graph workflow issue is resolved. The profile repository uses Git's SHA-256 
 - Verified all job steps passed: setup, SHA-256 checkout, graph generation, and commit/push.
 - Verified both files exist on `main`: `dist/github-contribution-grid-snake.svg` and `dist/github-contribution-grid-snake-dark.svg`.
 - Earlier failed runs remain in Actions history; they are superseded by the successful run.
-- Remaining validation: visually inspect the rendered public profile and confirm the graph appears correctly in both light and dark themes. Do not mark Phase 1 complete until this visual review is done.
+- Visual review completed by the user. The profile layout and graph were accepted; the streak card's current streak, longest streak, and total contribution numbers were adjusted to near-white (`EAF6FF`) for readability.
 
-Do not start the Repository Auditor or Taurus. Both are deferred.
+Next: select one flagship repository from the 8 retained repositories for a structured quality, security, documentation, testing, and CI/CD audit. Do not start the Repository Auditor or Taurus yet; both remain deferred.
 
 ## Relevant profile context
 
@@ -70,7 +70,7 @@ Do not start the Repository Auditor or Taurus. Both are deferred.
 
 ## Status
 
-The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published. The contribution graph workflow is now verified successful, and both generated SVGs are present on `main`. Phase 1 remains open only for visual verification of the live profile, including light/dark graph rendering. The Repository Auditor and Taurus remain deferred.
+The Obsidian knowledge base and Virgo software repository are separate. The initial inventory covered 30 repositories (21 public, 9 private). Cleanup is complete: 19 deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). CV and profile screenshot received; initial profile assessment completed. The profile README is published. The contribution graph workflow is now verified successful, and both generated SVGs are present on `main`. Phase 1 is complete: the user confirmed the live profile visual review, and streak-stat number contrast was corrected and verified in the README. Next phase: select a flagship repository from the 8 retained repositories for a structured audit. The Repository Auditor and Taurus remain deferred.
 
 ## Graph navigation
 
