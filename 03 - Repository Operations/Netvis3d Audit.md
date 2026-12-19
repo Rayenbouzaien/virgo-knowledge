@@ -291,3 +291,32 @@ The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / u
 
 
 **CI closure update (2026-12-19):** Both GitHub Actions workflows are confirmed active. Cross-platform CI passed on Ubuntu/Windows with Python 3.11/3.14; pip-audit and CodeQL passed in PR and post-merge runs. Dependabot weekly pip/Actions updates are configured. Added live CI and Security badges to the Netvis3d root README (commit `e319a7eec2eb58b7503632de4e71579de83cb0e0`). GitHub rulesets GET returned an empty list (no rulesets). Legacy branch-protection GET returned 403 due to integration permissions. The connected GitHub toolset exposes no settings-write action, so no `main` ruleset or branch-protection change was made. Six verified required-check contexts are recorded in Netvis3d issue #2. CI implementation is complete; GitHub repository governance settings remain a separate unresolved gate.
+
+
+## CI and governance closure checkpoint — 2026-12-19
+
+### CI evidence
+
+- Latest main CI run `50512308558`: all four jobs passed — Python 3.11/3.14 on Ubuntu/Windows.
+- Latest main Security run `50512308514`: pip-audit and CodeQL both passed.
+- `.github/workflows/ci.yml` and `.github/workflows/security.yml` are active; CI runs on pushes, PRs, and weekly schedule. Dependabot weekly updates are configured for pip and GitHub Actions. Actions are pinned to verified full commit SHAs.
+- README badges are present for CI and Security.
+
+### Active main ruleset — independently verified
+
+- Ruleset: `main-ci-protection`, ID `29992385`, enforcement `active`, target `refs/heads/main`.
+- Six required status contexts: `CI / Python 3.11 / ubuntu-latest`, `CI / Python 3.11 / windows-latest`, `CI / Python 3.14 / ubuntu-latest`, `CI / Python 3.14 / windows-latest`, `Security / Python dependency audit`, `Security / CodeQL analysis`.
+- Strict up-to-date policy enabled; branch deletion and non-fast-forward updates blocked; CodeQL threshold high-or-higher; code-quality errors enforced; no bypass actors.
+- Ruleset API detail was fetched and inspected after the user imported it. Do not report this as merely prepared or pending.
+
+### Documentation PR #9
+
+- PR [#9](https://github.com/Rayenbouzaien/Netvis3d/pull/9) documents CI/governance gates in the root README and refreshes the detailed README's stale May 26, 2026 date to December 19, 2026.
+- Latest observed runs at last poll: CI `50513321201` (four jobs in progress), Security `50513321177` (two jobs in progress), Advanced Security dynamic scan `50513326534` (in progress). No merge performed; wait for checks and inspect failures.
+
+### Remaining audit gates
+
+- Target Windows/Npcap runtime: clean install, launcher, one managed sniffer, demo replay/dashboard/API, clean shutdown; capture actual environment and test evidence.
+- GitHub secret scanning and push protection: settings not yet verified. Advanced Security dynamic AI scan being run on PR #9 is not evidence that secret scanning or push protection is enabled.
+- License and ownership: no LICENSE file; do not add one until owner confirms intended terms and rights.
+- Keep issue #2 open until runtime and security settings are verified or explicitly deferred.
