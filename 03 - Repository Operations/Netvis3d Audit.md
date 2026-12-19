@@ -394,3 +394,15 @@ The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / u
 - Post-merge main CI run #50516279694 passed all four matrix jobs. Post-merge Security run #50516279663 passed pip-audit and CodeQL.
 - Important boundary: this harness has **not** been run on the user's actual Windows/Npcap host. GitHub-hosted Windows unit tests do not prove Npcap/live-capture operation. The runtime acceptance gate remains open until the user runs the harness from an elevated PowerShell and its JSON report/server log are reviewed.
 - Netvis3d issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2) now records the merged harness and post-merge evidence. Remaining gates: actual target-host runtime report, private vulnerability reporting availability, and license/ownership confirmation.
+
+
+## Target Windows/Npcap runtime acceptance passed — 2026-12-19
+
+- The owner ran `tools/validate_windows_runtime.py` from elevated PowerShell on Windows 11, Python 3.14.0, with Npcap installed.
+- Report timestamp: `2026-12-19T18:32:27.894125+00:00`; overall status: **passed**.
+- Passed: administrator, Npcap service, Scapy interface enumeration (12 interfaces), dashboard HTTP, API session/stats, single managed sniffer startup, demo replay to authenticated REST, dashboard after replay, and graceful API/capture shutdown.
+- Replay exited 0 and 13 demo frames were visible. Shutdown assertions confirmed both `Capture stopped.` and `Application shutdown complete`.
+- The report records `api_exit_code: 3`. The harness accepts shutdown based on the explicit capture-stop and Uvicorn-shutdown log assertions; preserve this nonzero exit code as an observation rather than calling it zero. The raw server log has not been uploaded for independent review; the generated JSON was pasted by the owner.
+- PR #12 merged as `aa66671bc854488b6d6ab116e673a32814c2fbdc`; PR #13 merged as `63891999820a6c12c4a5a64bae31a422ab7f6ecf`. PR #13 CI matrix, pip-audit, and CodeQL all passed.
+- Netvis3d issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2) updated: Windows/Npcap runtime criterion checked off. Issue remains open for private vulnerability reporting availability and license/ownership confirmation.
+- The Windows/Npcap runtime acceptance gate is complete. Do not yet describe the entire repository audit as closed or fully security-cleared.
