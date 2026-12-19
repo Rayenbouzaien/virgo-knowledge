@@ -241,3 +241,33 @@ At the time this section was written, the remediation PR was still open. That st
 - Added issue [#2 — Complete runtime validation and remaining security hardening](https://github.com/Rayenbouzaien/Netvis3d/issues/2).
 
 The source remediation checkpoint is complete and merged. The Netvis3d audit itself remains **open** because runtime validation on the target Windows environment has not been performed, and issue #2 contains remaining security and repository-control work. Do not describe the repository as fully security-cleared.
+
+
+## 14. Browser-session and injection hardening — 2026-12-19
+
+A second remediation/automation PR is open: [PR #8](https://github.com/Rayenbouzaien/Netvis3d/pull/8), branch `security/browser-session-and-injection-guardrails`.
+
+### Implemented in PR #8
+- Replaced reusable query-string API tokens with a 10-minute HMAC-SHA256-signed browser session cookie (`HttpOnly`, `SameSite=Strict`; `Secure` for non-loopback binds).
+- REST APIs accept the API key in `X-API-Key` or the short-lived browser cookie. URL query-string tokens are rejected.
+- WebSocket connections authenticate using the session cookie and close when the session expires.
+- Updated both the primary dashboard and embedded fallback UI to prompt for the API token and exchange it for a browser session without putting the token in the URL.
+- Added a strict top-level Pydantic schema, typed nested frame models, generic validation errors, and a 256 KiB request cap for `/api/inject`.
+- Restored HTTP/JSON-RPC details when replaying summary frames; updated the replay tool to send `X-API-Key` from the project configuration.
+- Documented authorized capture, sensitive packet data, in-memory retention, and remote TLS/WSS requirements.
+- Expanded CI to Windows and Ubuntu on Python 3.11 and 3.14, with weekly scheduled CI.
+- Pinned checkout, setup-python, and CodeQL actions to verified full commit SHAs; Dependabot remains enabled.
+
+### Automated verification
+- Initial CI run `50509233357`: **129 passed, 1 failed**. The sole failure was the WebSocket test client not forwarding its HTTP cookie jar automatically; the test now supplies the session cookie explicitly in the WebSocket handshake.
+- Initial Security run `50509233428`: pip-audit passed; CodeQL was still in progress at the latest check.
+- Updated head commit: `29e680c385e6b71f442d3a608b8a8ef0513df242`.
+- Rerun CI `50509341749` and Security `50509341747` were pending at the latest check. Do not claim green until their final conclusions are verified.
+
+### Remaining gates
+- Merge PR #8 only after the latest CI matrix and Security workflow pass; repair any failures.
+- Run the launcher on the actual supported Windows environment with Npcap; verify exactly one sniffer, demo replay, REST/dashboard updates, and clean shutdown.
+- Verify secret scanning/push protection and configure main branch ruleset through GitHub settings. The connected GitHub integration exposes no settings mutation action for these controls.
+- Confirm license ownership/terms before adding a LICENSE file.
+
+Issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2) remains open. Netvis3d is not fully audited or security-cleared until runtime and repository-control gates are evidenced.
