@@ -110,3 +110,13 @@ The Obsidian knowledge base and Virgo software repository are separate. The init
 - A real merge attempt on PR #9 was rejected by GitHub with `6 of 6 required status checks are expected`. This exposed a configuration defect: the imported ruleset used `CI /` and `Security /` prefixes, while the actual Actions check-run names are the job names without workflow prefixes.
 - Inspected the GitHub check-runs API for PR #9 head `7dd009d2e69b1fe18d1c811b378d49326a205709`. All six required jobs passed; GitHub Advanced Security's dynamic PR scan also passed. Actual required contexts: `Python 3.11 / ubuntu-latest`, `Python 3.11 / windows-latest`, `Python 3.14 / ubuntu-latest`, `Python 3.14 / windows-latest`, `Python dependency audit`, `CodeQL analysis`.
 - Prepared corrected ruleset import file `netvis3d-main-ruleset-corrected.json`. The active ruleset has not yet been corrected; connector only provides ruleset reads, not writes. PR #9 remains open until the user imports the corrected file and GitHub recognizes all six checks.
+
+
+## Netvis3d ruleset and documentation closure update — 2026-12-19
+
+- User corrected/reimported the active repository ruleset. GitHub API verification confirms `main-ci-protection`, ID `29993079`, active on `refs/heads/main`.
+- All six required contexts now exactly match the GitHub Actions check-run names: `Python 3.11 / ubuntu-latest`, `Python 3.11 / windows-latest`, `Python 3.14 / ubuntu-latest`, `Python 3.14 / windows-latest`, `Python dependency audit`, and `CodeQL analysis`.
+- Strict up-to-date checks, deletion protection, non-fast-forward protection, CodeQL high-or-higher threshold, code-quality error threshold, and zero bypass actors are verified.
+- PR #9 was verified on head `67fe6186d0d11a72c9775db8f83ca3a05ed2be7c`; all six required checks passed, as did CodeQL and GitHub Advanced Security. It was squash-merged as `8d1601b7b5b789d6ddfe5bf60d0fb11542430db6`.
+- This supersedes earlier notes saying the ruleset contexts were wrong or PR #9 remained open. Historical ruleset ID `29992385` is superseded by current ID `29993079`.
+- Netvis3d audit remains open for Windows/Npcap runtime evidence, secret scanning/push protection verification, and license/ownership confirmation.
