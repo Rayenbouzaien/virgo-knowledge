@@ -410,3 +410,16 @@ The Dependency Review job is configured for pull requests and is skipped on push
 **Recommended branch ruleset for `main`:** require pull requests; require the checks `JavaScript tests`, `npm dependency audit`, `PHP unit tests`, `Composer dependency audit`, `Python tests and dependency audit`, `PHP syntax validation`, `PHP static security analysis`, `CodeQL static analysis (javascript)`, `CodeQL static analysis (python)`, and `Dependency review`; require the branch to be up to date; block force pushes and deletion. Do not enforce this until Dependency Review has been successfully exercised on a normal PR.
 
 **Conclusion:** YOPY's current branch tips are clean, its reachable history has been rewritten, dependency remediation is merged, and the automated main-branch CI baseline is green. The audit is still **in progress**, not security-cleared, until the dynamic SQLMap retest and branch ruleset are completed.
+
+
+## 14. Follow-up — SQL injection regression workflow repair (2026-12-19)
+
+- Inspected the actual GitHub Actions run history. The main CI/security workflow run #95 completed successfully on commit `ddc4937`.
+- The first three executions of the isolated SQL-injection regression workflow failed before SQLMap completed. Run #3 exposed a **test assertion defect**, not a confirmed SQL injection: the regression test submitted a nickname with a trailing space, while the application intentionally normalizes nickname input with PHP `trim()`. The test incorrectly expected the trailing space to survive.
+- Corrected the test payload to omit the trailing space while retaining SQL metacharacters: commit [899ab52](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/commit/899ab5269d7b0ebbf4b0bf03a335713ff03e3c0b).
+- New SQL injection regression run #4 is in progress: [run #4](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50445125341). At the latest inspection, its MariaDB service container was initializing; no SQLMap result is yet available. Do not claim a successful dynamic retest until this run completes successfully and its steps are reviewed.
+- The matching main CI/security run #96 is queued: [run #96](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50445125303).
+- Re-read the repository rulesets endpoint: the only existing ruleset, `nothing`, remains **disabled**. All currently listed branches report `protected: false`. The available GitHub connector exposes ruleset reads but no ruleset/branch-protection mutation operation; configuration is therefore still pending owner-side UI/API access.
+- No claim is made that GitHub's cached blobs or internal pull-request refs were purged by the history rewrite. Existing collaborator clones must not push their old histories.
+
+**Current conclusion:** CI/security checks have a successful baseline on run #95; the SQL injection regression is not yet passed. YOPY remains in progress and is not security-cleared.
