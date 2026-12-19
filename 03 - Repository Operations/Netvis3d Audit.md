@@ -338,3 +338,12 @@ The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / u
 - Latest Security run `50513517962`: pip-audit passed; CodeQL was still in progress at the last poll.
 - GitHub Advanced Security dynamic scan `50513520415` was still in progress at the last poll.
 - Issue #2 records the same state. PR #9 stays open; required-check context correction in the actual ruleset is the user-side action that blocks final merge validation.
+
+
+## Ruleset correction and PR #9 merge — 2026-12-19
+
+- Current active ruleset is `main-ci-protection`, ID `29993079`, targeting `refs/heads/main`; verified directly through GitHub API.
+- Six required contexts are exact: `Python 3.11 / ubuntu-latest`, `Python 3.11 / windows-latest`, `Python 3.14 / ubuntu-latest`, `Python 3.14 / windows-latest`, `Python dependency audit`, `CodeQL analysis`.
+- Strict up-to-date policy, deletion and non-fast-forward protection, CodeQL high-or-higher, code-quality errors, and no bypass actors are confirmed.
+- PR #9 passed all six required checks on head `67fe6186d0d11a72c9775db8f83ca3a05ed2be7c`, plus CodeQL and GitHub Advanced Security, then squash-merged as `8d1601b7b5b789d6ddfe5bf60d0fb11542430db6`.
+- Earlier pending/misconfigured ruleset notes are historical and superseded. Issue #2 remains open for Windows/Npcap runtime validation, secret scanning/push protection settings, and license/ownership confirmation.
