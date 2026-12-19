@@ -245,7 +245,7 @@ The source remediation checkpoint is complete and merged. The Netvis3d audit its
 
 ## 14. Browser-session and injection hardening — 2026-12-19
 
-A second remediation/automation PR is open: [PR #8](https://github.com/Rayenbouzaien/Netvis3d/pull/8), branch `security/browser-session-and-injection-guardrails`.
+A second remediation/automation PR was opened as [PR #8](https://github.com/Rayenbouzaien/Netvis3d/pull/8), branch `security/browser-session-and-injection-guardrails`; it has since been squash-merged. See Section 15 for the final merge and verification checkpoint.
 
 ### Implemented in PR #8
 - Replaced reusable query-string API tokens with a 10-minute HMAC-SHA256-signed browser session cookie (`HttpOnly`, `SameSite=Strict`; `Secure` for non-loopback binds).
@@ -259,14 +259,26 @@ A second remediation/automation PR is open: [PR #8](https://github.com/Rayenbouz
 - Pinned checkout, setup-python, and CodeQL actions to verified full commit SHAs; Dependabot remains enabled.
 
 ### Automated verification
-- Initial CI run `50509233357` and rerun `50509341749`: **129 passed, 1 failed** on each attempt. The WebSocket test used `secret-token`, but the module-level `auth_client` fixture configured `test-token`; the session endpoint therefore rejected the exchange and no cookie was created. The test now uses the fixture's configured token.
-- Initial Security run `50509233428`: pip-audit passed; CodeQL was still in progress at the latest check.
-- Latest PR head: `e4312c9b941f8d1330a653bf59657409dc3ccf54`. Await its CI and Security runs; do not claim green until final conclusions are verified.
+- Initial CI attempts `50509233357` and `50509341749` each had **129 passed, 1 failed**. The WebSocket test used `secret-token` while the module-level fixture configured `test-token`; the test was corrected to use the configured token.
+- Final PR CI run `50509462616`: **all four matrix jobs passed** (Ubuntu/Windows × Python 3.11/3.14).
+- Final PR Security run `50509462586`: **pip-audit and CodeQL passed**.
+- PR #8 squash-merged as `1f894fd0a7050a35d3aac9d889133a2b9cfe6b2b`.
+- Post-merge push runs `50509579874` (CI) and `50509579866` (Security) were queued at the latest check.
 
 ### Remaining gates
-- Merge PR #8 only after the latest CI matrix and Security workflow pass; repair any failures.
+- Verify the post-merge push workflows complete successfully.
 - Run the launcher on the actual supported Windows environment with Npcap; verify exactly one sniffer, demo replay, REST/dashboard updates, and clean shutdown.
 - Verify secret scanning/push protection and configure main branch ruleset through GitHub settings. The connected GitHub integration exposes no settings mutation action for these controls.
 - Confirm license ownership/terms before adding a LICENSE file.
 
 Issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2) remains open. Netvis3d is not fully audited or security-cleared until runtime and repository-control gates are evidenced.
+
+
+## 15. Automation PR merged — 2026-12-19
+
+- PR [#8](https://github.com/Rayenbouzaien/Netvis3d/pull/8) squash-merged into `main` as `1f894fd0a7050a35d3aac9d889133a2b9cfe6b2b`.
+- Pull-request CI run [#50509462616](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50509462616): all four jobs passed across Ubuntu/Windows and Python 3.11/3.14.
+- Pull-request Security run [#50509462586](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50509462586): pip-audit and CodeQL both passed.
+- Post-merge push CI run [#50509579874](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50509579874) and Security run [#50509579866](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50509579866) were queued at the last check; verify completion.
+- Issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2) remains open. Completed: browser query-token removal/session cookie, WebSocket expiry, strict `/api/inject` schema/body cap, and packet-data retention/handling review documentation. Outstanding: clean Windows/Npcap runtime validation, secret scanning/push protection settings, main branch ruleset, and license ownership confirmation.
+- The repository is **not** fully audited or security-cleared until those remaining gates are evidenced.
