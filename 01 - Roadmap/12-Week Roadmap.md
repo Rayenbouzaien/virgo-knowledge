@@ -59,3 +59,12 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - [[../05 - Security/Security Baseline|security baseline]] — security workstream.
 - [[../06 - Learning/Official Resources|official resources]] — primary references.
 - [[../00 - Home/Virgo Project Map|project map]]
+
+
+## Phase 2 checkpoint — 2026-12-19
+
+- `PRO-PFE-YOPY` audit and the user-approved remediation checkpoint are complete for now. PR #32 resolved the glob/minimatch Dependabot failures; npm audit reports 0 vulnerabilities. Full PR CI/security and post-merge main CI/security both passed.
+- Main protection is active through ruleset `main-protection`. It requires pull requests and blocks deletion/non-fast-forward updates, with CodeQL and code-quality thresholds. CI status checks are not currently required.
+- The user explicitly deferred PHPUnit warning/coverage work, historical GitHub cache/PR-ref review, and broader SQLi coverage.
+- **Next eligible audit: `call_safra`.** Start with inspection only; review evidence before proposing changes.
+- Keep `cryptanalysis-toolkit` paused until the user's active development work finishes. Keep `Netvis3d` paused. Treat `virgo-knowledge` as internal assistant context rather than a user-facing audit deliverable.
