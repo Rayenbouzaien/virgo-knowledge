@@ -120,3 +120,11 @@ The Obsidian knowledge base and Virgo software repository are separate. The init
 - PR #9 was verified on head `67fe6186d0d11a72c9775db8f83ca3a05ed2be7c`; all six required checks passed, as did CodeQL and GitHub Advanced Security. It was squash-merged as `8d1601b7b5b789d6ddfe5bf60d0fb11542430db6`.
 - This supersedes earlier notes saying the ruleset contexts were wrong or PR #9 remained open. Historical ruleset ID `29992385` is superseded by current ID `29993079`.
 - Netvis3d audit remains open for Windows/Npcap runtime evidence, secret scanning/push protection verification, and license/ownership confirmation.
+
+
+### Post-merge verification — 2026-12-19
+
+- Main CI run [#50514705498](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50514705498): all four Ubuntu/Windows × Python 3.11/3.14 jobs passed.
+- Main Security run [#50514705465](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50514705465): pip-audit and CodeQL both passed.
+- PR #9 is merged as `8d1601b7b5b789d6ddfe5bf60d0fb11542430db6`; active ruleset `main-ci-protection` ID `29993079` is verified with all six exact required contexts.
+- The Netvis3d audit remains open only for target-Windows/Npcap runtime validation, secret scanning/push protection verification, and license/ownership confirmation.
