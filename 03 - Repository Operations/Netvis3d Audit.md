@@ -406,3 +406,15 @@ The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / u
 - PR #12 merged as `aa66671bc854488b6d6ab116e673a32814c2fbdc`; PR #13 merged as `63891999820a6c12c4a5a64bae31a422ab7f6ecf`. PR #13 CI matrix, pip-audit, and CodeQL all passed.
 - Netvis3d issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2) updated: Windows/Npcap runtime criterion checked off. Issue remains open for private vulnerability reporting availability and license/ownership confirmation.
 - The Windows/Npcap runtime acceptance gate is complete. Do not yet describe the entire repository audit as closed or fully security-cleared.
+
+
+## MIT license merged — 2026-12-19
+
+- Owner confirmed authorship and intent to allow broad reuse, modification, and redistribution; educational/research is the project's purpose, not a restriction on downstream use.
+- Added the standard MIT License with copyright attribution to Rayen Bouzaien (2026).
+- Updated the root README to identify MIT licensing, clarify that MIT permits non-educational and commercial reuse, and retain authorized-traffic guidance plus warranty/liability language.
+- PR [#14](https://github.com/Rayenbouzaien/Netvis3d/pull/14) squash-merged successfully as `bde5be3322338006d33d66c8b25f96a5e2bbcdaf`.
+- Verified the root `LICENSE` and README MIT reference on the default branch after merge.
+- License/ownership acceptance criterion is complete.
+- Remaining audit gate: independently verify whether GitHub private vulnerability reporting is available/enabled. The connected GitHub integration cannot read that setting.
+- Netvis3d issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2) updated; it remains open for the private vulnerability reporting setting only.
