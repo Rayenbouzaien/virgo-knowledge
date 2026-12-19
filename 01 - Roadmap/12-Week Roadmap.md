@@ -99,7 +99,7 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - PR [#8](https://github.com/Rayenbouzaien/Netvis3d/pull/8) is open for short-lived browser sessions, query-token removal, WebSocket expiry, strict injection validation/body cap, replay authentication, capture-privacy documentation, SHA-pinned Actions, and a Windows/Ubuntu × Python 3.11/3.14 CI matrix with weekly CI.
 - Initial CI attempts had 129 passing tests and one WebSocket fixture-token mismatch; the test was corrected and the final matrix passed.
 - PR #8 merged as `1f894fd0a7050a35d3aac9d889133a2b9cfe6b2b`. PR CI `50509462616` passed all four matrix jobs; PR Security `50509462586` passed pip-audit and CodeQL.
-- Post-merge CI `50509579874` and Security `50509579866` were queued at the latest check. Runtime and repository-settings gates remain open.
+- Post-merge CI `50509579874` passed all four matrix jobs; Security `50509579866` passed pip-audit and CodeQL. Runtime and repository-settings gates remain open.
 
 
 ## Netvis3d automation merged — 2026-12-19
@@ -108,3 +108,8 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - CI verified Ubuntu and Windows on Python 3.11 and 3.14; pip-audit and CodeQL passed.
 - Browser sessions, WebSocket session expiry, strict injection validation/body cap, replay authentication, capture privacy documentation, SHA-pinned workflows, and weekly CI are now on `main`.
 - Remaining gates are target-Windows/Npcap runtime validation, GitHub secret scanning and push protection, main branch ruleset, and license ownership confirmation. Keep issue #2 open until evidenced.
+
+
+### Required check contexts for the pending main ruleset
+
+`CI / Python 3.11 / ubuntu-latest`; `CI / Python 3.11 / windows-latest`; `CI / Python 3.14 / ubuntu-latest`; `CI / Python 3.14 / windows-latest`; `Security / Python dependency audit`; `Security / CodeQL analysis`. These names are confirmed from the green jobs, but no ruleset was configured through the available connector.
