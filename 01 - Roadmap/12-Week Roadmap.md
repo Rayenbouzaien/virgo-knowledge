@@ -83,3 +83,12 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - Added regression tests for API bind policy and TCP reassembly memory limits.
 - CI run `50489995275` and Security run `50489995258` were still running at the latest check.
 - Do not count this repository as audited/closed yet. Merge requires green checks; closure additionally requires runtime validation.
+
+
+## NetVis3d merge checkpoint — 2026-12-19
+
+- PR #1 merged to `main` as `018bc44fdd398a035c7e2b77d35bcec8558f8c2e`.
+- Full pytest CI passed: run #50489995275.
+- pip-audit and CodeQL passed: Security run #50489995258.
+- Follow-up issue #2 tracks target-environment runtime validation, browser token/session redesign, API injection bounds, secret-scanning/push-protection verification, and main branch protection.
+- Static remediation is merged; do not close the Netvis3d audit until runtime validation is recorded.
