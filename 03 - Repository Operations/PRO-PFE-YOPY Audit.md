@@ -465,3 +465,53 @@ Reachable branch tips were checked for current tracked sensitive/generated artif
 ### Phase conclusion
 
 The requested application-test, dependency-audit, SQL-injection regression, and security-workflow work has been executed and evidence recorded. The dynamic SQL injection regression passed within the explicit scope above. The CI/security workflow passed, but npm still reports 18 moderate development/test dependency advisories and PHPUnit reports 3 warnings. **Branch protection is the only repository-control configuration blocker** that this connector cannot apply; the repository owner must enable it through GitHub settings. Therefore YOPY's automated security verification is materially improved, but it is not to be described as fully security-cleared or vulnerability-free.
+
+
+## 16. Dependabot npm update failures repaired and main protection enabled (2026-12-19)
+
+### Root cause of the two latest failed workflow runs
+
+The latest failures were GitHub-generated Dependabot security-update runs, not failures in the repository's normal CI workflow:
+
+- [Dependabot glob update #22](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50450726778) failed because Dependabot could not move the transitive glob chain to a patched release without leaving an affected version in the graph.
+- [Dependabot minimatch update #23](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50450726785) failed because the proposed safe update path would downgrade Jest 30.5.2 to Jest 29.7.0. That downgrade was rejected.
+
+The affected dependency chain is development/test tooling only: Jest 30.5.2, its glob consumers, and test-exclude. The fix preserves Jest 30 and applies explicit npm overrides:
+
+- glob: 14.0.6
+- minimatch: 11.0.10
+
+The regenerated yopy-platform/package-lock.json now resolves the audited graph to glob 14.0.6 and minimatch 11.0.10 at the root dependency tree. Both versions are present on the merged main branch.
+
+### Workflow changes and verification
+
+- Added a dedicated fix branch and PR [#32](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/pull/32).
+- Updated .github/workflows/dependency-refresh.yml so it can execute on the isolated security-fix branch and publish lockfile changes back to that branch.
+- Added a safety guard: when dependency refresh is manually run from main, its output target is security/dependency-refresh, never protected main. The workflow no longer attempts to force-push the protected default branch.
+- Dependency-refresh run [#50486906250](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50486906250) passed. It regenerated the lockfile, ran JavaScript and PHP tests, and reported:
+  - npm audit: **0 vulnerabilities**;
+  - Composer audit: **no security vulnerability advisories**;
+  - JavaScript/Jest: **118 passed / 118**;
+  - PHP/PHPUnit: **72 passed / 72**, 111 assertions, 3 warnings.
+- Full PR CI/security run [#50486910265](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50486910265) passed all jobs on the final PR commit, including JavaScript, PHP, Python, syntax validation, Semgrep, both CodeQL languages, npm and Composer audits, and Dependency Review.
+- PR #32 was squash-merged into main as commit 2f0196f4f6edca9abac1e83d7c2dbf8e5ca38021.
+- Post-merge main CI run [#50487047181](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50487047181) was still running its JavaScript CodeQL analysis at the latest check. All other jobs had completed successfully. The full PR run above already passed on the exact source tree that was merged.
+
+The two original Dependabot runs remain historical failures in GitHub Actions history; their root cause is fixed in the merged dependency graph. Do not rewrite history or claim the old run records themselves changed to success.
+
+### Main branch protection — verified active
+
+The repository now reports main.protected: true. The active ruleset is:
+
+- Name: main-protection
+- ID: 29982280
+- Enforcement: active
+- Target: refs/heads/main
+- Rules: prevent branch deletion; prevent non-fast-forward updates; require PRs; dismiss stale approvals; require review-thread resolution; enable CodeQL code-scanning protection at high-or-higher security alerts/errors; enforce code-quality errors.
+- No bypass actors.
+
+The old ruleset nothing remains disabled and is no longer the effective main protection policy. Other current working/legacy branches remain unprotected. The active ruleset does **not** include a required_status_checks rule; do not claim CI status checks are required by branch protection.
+
+### Deferred scope
+
+Per the user's direction, defer the unrelated remaining work for now: PHPUnit warning/coverage repair, historical GitHub cache/PR-ref review, and broader application SQLi coverage beyond the three retested authenticated endpoints. YOPY remains under active development and is not to be described as fully security-cleared.
