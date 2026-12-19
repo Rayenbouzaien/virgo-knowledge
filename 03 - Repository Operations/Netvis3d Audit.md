@@ -207,9 +207,9 @@ The user authorized implementation of the high-priority audit findings. Changes 
 ### Verification state
 - PR: https://github.com/Rayenbouzaien/Netvis3d/pull/1
 - PR head commit: `3982e60b7d9ef4dfd9a3099c46625b6af6939237`
-- CI run #1: `50489995275` — in progress at the latest check.
-- Security run #1: `50489995258` — in progress at the latest check.
-- The GitHub runner successfully checked out the source and initialized the CI/security jobs. Test execution, dependency audit, and CodeQL analysis had not completed at the latest observation.
+- CI run #1: `50489995275` — **completed successfully**; dependency installation and the complete pytest suite both passed.
+- Security run #1: `50489995258` — **in progress** at the latest check. The pip-audit dependency audit job completed successfully; CodeQL analysis was still running.
+- GitHub Actions successfully checked out the PR source. Full test execution and dependency audit are green; CodeQL remains the outstanding automated gate.
 - Local clone and runtime execution remain unavailable in the audit environment because outbound DNS resolution for github.com fails. No local test pass is claimed.
 - Do not merge until all PR checks complete successfully and any failures are repaired.
 
@@ -223,3 +223,10 @@ The user authorized implementation of the high-priority audit findings. Changes 
 7. Verify secret scanning/push protection and repository ruleset settings through GitHub settings.
 
 This is a remediation PR, not a completed audit. Keep Netvis3d active until merge and runtime validation are evidenced.
+
+
+### Verification update — latest observation
+- Complete pytest suite: **passed** in GitHub Actions run `50489995275`.
+- pip-audit: **passed** in Security run `50489995258`.
+- CodeQL: still in progress; no result is claimed yet.
+- PR remains open and unmerged.
