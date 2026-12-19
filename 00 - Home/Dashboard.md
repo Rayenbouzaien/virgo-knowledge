@@ -170,3 +170,6 @@ The Obsidian knowledge base and Virgo software repository are separate. The init
 
 
 **Netvis3d Windows/Npcap runtime acceptance (2026-12-19):** owner-run elevated Windows 11 / Python 3.14 / Npcap harness passed. Scapy enumerated 12 interfaces; API/session/dashboard checks passed; exactly one managed sniffer started; replay populated authenticated REST with 13 frames; dashboard reflected replay; graceful shutdown assertions confirmed capture stopped and Uvicorn shutdown completed. The report records API process exit code 3 despite successful shutdown assertions; preserve this as an observation. PR #13 UTF-8 fix merged as `63891999820a6c12c4a5a64bae31a422ab7f6ecf`; PR CI, pip-audit, and CodeQL passed. Netvis3d issue #2 now has the Windows runtime criterion checked off. Remaining gates: verify private vulnerability reporting availability and confirm or explicitly defer license/ownership. Netvis3d audit remains open.
+
+
+**Netvis3d MIT license merged (2026-12-19):** Owner authorized broad reuse and selected MIT. PR #14 squash-merged as `bde5be3322338006d33d66c8b25f96a5e2bbcdaf`; root LICENSE and README MIT reference verified on main. License/ownership gate complete. Netvis3d issue #2 remains open only for private vulnerability reporting availability verification. Do not mark the full audit closed until that setting is checked.
