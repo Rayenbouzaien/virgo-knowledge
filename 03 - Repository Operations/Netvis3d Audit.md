@@ -18,7 +18,7 @@
 - [ ] No repository topics are configured.
 - [x] Default branch is `main`.
 - [ ] No `.github/` directory or Actions workflow was found in the recursive tree.
-- [ ] No release listing was inspected yet.
+- [x] No releases were returned by the GitHub releases query on 2026-12-19.
 
 ## 2. Documentation
 
