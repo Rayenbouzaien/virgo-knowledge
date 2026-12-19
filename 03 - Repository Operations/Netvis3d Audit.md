@@ -355,3 +355,14 @@ The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / u
 - Main Security run [#50514705465](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50514705465): pip-audit and CodeQL both passed.
 - PR #9 is merged as `8d1601b7b5b789d6ddfe5bf60d0fb11542430db6`; active ruleset `main-ci-protection` ID `29993079` is verified with all six exact required contexts.
 - The Netvis3d audit remains open only for target-Windows/Npcap runtime validation, secret scanning/push protection verification, and license/ownership confirmation.
+
+
+## Netvis3d security policy PR — 2026-12-19
+
+- No pull requests were open after PR #9 had merged. Opened PR [#10](https://github.com/Rayenbouzaien/Netvis3d/pull/10), `docs(security): add vulnerability reporting policy`, adding root `SECURITY.md`.
+- The policy explains private vulnerability reporting, safe disclosure, and why packet captures/credentials/personal data must not be attached to public issues. It does not claim that secret scanning, push protection, or private vulnerability reporting settings are enabled.
+- PR CI run #50515317131 passed all four Ubuntu/Windows × Python 3.11/3.14 jobs. Security run #50515317129 passed pip-audit and CodeQL. GitHub Advanced Security run #50515320166 passed.
+- PR #10 was squash-merged as `874d662dbfb9147ac0f4841b6acdb5564a700d39`.
+- Post-merge main CI run #50515431207 and Security run #50515431179 were still running at the latest poll; verify before recording post-merge success.
+- Issue #2 was rewritten to remove contradictory historical checklist states and now records the current ruleset ID `29993079`, completed automation/governance work, PR #10 merge, and remaining acceptance criteria.
+- Remaining: target Windows/Npcap runtime validation; verify secret scanning and push protection in Settings → Advanced Security; confirm license and ownership before adding a LICENSE file.
