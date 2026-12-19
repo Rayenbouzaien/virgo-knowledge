@@ -73,4 +73,4 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 ## Scheduling update — 2026-12-19
 
 - The user deferred the `call_safra` repository audit to **February 2027**. Do not begin it before February unless the user explicitly changes the schedule.
-- Until then, keep the existing pause states intact: `cryptanalysis-toolkit` is paused pending completion of the user's active development, and `Netvis3d` remains paused. No substitute repository audit is authorized by this scheduling change.
+- `Netvis3d` is active now at the user's direction; remote/static inspection is complete and runtime validation remains pending. `cryptanalysis-toolkit` remains paused pending completion of the user's active development.
