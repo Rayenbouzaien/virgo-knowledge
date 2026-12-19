@@ -222,14 +222,14 @@ The user authorized implementation of the high-priority audit findings. Changes 
 6. Confirm the intended license and ownership before adding a LICENSE file.
 7. Verify secret scanning/push protection and repository ruleset settings through GitHub settings.
 
-This is a remediation PR, not a completed audit. Keep Netvis3d active until merge and runtime validation are evidenced.
+At the time this section was written, the remediation PR was still open. That state was superseded by Section 13 after the PR merged. Keep Netvis3d active until target-environment runtime validation is evidenced.
 
 
 ### Verification update — latest observation
 - Complete pytest suite: **passed** in GitHub Actions run `50489995275`.
 - pip-audit: **passed** in Security run `50489995258`.
-- CodeQL: still in progress; no result is claimed yet.
-- PR remains open and unmerged.
+- CodeQL: **passed**.
+- PR #1 was subsequently merged; see Section 13.
 
 
 ## 13. Remediation merged — 2026-12-19
