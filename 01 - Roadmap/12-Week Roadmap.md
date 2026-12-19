@@ -113,3 +113,6 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 ### Required check contexts for the pending main ruleset
 
 `CI / Python 3.11 / ubuntu-latest`; `CI / Python 3.11 / windows-latest`; `CI / Python 3.14 / ubuntu-latest`; `CI / Python 3.14 / windows-latest`; `Security / Python dependency audit`; `Security / CodeQL analysis`. These names are confirmed from the green jobs, but no ruleset was configured through the available connector.
+
+
+**CI closure update (2026-12-19):** Both GitHub Actions workflows are confirmed active. Cross-platform CI passed on Ubuntu/Windows with Python 3.11/3.14; pip-audit and CodeQL passed in PR and post-merge runs. Dependabot weekly pip/Actions updates are configured. Added live CI and Security badges to the Netvis3d root README (commit `e319a7eec2eb58b7503632de4e71579de83cb0e0`). GitHub rulesets GET returned an empty list (no rulesets). Legacy branch-protection GET returned 403 due to integration permissions. The connected GitHub toolset exposes no settings-write action, so no `main` ruleset or branch-protection change was made. Six verified required-check contexts are recorded in Netvis3d issue #2. CI implementation is complete; GitHub repository governance settings remain a separate unresolved gate.
