@@ -72,7 +72,7 @@ This inventory records the user's initial disposition and the verified cleanup o
 3. Sequential audit of retained repositories is in progress. YOPY's current audit and approved remediation checkpoint are complete for now; see [[PRO-PFE-YOPY Audit]].
 4. **Next planned repository (February 2027): `call_safra` (Keep).** The user deferred this audit to February 2027. Do not begin its audit before then unless the user brings it forward. When resumed, start with remote inspection and an evidence-based audit; do not change files or settings until findings are reviewed and improvements are approved.
 5. `cryptanalysis-toolkit` remains paused while the user finishes active development there. Resume its audit afterward.
-6. `Netvis3d` remains paused after initial remote inspection.
+6. **Next scheduled after Netvis3d: `call_safra` (February 2027).** The user deferred it to February; do not start earlier unless explicitly requested.
 7. Treat `virgo-knowledge` as internal assistant operating context, not a user-facing repository audit deliverable. Audit the `virgo` software repository separately when its turn arrives.
 8. After each audit, agree on prioritized improvements, implement only approved changes, verify them, and update this knowledge base before moving to the next repository.
 
