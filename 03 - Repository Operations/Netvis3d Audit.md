@@ -329,3 +329,12 @@ The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / u
 - Actual check-run names observed on PR head `7dd009d2e69b1fe18d1c811b378d49326a205709`: `Python 3.11 / ubuntu-latest`, `Python 3.11 / windows-latest`, `Python 3.14 / ubuntu-latest`, `Python 3.14 / windows-latest`, `Python dependency audit`, `CodeQL analysis`. All six were green. GitHub Advanced Security dynamic scan was also green; CodeRabbit was skipped and is not required.
 - Prepared corrected import file `netvis3d-main-ruleset-corrected.json` with exact contexts. The current ruleset remains active but misconfigured until replaced; this is the immediate blocker. No merge bypass was attempted.
 - PR #9 was updated to document exact check names and the discovered gate issue. A new CI/Security run is expected for the updated head commit `67fe6186d0d11a72c9775db8f83ca3a05ed2be7c`.
+
+
+## PR #9 latest commit validation — 2026-12-19
+
+- PR head updated to `67fe6186d0d11a72c9775db8f83ca3a05ed2be7c` to correct README check names.
+- Latest CI run `50513517936`: all four matrix jobs passed.
+- Latest Security run `50513517962`: pip-audit passed; CodeQL was still in progress at the last poll.
+- GitHub Advanced Security dynamic scan `50513520415` was still in progress at the last poll.
+- Issue #2 records the same state. PR #9 stays open; required-check context correction in the actual ruleset is the user-side action that blocks final merge validation.
