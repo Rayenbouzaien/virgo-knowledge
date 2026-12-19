@@ -92,3 +92,11 @@ The Obsidian knowledge base and Virgo software repository are separate. The init
 
 
 **CI closure update (2026-12-19):** Both GitHub Actions workflows are confirmed active. Cross-platform CI passed on Ubuntu/Windows with Python 3.11/3.14; pip-audit and CodeQL passed in PR and post-merge runs. Dependabot weekly pip/Actions updates are configured. Added live CI and Security badges to the Netvis3d root README (commit `e319a7eec2eb58b7503632de4e71579de83cb0e0`). GitHub rulesets GET returned an empty list (no rulesets). Legacy branch-protection GET returned 403 due to integration permissions. The connected GitHub toolset exposes no settings-write action, so no `main` ruleset or branch-protection change was made. Six verified required-check contexts are recorded in Netvis3d issue #2. CI implementation is complete; GitHub repository governance settings remain a separate unresolved gate.
+
+
+## Netvis3d CI and ruleset checkpoint — 2026-12-19
+
+- Latest main CI run `50512308558` passed all four matrix jobs (Python 3.11/3.14 × Ubuntu/Windows); latest main Security run `50512308514` passed pip-audit and CodeQL.
+- Imported and independently verified active ruleset `main-ci-protection` (ID `29992385`) targeting only `refs/heads/main`. It requires all four CI matrix checks plus pip-audit and CodeQL, requires the branch to be up to date, blocks deletion and force pushes, enforces CodeQL high-or-higher and code-quality errors, and has no bypass actors.
+- Opened Netvis3d documentation PR #9 to document these gates and refresh the detailed README date. At last poll, PR #9 CI, Security, and GitHub Advanced Security dynamic analysis were running; do not treat PR #9 as merged or its checks as passed yet.
+- Issue #2 updated with ruleset activation evidence. Remaining gates: Windows/Npcap live runtime validation; verify secret scanning and push protection settings; confirm intended license/ownership.
