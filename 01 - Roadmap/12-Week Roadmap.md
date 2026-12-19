@@ -127,3 +127,9 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 
 
 **Supersession notice:** Older CI closure notes stating that no `main` ruleset was configured predate the user's import. The active `main-ci-protection` ruleset is now verified on GitHub (ID `29992385`); see the checkpoint above.
+
+
+## Ruleset required-check validation — 2026-12-19
+
+- Real PR merge validation exposed a check-context mismatch: GitHub reported all six required checks as expected despite green jobs because ruleset contexts included workflow prefixes not present in actual check-run names.
+- Corrected exact contexts and generated `netvis3d-main-ruleset-corrected.json`. PR #9 remains open; do not merge until user imports the corrected ruleset and GitHub recognizes all six checks.
