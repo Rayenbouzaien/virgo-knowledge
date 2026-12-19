@@ -124,3 +124,6 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - User imported the `main-ci-protection` ruleset. GitHub API independently confirms active enforcement on `main`, six required check contexts, strict up-to-date policy, deletion/force-push protection, CodeQL and code-quality thresholds, and no bypass actors.
 - PR #9 opened for README documentation of the controls and correction of the detailed README's stale date. Its CI, Security, and Advanced Security scan were still in progress at last poll.
 - Netvis3d remains the active Phase 2 audit. Do not close it yet: Windows/Npcap runtime evidence, secret-scanning/push-protection settings, and license/ownership confirmation remain outstanding.
+
+
+**Supersession notice:** Older CI closure notes stating that no `main` ruleset was configured predate the user's import. The active `main-ci-protection` ruleset is now verified on GitHub (ID `29992385`); see the checkpoint above.
