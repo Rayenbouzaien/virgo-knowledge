@@ -97,5 +97,5 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 ## Netvis3d automation checkpoint — 2026-12-19
 
 - PR [#8](https://github.com/Rayenbouzaien/Netvis3d/pull/8) is open for short-lived browser sessions, query-token removal, WebSocket expiry, strict injection validation/body cap, replay authentication, capture-privacy documentation, SHA-pinned Actions, and a Windows/Ubuntu × Python 3.11/3.14 CI matrix with weekly CI.
-- First CI attempt had 129 passing tests and one WebSocket test-transport cookie failure. The test was corrected to send the cookie explicitly; updated CI run `50509341749` and Security run `50509341747` were pending at the latest check.
+- The first two CI attempts each had 129 passing tests and one WebSocket session test failure. Root cause: the test used `secret-token` while the module-level fixture configured `test-token`, so the session exchange was rejected. The test now uses the fixture's configured token. The latest PR head is `e4312c9b941f8d1330a653bf59657409dc3ccf54`; await its CI and Security checks.
 - Do not merge before green checks. Target-Windows Npcap runtime validation and GitHub secret-scanning/push-protection/branch-ruleset verification remain separate.
