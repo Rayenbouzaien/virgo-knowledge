@@ -155,3 +155,15 @@ The Obsidian knowledge base and Virgo software repository are separate. The init
 - The active `main-ci-protection` ruleset (ID `29993079`) and its six required CI/security checks were already independently verified.
 - Remaining Netvis3d audit gates: clean Windows/Npcap runtime validation; verify whether private vulnerability reporting is available/enabled; confirm license terms and ownership before adding a LICENSE file.
 - Do not mark the repository fully audited until those remaining gates are completed or explicitly deferred.
+
+
+## Netvis3d Windows/Npcap runtime harness — 2026-12-19
+
+- Added `netvis3d_improved/tools/validate_windows_runtime.py` and documented its use in `netvis3d_improved/README.md` through PR [#11](https://github.com/Rayenbouzaien/Netvis3d/pull/11).
+- Harness checks elevated Windows execution, Npcap service presence, Scapy interface enumeration, a single API-lifespan-managed sniffer startup, authenticated API/session access, dashboard availability, synthetic demo replay visibility through REST, and graceful API/capture shutdown. It writes `logs/windows-runtime-validation.json` and `logs/windows-runtime-validation-server.log`.
+- Corrected the README demo replay count from 13 to 11, matching the current `DEMO_EXCHANGES` list.
+- PR #11 checks passed: CI run #50516113636 (all four Ubuntu/Windows × Python 3.11/3.14 jobs), Security run #50516113648 (pip-audit and CodeQL), and GitHub Advanced Security run #50516117557.
+- PR #11 squash-merged as `a9de33b8f159aea500aab671ac47d81a1cda25aa`.
+- Post-merge main CI run #50516279694 passed all four matrix jobs. Post-merge Security run #50516279663 passed pip-audit and CodeQL.
+- Important boundary: this harness has **not** been run on the user's actual Windows/Npcap host. GitHub-hosted Windows unit tests do not prove Npcap/live-capture operation. The runtime acceptance gate remains open until the user runs the harness from an elevated PowerShell and its JSON report/server log are reviewed.
+- Netvis3d issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2) now records the merged harness and post-merge evidence. Remaining gates: actual target-host runtime report, private vulnerability reporting availability, and license/ownership confirmation.
