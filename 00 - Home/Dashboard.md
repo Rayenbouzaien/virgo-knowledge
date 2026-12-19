@@ -100,3 +100,6 @@ The Obsidian knowledge base and Virgo software repository are separate. The init
 - Imported and independently verified active ruleset `main-ci-protection` (ID `29992385`) targeting only `refs/heads/main`. It requires all four CI matrix checks plus pip-audit and CodeQL, requires the branch to be up to date, blocks deletion and force pushes, enforces CodeQL high-or-higher and code-quality errors, and has no bypass actors.
 - Opened Netvis3d documentation PR #9 to document these gates and refresh the detailed README date. At last poll, PR #9 CI, Security, and GitHub Advanced Security dynamic analysis were running; do not treat PR #9 as merged or its checks as passed yet.
 - Issue #2 updated with ruleset activation evidence. Remaining gates: Windows/Npcap live runtime validation; verify secret scanning and push protection settings; confirm intended license/ownership.
+
+
+**Supersession notice:** Earlier historical notes in this dashboard saying no ruleset existed or that governance was unconfigured predate the user's ruleset import. They are superseded by the verified active `main-ci-protection` ruleset (ID `29992385`) recorded immediately above.
