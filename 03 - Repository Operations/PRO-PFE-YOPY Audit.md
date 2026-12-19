@@ -515,3 +515,9 @@ The old ruleset nothing remains disabled and is no longer the effective main pro
 ### Deferred scope
 
 Per the user's direction, defer the unrelated remaining work for now: PHPUnit warning/coverage repair, historical GitHub cache/PR-ref review, and broader application SQLi coverage beyond the three retested authenticated endpoints. YOPY remains under active development and is not to be described as fully security-cleared.
+
+### Post-merge verification correction
+
+- Post-merge main CI/security run [#50487047181](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50487047181) has now completed successfully on merge commit `2f0196f4f6edca9abac1e83d7c2dbf8e5ca38021`.
+- All 9 executable jobs passed: npm dependency audit, PHP syntax validation, CodeQL JavaScript, JavaScript tests, Python tests and dependency audit, CodeQL Python, PHP static security analysis, PHP unit tests, and Composer dependency audit. Dependency Review was correctly skipped for a push event; it passed on PR run #50486910265.
+- The full PR run and the post-merge main run are both green. npm audit reported 0 vulnerabilities in the dependency-refresh workflow and the CI npm audit job passed.
