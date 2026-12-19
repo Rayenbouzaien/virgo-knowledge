@@ -69,12 +69,14 @@ This inventory records the user's initial disposition and the verified cleanup o
 
 1. Repository cleanup is complete and independently verified.
 2. Profile README and contribution graph work are complete.
-3. Audit the eight retained repositories sequentially, adapting criteria to each repository's purpose and stack.
-4. First active repository under audit: [`PRO-PFE-YOPY`](https://github.com/Rayenbouzaien/PRO-PFE-YOPY). Initial inspection, reachable-history rewrite, current branch-tip cleanup, dependency remediation, application fixes, and final CI evidence are recorded in [[PRO-PFE-YOPY Audit]]. All 10 current branch tips are clean and the main CI run is green; dynamic SQLMap retesting, branch protection, historical GitHub cache/PR-ref review, and PHPUnit coverage follow-up remain pending.
-5. The `Netvis3d` audit is paused after its initial remote inspection; see [[Netvis3d Audit]].
-6. The `cryptanalysis-toolkit` audit is paused while the user finishes active development there next week; see [[cryptanalysis-toolkit Audit]].
-7. After each audit, agree on prioritized improvements, implement only approved changes, verify them, and update this knowledge base before moving to the next repository.
+3. Sequential audit of retained repositories is in progress. YOPY's current audit and approved remediation checkpoint are complete for now; see [[PRO-PFE-YOPY Audit]].
+4. **Next eligible repository: `call_safra` (Keep).** Begin with remote inspection and an evidence-based audit; do not change files or settings until findings are reviewed and improvements are approved.
+5. `cryptanalysis-toolkit` remains paused while the user finishes active development there. Resume its audit afterward.
+6. `Netvis3d` remains paused after initial remote inspection.
+7. Treat `virgo-knowledge` as internal assistant operating context, not a user-facing repository audit deliverable. Audit the `virgo` software repository separately when its turn arrives.
+8. After each audit, agree on prioritized improvements, implement only approved changes, verify them, and update this knowledge base before moving to the next repository.
 
+YOPY items explicitly deferred by the user: PHPUnit warnings/coverage, historical GitHub cache and PR-ref review, and broader SQL injection coverage beyond the three retested authenticated endpoints. Its main branch protection is active, but CI status checks are not yet mandatory in the ruleset.
 ## Data limitations
 
 The initial connected listing returned 30 unique repositories: 21 public and 9 private. Following cleanup, 8 repositories remain: 5 Keep and 3 Improve. The three archived repositories are preserved but archived; the 19 Delete targets are absent. The cleanup status was checked using GitHub API reads after execution.
