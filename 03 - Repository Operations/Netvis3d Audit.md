@@ -320,3 +320,12 @@ The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / u
 - GitHub secret scanning and push protection: settings not yet verified. Advanced Security dynamic AI scan being run on PR #9 is not evidence that secret scanning or push protection is enabled.
 - License and ownership: no LICENSE file; do not add one until owner confirms intended terms and rights.
 - Keep issue #2 open until runtime and security settings are verified or explicitly deferred.
+
+
+## Ruleset merge-gate defect — 2026-12-19
+
+- Attempted to merge documentation PR #9 only after its initial CI, Security, and Advanced Security runs passed. GitHub rejected the merge with `6 of 6 required status checks are expected`.
+- Diagnosis: imported ruleset check contexts had workflow prefixes (`CI / ...`, `Security / ...`) that did not match the actual check-run names returned by GitHub's Checks API.
+- Actual check-run names observed on PR head `7dd009d2e69b1fe18d1c811b378d49326a205709`: `Python 3.11 / ubuntu-latest`, `Python 3.11 / windows-latest`, `Python 3.14 / ubuntu-latest`, `Python 3.14 / windows-latest`, `Python dependency audit`, `CodeQL analysis`. All six were green. GitHub Advanced Security dynamic scan was also green; CodeRabbit was skipped and is not required.
+- Prepared corrected import file `netvis3d-main-ruleset-corrected.json` with exact contexts. The current ruleset remains active but misconfigured until replaced; this is the immediate blocker. No merge bypass was attempted.
+- PR #9 was updated to document exact check names and the discovered gate issue. A new CI/Security run is expected for the updated head commit `67fe6186d0d11a72c9775db8f83ca3a05ed2be7c`.
