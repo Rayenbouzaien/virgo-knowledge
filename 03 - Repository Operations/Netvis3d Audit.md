@@ -373,3 +373,12 @@ The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / u
 - Main CI run [#50515431207](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50515431207) completed successfully: all four Ubuntu/Windows × Python 3.11/3.14 jobs passed.
 - Main Security run [#50515431179](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50515431179) completed successfully: pip-audit and CodeQL passed.
 - PR #10 is merged and post-merge CI/security are green. The security-reporting policy is now on `main`.
+
+
+## Netvis3d security-settings confirmation — 2026-12-19
+
+- The repository owner explicitly confirmed that **secret scanning** and **push protection** are enabled in GitHub Settings → Advanced Security.
+- Updated Netvis3d issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2): both controls are now checked off, with the evidence correctly labeled as owner-confirmed rather than independently API-verified (the connected GitHub integration does not expose these settings).
+- The active `main-ci-protection` ruleset (ID `29993079`) and its six required CI/security checks were already independently verified.
+- Remaining Netvis3d audit gates: clean Windows/Npcap runtime validation; verify whether private vulnerability reporting is available/enabled; confirm license terms and ownership before adding a LICENSE file.
+- Do not mark the repository fully audited until those remaining gates are completed or explicitly deferred.
