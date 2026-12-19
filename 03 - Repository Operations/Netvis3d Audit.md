@@ -1,6 +1,6 @@
 # Repository Audit — Netvis3d
 
-**Status:** Active audit — remote/static inspection complete; runtime validation remains pending.  
+**Status:** Active audit — static remediation PR opened; CI/security checks running; local runtime validation remains pending.  
 **Audit dates:** 2026-12-18 to 2026-12-19  
 **Repository:** [Rayenbouzaien/Netvis3d](https://github.com/Rayenbouzaien/Netvis3d)  
 **Visibility:** Public  
@@ -187,3 +187,39 @@ NetVis3D has a coherent Python architecture, meaningful tests, explicit configur
 - [TCP reassembler](https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/capture/tcp_reassembler.py)
 - [Primary dashboard](https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/visualization/web/public/index.html)
 - [API tests](https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/tests/test_api.py)
+
+
+## 12. Remediation implementation — 2026-12-19
+
+The user authorized implementation of the high-priority audit findings. Changes were made on branch `security/runtime-audit-remediation` and submitted as [PR #1](https://github.com/Rayenbouzaien/Netvis3d/pull/1).
+
+### Implemented in PR #1
+- Fail-closed API binding policy: unauthenticated operation is allowed only on loopback; non-loopback binds require an API token of at least 32 characters.
+- Added regression tests for loopback, external bind, and token-length policy.
+- Escaped packet-derived values in the inline fallback dashboard and constrained dynamic color values.
+- Removed the duplicate standalone sniffer process; the FastAPI lifespan already starts the sniffer attached to the API's in-memory FrameStore.
+- Launcher now runs the full test suite, including API tests, and stops on test failure.
+- Added per-stream oversized-segment rejection and a 16 MiB aggregate TCP reassembly buffer budget with regression tests.
+- Added a root README and corrected the nested README's clone command, test-count claim, performance claims, and unsupported MIT license assertion.
+- Added pull-request/push CI, scheduled pip-audit, CodeQL analysis, and weekly Dependabot updates.
+- Updated Actions references to checkout/setup-python v7 and CodeQL v4.
+
+### Verification state
+- PR: https://github.com/Rayenbouzaien/Netvis3d/pull/1
+- PR head commit: `3982e60b7d9ef4dfd9a3099c46625b6af6939237`
+- CI run #1: `50489995275` — in progress at the latest check.
+- Security run #1: `50489995258` — in progress at the latest check.
+- The GitHub runner successfully checked out the source and initialized the CI/security jobs. Test execution, dependency audit, and CodeQL analysis had not completed at the latest observation.
+- Local clone and runtime execution remain unavailable in the audit environment because outbound DNS resolution for github.com fails. No local test pass is claimed.
+- Do not merge until all PR checks complete successfully and any failures are repaired.
+
+### Remaining audit items
+1. Resolve all PR CI/security failures, if any, then merge only after green checks.
+2. Perform runtime validation on the user's actual supported environment, including launcher lifecycle and live/demo capture.
+3. Redesign browser/WebSocket authentication to avoid reusable query-string tokens.
+4. Add strict request schema and body-size enforcement to `/api/inject`.
+5. Configure branch protection after the actual required check names are available.
+6. Confirm the intended license and ownership before adding a LICENSE file.
+7. Verify secret scanning/push protection and repository ruleset settings through GitHub settings.
+
+This is a remediation PR, not a completed audit. Keep Netvis3d active until merge and runtime validation are evidenced.
