@@ -74,3 +74,12 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 
 - The user deferred the `call_safra` repository audit to **February 2027**. Do not begin it before February unless the user explicitly changes the schedule.
 - `Netvis3d` is active now at the user's direction; remote/static inspection is complete and runtime validation remains pending. `cryptanalysis-toolkit` remains paused pending completion of the user's active development.
+
+
+## NetVis3D remediation execution — 2026-12-19
+
+- Opened [PR #1](https://github.com/Rayenbouzaien/Netvis3d/pull/1) from `security/runtime-audit-remediation`.
+- Implemented fail-closed external API binding, fallback dashboard XSS escaping, removal of duplicate sniffer process, full-suite launcher gating, TCP reassembly memory caps, README corrections, CI, pip-audit, CodeQL, and Dependabot.
+- Added regression tests for API bind policy and TCP reassembly memory limits.
+- CI run `50489995275` and Security run `50489995258` were still running at the latest check.
+- Do not count this repository as audited/closed yet. Merge requires green checks; closure additionally requires runtime validation.
