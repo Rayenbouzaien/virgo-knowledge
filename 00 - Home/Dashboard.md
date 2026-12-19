@@ -103,3 +103,10 @@ The Obsidian knowledge base and Virgo software repository are separate. The init
 
 
 **Supersession notice:** Earlier historical notes in this dashboard saying no ruleset existed or that governance was unconfigured predate the user's ruleset import. They are superseded by the verified active `main-ci-protection` ruleset (ID `29992385`) recorded immediately above.
+
+
+## Ruleset check-context correction — 2026-12-19
+
+- A real merge attempt on PR #9 was rejected by GitHub with `6 of 6 required status checks are expected`. This exposed a configuration defect: the imported ruleset used `CI /` and `Security /` prefixes, while the actual Actions check-run names are the job names without workflow prefixes.
+- Inspected the GitHub check-runs API for PR #9 head `7dd009d2e69b1fe18d1c811b378d49326a205709`. All six required jobs passed; GitHub Advanced Security's dynamic PR scan also passed. Actual required contexts: `Python 3.11 / ubuntu-latest`, `Python 3.11 / windows-latest`, `Python 3.14 / ubuntu-latest`, `Python 3.14 / windows-latest`, `Python dependency audit`, `CodeQL analysis`.
+- Prepared corrected ruleset import file `netvis3d-main-ruleset-corrected.json`. The active ruleset has not yet been corrected; connector only provides ruleset reads, not writes. PR #9 remains open until the user imports the corrected file and GitHub recognizes all six checks.
