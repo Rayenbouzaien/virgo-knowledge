@@ -133,3 +133,10 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 
 - Real PR merge validation exposed a check-context mismatch: GitHub reported all six required checks as expected despite green jobs because ruleset contexts included workflow prefixes not present in actual check-run names.
 - Corrected exact contexts and generated `netvis3d-main-ruleset-corrected.json`. PR #9 remains open; do not merge until user imports the corrected ruleset and GitHub recognizes all six checks.
+
+
+## Netvis3d governance milestone — 2026-12-19
+
+- Corrected active `main-ci-protection` ruleset verified as ID `29993079`, with the six exact required check contexts, strict up-to-date policy, deletion/force-push protection, CodeQL and code-quality thresholds, and no bypass actors.
+- Documentation PR #9 merged successfully after all six required checks passed; merge commit `8d1601b7b5b789d6ddfe5bf60d0fb11542430db6`.
+- This closes the CI/governance documentation and ruleset configuration milestone for Netvis3d. It does not close the full repository audit: Windows/Npcap runtime validation, secret-scanning/push-protection verification, and license/ownership confirmation remain open.
