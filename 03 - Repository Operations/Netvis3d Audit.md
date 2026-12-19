@@ -1,6 +1,6 @@
 # Repository Audit — Netvis3d
 
-**Status:** Active audit — static remediation PR opened; CI/security checks running; local runtime validation remains pending.  
+**Status:** Remediation merged; CI, dependency audit, and CodeQL passed; local runtime validation and remaining hardening are pending.  
 **Audit dates:** 2026-12-18 to 2026-12-19  
 **Repository:** [Rayenbouzaien/Netvis3d](https://github.com/Rayenbouzaien/Netvis3d)  
 **Visibility:** Public  
@@ -230,3 +230,14 @@ This is a remediation PR, not a completed audit. Keep Netvis3d active until merg
 - pip-audit: **passed** in Security run `50489995258`.
 - CodeQL: still in progress; no result is claimed yet.
 - PR remains open and unmerged.
+
+
+## 13. Remediation merged — 2026-12-19
+
+- PR [#1](https://github.com/Rayenbouzaien/Netvis3d/pull/1) was squash-merged into `main`.
+- Merge commit: `018bc44fdd398a035c7e2b77d35bcec8558f8c2e`.
+- CI run [#50489995275](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50489995275): complete pytest suite passed.
+- Security run [#50489995258](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50489995258): pip-audit passed and CodeQL passed.
+- Added issue [#2 — Complete runtime validation and remaining security hardening](https://github.com/Rayenbouzaien/Netvis3d/issues/2).
+
+The source remediation checkpoint is complete and merged. The Netvis3d audit itself remains **open** because runtime validation on the target Windows environment has not been performed, and issue #2 contains remaining security and repository-control work. Do not describe the repository as fully security-cleared.
