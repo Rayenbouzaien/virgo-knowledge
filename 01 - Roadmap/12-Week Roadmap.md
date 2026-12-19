@@ -92,3 +92,10 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - pip-audit and CodeQL passed: Security run #50489995258.
 - Follow-up issue #2 tracks target-environment runtime validation, browser token/session redesign, API injection bounds, secret-scanning/push-protection verification, and main branch protection.
 - Static remediation is merged; do not close the Netvis3d audit until runtime validation is recorded.
+
+
+## Netvis3d automation checkpoint — 2026-12-19
+
+- PR [#8](https://github.com/Rayenbouzaien/Netvis3d/pull/8) is open for short-lived browser sessions, query-token removal, WebSocket expiry, strict injection validation/body cap, replay authentication, capture-privacy documentation, SHA-pinned Actions, and a Windows/Ubuntu × Python 3.11/3.14 CI matrix with weekly CI.
+- First CI attempt had 129 passing tests and one WebSocket test-transport cookie failure. The test was corrected to send the cookie explicitly; updated CI run `50509341749` and Security run `50509341747` were pending at the latest check.
+- Do not merge before green checks. Target-Windows Npcap runtime validation and GitHub secret-scanning/push-protection/branch-ruleset verification remain separate.
