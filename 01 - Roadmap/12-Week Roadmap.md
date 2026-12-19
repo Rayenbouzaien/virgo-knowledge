@@ -116,3 +116,11 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 
 
 **CI closure update (2026-12-19):** Both GitHub Actions workflows are confirmed active. Cross-platform CI passed on Ubuntu/Windows with Python 3.11/3.14; pip-audit and CodeQL passed in PR and post-merge runs. Dependabot weekly pip/Actions updates are configured. Added live CI and Security badges to the Netvis3d root README (commit `e319a7eec2eb58b7503632de4e71579de83cb0e0`). GitHub rulesets GET returned an empty list (no rulesets). Legacy branch-protection GET returned 403 due to integration permissions. The connected GitHub toolset exposes no settings-write action, so no `main` ruleset or branch-protection change was made. Six verified required-check contexts are recorded in Netvis3d issue #2. CI implementation is complete; GitHub repository governance settings remain a separate unresolved gate.
+
+
+## Netvis3d CI/governance checkpoint — 2026-12-19
+
+- CI workflow implementation and automation complete; latest main matrix run `50512308558` passed all four Ubuntu/Windows × Python 3.11/3.14 jobs. Latest main Security run `50512308514` passed pip-audit and CodeQL.
+- User imported the `main-ci-protection` ruleset. GitHub API independently confirms active enforcement on `main`, six required check contexts, strict up-to-date policy, deletion/force-push protection, CodeQL and code-quality thresholds, and no bypass actors.
+- PR #9 opened for README documentation of the controls and correction of the detailed README's stale date. Its CI, Security, and Advanced Security scan were still in progress at last poll.
+- Netvis3d remains the active Phase 2 audit. Do not close it yet: Windows/Npcap runtime evidence, secret-scanning/push-protection settings, and license/ownership confirmation remain outstanding.
