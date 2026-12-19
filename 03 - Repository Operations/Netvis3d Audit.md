@@ -366,3 +366,10 @@ The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / u
 - Post-merge main CI run #50515431207 and Security run #50515431179 were still running at the latest poll; verify before recording post-merge success.
 - Issue #2 was rewritten to remove contradictory historical checklist states and now records the current ruleset ID `29993079`, completed automation/governance work, PR #10 merge, and remaining acceptance criteria.
 - Remaining: target Windows/Npcap runtime validation; verify secret scanning and push protection in Settings → Advanced Security; confirm license and ownership before adding a LICENSE file.
+
+
+### Post-merge verification — PR #10
+
+- Main CI run [#50515431207](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50515431207) completed successfully: all four Ubuntu/Windows × Python 3.11/3.14 jobs passed.
+- Main Security run [#50515431179](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50515431179) completed successfully: pip-audit and CodeQL passed.
+- PR #10 is merged and post-merge CI/security are green. The security-reporting policy is now on `main`.
