@@ -279,6 +279,12 @@ Issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2) remains open. Net
 - PR [#8](https://github.com/Rayenbouzaien/Netvis3d/pull/8) squash-merged into `main` as `1f894fd0a7050a35d3aac9d889133a2b9cfe6b2b`.
 - Pull-request CI run [#50509462616](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50509462616): all four jobs passed across Ubuntu/Windows and Python 3.11/3.14.
 - Pull-request Security run [#50509462586](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50509462586): pip-audit and CodeQL both passed.
-- Post-merge push CI run [#50509579874](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50509579874) and Security run [#50509579866](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50509579866) were queued at the last check; verify completion.
+- Post-merge CI run [#50509579874](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50509579874): **all four jobs passed** across Ubuntu/Windows × Python 3.11/3.14.
+- Post-merge Security run [#50509579866](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50509579866): **pip-audit and CodeQL passed**.
 - Issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2) remains open. Completed: browser query-token removal/session cookie, WebSocket expiry, strict `/api/inject` schema/body cap, and packet-data retention/handling review documentation. Outstanding: clean Windows/Npcap runtime validation, secret scanning/push protection settings, main branch ruleset, and license ownership confirmation.
 - The repository is **not** fully audited or security-cleared until those remaining gates are evidenced.
+
+
+### Branch-protection check-name candidates
+
+The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / ubuntu-latest`, `CI / Python 3.11 / windows-latest`, `CI / Python 3.14 / ubuntu-latest`, `CI / Python 3.14 / windows-latest`, `Security / Python dependency audit`, and `Security / CodeQL analysis`. These are workflow/job names only; the ruleset remains unconfigured.
