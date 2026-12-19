@@ -87,3 +87,12 @@ The initial connected listing returned 30 unique repositories: 21 public and 9 p
 - [[../00 - Home/Dashboard|Dashboard]]
 - [[../01 - Roadmap/12-Week Roadmap|Roadmap]]
 - [[Repository Audit|Repository audit checklist]]
+
+
+## Repository #5 checkpoint — audio (2026-12-19)
+
+- Initial inventory and static source review are recorded in [[audio Audit]].
+- Confirmed private repository, `main` default branch, one initial commit, root files `.gitattributes`, `atov.html`, and `index.html`; no README, license, `.github` workflows, or branch protection found in the initial inspection.
+- Preliminary high-priority findings: recording download controls do not download because `href`/`download` are assigned to buttons with empty click handlers; the audio renderer maps a grid larger than the 1024-element analyser buffer incorrectly.
+- Medium findings include video per-frame canvas allocation, incomplete media/object-URL cleanup, render-loop cancellation, and media API error handling.
+- No remediation has been applied. Browser runtime, network/privacy, full GitHub issue/PR/release inventory, and Advanced Security settings remain unverified.
