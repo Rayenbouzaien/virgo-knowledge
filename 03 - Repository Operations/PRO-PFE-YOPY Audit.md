@@ -423,3 +423,45 @@ The Dependency Review job is configured for pull requests and is skipped on push
 - No claim is made that GitHub's cached blobs or internal pull-request refs were purged by the history rewrite. Existing collaborator clones must not push their old histories.
 
 **Current conclusion:** CI/security checks have a successful baseline on run #95; the SQL injection regression is not yet passed. YOPY remains in progress and is not security-cleared.
+
+
+## 15. Final verification update — 2026-12-19
+
+### Dynamic SQL injection regression — PASSED
+
+The isolated SQL injection regression workflow completed successfully:
+
+- [SQL injection regression run #4](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50445125341) — success.
+- The workflow initialized an ephemeral MariaDB 10.11 service, imported the application schema, installed Composer dependencies, generated an ephemeral test password, seeded two synthetic parent accounts and isolated child records, started the PHP built-in server, ran the authenticated regression suite and SQLMap, then stopped the application and service containers.
+- The regression suite verified authentication, parent data isolation, literal SQL metacharacters, date filters, and three authenticated SQLMap targets.
+- SQLMap reported **no injectable parameter identified** for `parent_children_api.php` (POST), `parent_analysis_api.php` (GET), and `parent_reports_api.php` (GET), at risk 1 / level 1.
+- Scope limitation: this is a controlled regression retest of those three authenticated endpoints at low SQLMap intensity. It is not proof that every route or input in the entire application is free of SQL injection. The historical SQLMap report's 17 potential and 13 inconclusive findings were not all individually retested at their original full parameter/coverage scope.
+
+### Main CI/security — PASSED
+
+- [CI/security run #96](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/actions/runs/50445125303) — success.
+- JavaScript: 118 tests passed (3 suites).
+- PHP: 72 tests, 111 assertions, 3 PHPUnit warnings.
+- Python: 82 tests passed.
+- PHP syntax validation: passed.
+- Semgrep: 23 rules across 181 files, 0 findings (0 blocking).
+- CodeQL JavaScript and Python jobs: passed.
+- Composer audit: no security vulnerability advisories found.
+- pip-audit: passed (as reported by the Python security job).
+- npm audit: **18 moderate vulnerabilities remain**, in the Jest/glob/minimatch development/test dependency tree. The workflow uses `npm audit --audit-level=high`, so its successful exit means no high-or-higher advisory blocked the job; it does not mean npm is vulnerability-free. `npm audit fix --force` proposed a Jest downgrade/breaking change, so it was not applied blindly.
+- PHPUnit coverage remains unverified/0% in CI; do not quote prior historical coverage as current.
+
+### Reachable refs and branch protection
+
+- Rechecked all 10 current branch refs. All 10 report `protected: false`.
+- Inspected the three additional current branch tips (`dependabot/github_actions/actions/checkout-7`, `dependabot/github_actions/actions/dependency-review-action-5`, `security/dependency-refresh`): 541, 542, and 545 tree entries respectively; none contained the audited generated artifacts or flagged file patterns (cookies.txt, real .env, logs, SQLite, node_modules, vendor, coverage, SQLMap output, Python bytecode).
+- The only repository ruleset remains `nothing`, enforcement `disabled`. The connected GitHub toolset exposes read operations for rulesets but no create/update ruleset or branch-protection mutation action. Consequently branch protection is **not configured** by this session. Admin permission is confirmed for the connected account, but the connector lacks the mutation endpoint.
+- Recommended owner action: open [repository rulesets](https://github.com/Rayenbouzaien/PRO-PFE-YOPY/settings/rules), enable or replace the disabled ruleset for `main`, require pull requests and successful CI checks, require branch up-to-date before merge, block force pushes and deletion, and verify via the branches/rulesets API afterward. Do not require checks by guessed display name; select the actual check names published by run #96.
+
+### Git-history purge caveat
+
+Reachable branch tips were checked for current tracked sensitive/generated artifact patterns, and the cleanup rewrite was recorded earlier. GitHub may retain unreachable objects, pull-request refs, cached views, forks, or external clones. The repository's reachable refs being clean does not prove server-side garbage collection or complete removal of all cached historical blobs. Collaborators must fresh-clone and must not push old clones. For any credential/token/reset link found historically, revoke it at its issuer; the local XAMPP session files are presumed destroyed per the owner's confirmation.
+
+### Phase conclusion
+
+The requested application-test, dependency-audit, SQL-injection regression, and security-workflow work has been executed and evidence recorded. The dynamic SQL injection regression passed within the explicit scope above. The CI/security workflow passed, but npm still reports 18 moderate development/test dependency advisories and PHPUnit reports 3 warnings. **Branch protection is the only repository-control configuration blocker** that this connector cannot apply; the repository owner must enable it through GitHub settings. Therefore YOPY's automated security verification is materially improved, but it is not to be described as fully security-cleared or vulnerability-free.
