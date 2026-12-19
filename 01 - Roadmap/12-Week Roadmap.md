@@ -68,3 +68,9 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - The user explicitly deferred PHPUnit warning/coverage work, historical GitHub cache/PR-ref review, and broader SQLi coverage.
 - **Next eligible audit: `call_safra`.** Start with inspection only; review evidence before proposing changes.
 - Keep `cryptanalysis-toolkit` paused until the user's active development work finishes. Keep `Netvis3d` paused. Treat `virgo-knowledge` as internal assistant context rather than a user-facing audit deliverable.
+
+
+## Scheduling update — 2026-12-19
+
+- The user deferred the `call_safra` repository audit to **February 2027**. Do not begin it before February unless the user explicitly changes the schedule.
+- Until then, keep the existing pause states intact: `cryptanalysis-toolkit` is paused pending completion of the user's active development, and `Netvis3d` remains paused. No substitute repository audit is authorized by this scheduling change.
