@@ -1,14 +1,14 @@
 # Repository Audit — Netvis3d
 
-**Status:** Paused — user selected PRO-PFE-YOPY as the current audit target.  
-**Audit date:** 2026-12-18  
+**Status:** Active audit — remote/static inspection complete; runtime validation remains pending.  
+**Audit dates:** 2026-12-18 to 2026-12-19  
 **Repository:** [Rayenbouzaien/Netvis3d](https://github.com/Rayenbouzaien/Netvis3d)  
 **Visibility:** Public  
 **Default branch:** `main`  
 **Primary language (GitHub metadata):** Python  
 **Latest repository update (metadata):** 2026-05-26
 
-> This is a first-pass audit based on repository metadata and tracked files. The test suite has not been executed in this audit. The user switched the active audit to PRO-PFE-YOPY; preserve these findings and resume this audit later. Findings marked pending require local/runtime or GitHub settings verification.
+> This audit combines repository metadata, the complete current main tree, selected source/test files, and GitHub repository activity/settings that the connected integration could read. It is a remote/static audit only: tests and dependency scanning have not been executed. No software-repository files or settings were changed. Findings requiring runtime or unavailable GitHub administrative access remain explicitly pending.
 
 ## 1. Identity and purpose
 
@@ -102,3 +102,88 @@ NetVis3D has a coherent Python architecture, meaningful tests, explicit configur
 - Configuration: https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/config.py
 - API server: https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/bridge/api_server.py
 - API tests: https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/tests/test_api.py
+
+
+## 8. Remote inspection continuation — 2026-12-19
+
+### Repository state verified
+
+- Repository remains public, active (not archived), default branch main, primary GitHub language metadata Python, repository size 59 KB.
+- Latest push and latest commit are from 2026-05-26. The repository currently has two commits: initial commit and the single project-introduction commit. There is no subsequent maintenance history.
+- The root directory contains only .gitattributes and the netvis3d_improved/ directory. There is no root README, LICENSE, or .github/ directory. The only README is nested under netvis3d_improved/README.md, so GitHub's repository landing page does not automatically display the project documentation.
+- Current branch listing contains only main; GitHub reports protected: false.
+- No releases were returned. The all-state pull-request and issue queries both returned empty collections.
+- No repository topics are configured. Description remains the vague text "a network capturing website ".
+- Recursive tree is complete (not truncated). It contains the expected app modules, six test modules, configuration, launcher, and frontend. No tracked real .env, packet capture, virtual environment, or generated log was observed in the tree.
+- The .github/contents lookup returned 404, consistent with the recursive tree showing no workflow directory. The workflow-list endpoint was not accessible through the connected integration; no Actions workflow files are present in the current tree.
+- Direct branch-protection settings lookup returned 403 because the integration lacks that administrative permission. The branch listing itself reports protected: false; no further protection-rule details can be asserted.
+
+### Documentation and discoverability
+
+- The nested README is detailed and explains the architecture, setup, endpoints, demo replay, tests, and operational requirements.
+- The root README omission makes the repository look nearly empty on its main GitHub page and hides the nested project documentation from the default landing view.
+- The README's clone command is still a placeholder (git clone <repository-url>).
+- The README advertises MIT, but no LICENSE file exists anywhere in the current tree. The license claim is therefore unsupported. Do not add an MIT license without confirming the intended license and that the user has the authority to apply it to all included work.
+- The README claims 112 tests all pass. Static counting of test functions across the six test modules yields 112 (32 API, 17 HTTP dissector, 24 JSON dissector, 13 TCP reassembler, 14 pipeline, 12 integration). This confirms the count of test functions, not that they pass.
+- The README also makes quantitative performance claims (10,000+ frames/s, approximately 50 MB per 1,000 frames, 60 FPS, and under 50 ms API latency) without a benchmark script, test output, environment, or measurement method visible in the repository. Treat them as unverified marketing claims until benchmarked.
+- README dependency version labels appear to describe particular resolved versions, while requirements.txt only declares lower bounds. They can drift independently and should not be presented as guaranteed installed versions.
+
+### Code and runtime design observations
+
+- The architecture is sensibly separated into capture, reassembly, protocol dissectors, API/WebSocket bridge, replay tooling, frontend, and tests.
+- config.py defaults to loopback (127.0.0.1), which is a safe default for local development.
+- The launcher starts Uvicorn, while the FastAPI lifespan independently starts a capture thread. The launcher then also starts a separate python -m capture.sniffer process. Therefore the normal launcher path appears to start two independent sniffers on the same configured interface: one whose frames populate the API process's in-memory store, and a second standalone process that only prints its own capture output. This is unnecessary duplicate capture work and must be corrected or architecturally clarified before release.
+- The launcher test function explicitly invokes pytest with --ignore=tests/test_api.py. The excluded API module contains 32 test functions, so the default launcher path runs only the other 80 of the 112 statically counted test functions. The README's 112-test claim and launcher's default test command are inconsistent.
+- If the launcher's test command fails, run_tests() only logs a warning; main() proceeds to launch the application. Tests are therefore not a release/startup gate.
+- The TCP reassembler bounds each stream buffer to 1 MiB and the stream count to 4,096, with a 120-second idle TTL. There is no aggregate byte budget visible. The theoretical per-stream cap multiplied by the stream cap is approximately 4 GiB, before Python object overhead. Consider an aggregate memory budget and explicit backpressure/eviction policy for hostile or high-volume traffic.
+- /api/inject accepts an untyped dictionary, has no explicit request-body size limit, and converts any exception into a 400 response containing the exception text. If the API is reachable by an untrusted client, this creates an avoidable resource-exhaustion surface and may disclose internal validation details. It is protected only when a non-empty API token is configured.
+- The production dashboard in visualization/web/public/index.html escapes packet-derived values before inserting them into HTML and uses text nodes for detailed values. However, the inline fallback dashboard embedded in bridge/api_server.py inserts packet-derived method/URI and frame fields directly into innerHTML. A crafted captured HTTP request URI or JSON-RPC method can therefore become stored/reflected script markup if the fallback UI is served. This is a latent XSS issue in the fallback implementation even though the current static dashboard normally takes precedence.
+- Packet capture and protocol parsing retain application-layer HTTP headers and bodies in memory. The ring buffer is bounded by frame count, but captured content can contain credentials, session identifiers, personal data, or API payloads. The README should prominently explain authorization, sensitive-data handling, and the fact that capture is intended only for traffic the operator is permitted to inspect.
+- API token authentication is optional. The launcher does not enforce a non-empty token when API_HOST is set to a non-loopback address; when a .env already exists, setup accepts it without an interactive security check. Since _verify_token returns immediately for an empty token, a misconfigured externally bound instance exposes frame data and capture-control/injection endpoints without authentication. The warning in .env.example is documentation, not an enforced safeguard.
+- REST and WebSocket browser authentication accept tokens in URL query parameters. The dashboard carries the token in its page URL and WebSocket URL. Query-string secrets can leak through browser history, access logs, proxy logs, copied URLs, and telemetry. Prefer a short-lived, scoped browser session or another design that avoids reusable secrets in URLs; if query tokens remain, explicitly document and mitigate the exposure.
+- The default dashboard is served over plain HTTP and constructs the WebSocket URL with ws://. This is appropriate for loopback development but not a secure remote deployment. Remote use should require TLS/WSS and a documented reverse-proxy/deployment model.
+- No dependency lockfile or constraints file exists. A dependency vulnerability scan was not run, so no claim about current package vulnerability status is justified.
+
+## 9. Revised findings and priorities
+
+| Priority | Finding | Evidence / impact | Recommended disposition |
+|---|---|---|---|
+| P1 | External bind can run with authentication disabled | config.py defaults safely to loopback, but launcher accepts external API_HOST with blank API_TOKEN; API auth dependency bypasses checks when token is empty. This can expose captured traffic and remote capture-control/injection endpoints. | Enforce fail-closed startup: reject non-loopback bind without a strong token; add tests for launcher/config combinations. |
+| P1 | MIT license claim without a LICENSE file | README badge and license section claim MIT, but no license text exists in the tree. | Confirm intended license and ownership first; then add the actual license text or remove the claim. |
+| P1 | Packet capture privacy and authorization controls are under-documented | HTTP headers and bodies are parsed and retained in memory; captured traffic may include secrets and personal data. | Add explicit authorized-use, data minimization, retention, and export guidance; assess redaction of sensitive headers/bodies. |
+| P1/P2 | Reusable API token in query strings | HTTP query auth and WebSocket auth place the token in URLs, which are routinely logged and retained. Severity depends on deployment exposure. | Redesign browser authentication or use short-lived scoped credentials; require TLS/WSS for remote deployments. |
+| P2 | Launcher starts two independent sniffers | FastAPI lifespan starts a sniffer thread and launcher separately starts the standalone sniffer process. | Choose one capture lifecycle and remove duplicate process startup; verify shutdown and restart behaviour. |
+| P2 | Default test command omits API tests and is not a gate | Launcher ignores tests/test_api.py (32 of 112 test functions); test failures only warn and do not stop launch. | Run the full suite or document justified exclusions; fail startup/CI when required tests fail. |
+| P2 | Inline fallback dashboard has packet-data XSS sinks | Embedded fallback uses unescaped packet-derived values in innerHTML; current static UI has safer handling. | Use DOM APIs/textContent or context-correct escaping throughout fallback UI; add regression tests with malicious URI/method values. |
+| P2 | No aggregate TCP reassembly memory budget | 4,096 streams × 1 MiB per stream permits roughly 4 GiB of buffered payload before overhead. | Add a global byte budget, bounded stream lifecycle, and stress tests. |
+| P2 | /api/inject has no explicit body-size/schema bounds | Arbitrary dictionary input can carry large nested content; broad exception response exposes details. | Define a strict request model, body-size cap, field constraints, and generic client error messages. |
+| P2 | No CI workflow or dependency lock | No .github/workflows files; dependency versions resolve from lower bounds. | Establish a repeatable local baseline, then add CI, pinned/locked dependency resolution, and dependency auditing. |
+| P2 | No branch protection | Branch listing reports protected: false. | Configure PR and status-check protections after CI exists. Administrative ruleset detail could not be read by the connector. |
+| P2 | No root README | Only nested project README exists; repository landing page lacks project introduction/setup. | Add a concise root README or move the primary README to root, preserving internal project paths. |
+| P2 | Placeholder clone command and vague metadata | Clone command is not executable; description is vague; no topics. | Fix clone command and add accurate description/topics after content is finalized. |
+| P2 | Unverified benchmark and test-pass claims | Performance claims lack benchmark evidence; 112 test functions are counted but not executed in this audit. | Add reproducible benchmarks and record actual runtime/test evidence before retaining claims. |
+| P3 | No release history, changelog, or collaboration policy | No releases, PRs, or issues were returned; no contribution guide/changelog was found. | Add release/changelog/contribution practices only if the project is intended for ongoing collaboration. |
+
+## 10. Verification limits and current disposition
+
+- No tests were executed. A direct clone attempt from the audit runtime failed because outbound DNS/network access to GitHub is unavailable. The GitHub connector supplied file contents for static inspection only.
+- No dependency vulnerability scan was executed; no current resolved dependency set or lockfile is present.
+- No live packet capture, API server launch, launcher end-to-end run, browser test, memory stress test, or security test was executed.
+- Direct branch-protection details could not be read (GitHub API returned 403 to the connected integration); branch listing reports protected: false.
+- The current remote tree and GitHub metadata were inspected on 2026-12-19. Repository state may change after this snapshot.
+- No changes were made to the Netvis3d software repository. The audit is ready for findings review and prioritization; implementation requires an explicit approval of the proposed changes.
+
+## 11. Evidence references
+
+- [Repository metadata](https://api.github.com/repos/Rayenbouzaien/Netvis3d)
+- [Root contents](https://github.com/Rayenbouzaien/Netvis3d/tree/main)
+- [Recursive tree](https://api.github.com/repos/Rayenbouzaien/Netvis3d/git/trees/main?recursive=1)
+- [Current main branch](https://github.com/Rayenbouzaien/Netvis3d/tree/main)
+- [README](https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/README.md)
+- [Requirements](https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/requirements.txt)
+- [Configuration](https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/config.py)
+- [Launcher](https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/start.py)
+- [API server](https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/bridge/api_server.py)
+- [TCP reassembler](https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/capture/tcp_reassembler.py)
+- [Primary dashboard](https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/visualization/web/public/index.html)
+- [API tests](https://github.com/Rayenbouzaien/Netvis3d/blob/main/netvis3d_improved/tests/test_api.py)
