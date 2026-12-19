@@ -259,10 +259,9 @@ A second remediation/automation PR is open: [PR #8](https://github.com/Rayenbouz
 - Pinned checkout, setup-python, and CodeQL actions to verified full commit SHAs; Dependabot remains enabled.
 
 ### Automated verification
-- Initial CI run `50509233357`: **129 passed, 1 failed**. The sole failure was the WebSocket test client not forwarding its HTTP cookie jar automatically; the test now supplies the session cookie explicitly in the WebSocket handshake.
+- Initial CI run `50509233357` and rerun `50509341749`: **129 passed, 1 failed** on each attempt. The WebSocket test used `secret-token`, but the module-level `auth_client` fixture configured `test-token`; the session endpoint therefore rejected the exchange and no cookie was created. The test now uses the fixture's configured token.
 - Initial Security run `50509233428`: pip-audit passed; CodeQL was still in progress at the latest check.
-- Updated head commit: `29e680c385e6b71f442d3a608b8a8ef0513df242`.
-- Rerun CI `50509341749` and Security `50509341747` were pending at the latest check. Do not claim green until their final conclusions are verified.
+- Latest PR head: `e4312c9b941f8d1330a653bf59657409dc3ccf54`. Await its CI and Security runs; do not claim green until final conclusions are verified.
 
 ### Remaining gates
 - Merge PR #8 only after the latest CI matrix and Security workflow pass; repair any failures.
