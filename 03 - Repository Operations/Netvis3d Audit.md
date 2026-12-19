@@ -347,3 +347,11 @@ The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / u
 - Strict up-to-date policy, deletion and non-fast-forward protection, CodeQL high-or-higher, code-quality errors, and no bypass actors are confirmed.
 - PR #9 passed all six required checks on head `67fe6186d0d11a72c9775db8f83ca3a05ed2be7c`, plus CodeQL and GitHub Advanced Security, then squash-merged as `8d1601b7b5b789d6ddfe5bf60d0fb11542430db6`.
 - Earlier pending/misconfigured ruleset notes are historical and superseded. Issue #2 remains open for Windows/Npcap runtime validation, secret scanning/push protection settings, and license/ownership confirmation.
+
+
+### Post-merge verification — 2026-12-19
+
+- Main CI run [#50514705498](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50514705498): all four Ubuntu/Windows × Python 3.11/3.14 jobs passed.
+- Main Security run [#50514705465](https://github.com/Rayenbouzaien/Netvis3d/actions/runs/50514705465): pip-audit and CodeQL both passed.
+- PR #9 is merged as `8d1601b7b5b789d6ddfe5bf60d0fb11542430db6`; active ruleset `main-ci-protection` ID `29993079` is verified with all six exact required contexts.
+- The Netvis3d audit remains open only for target-Windows/Npcap runtime validation, secret scanning/push protection verification, and license/ownership confirmation.
