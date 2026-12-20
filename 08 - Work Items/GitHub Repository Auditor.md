@@ -4,7 +4,7 @@
 
 ## Current status — rechecked 2026-12-20
 
-**Deferred; not authorized for implementation.** Phase 2 manual audits are closed with controlled exceptions. The Virgo software repository now has an open requirements PR [#6](https://github.com/Rayenbouzaien/virgo/pull/6) containing a draft read-only auditor specification. It remains unmerged and requires owner review. No implementation language, runtime, dependencies, or CI architecture has been selected. Do not start coding or merge PR #6 unless the user explicitly resumes this work item.
+**Deferred; not authorized for implementation.** Phase 2 manual audits are closed with controlled exceptions and Phase 3 is active. The Virgo software repository has open requirements PR [#6](https://github.com/Rayenbouzaien/virgo/pull/6), which is a draft read-only auditor specification. It remains open, unmerged, and owner-decision-required. Its current head is reported mergeable, but this is not merge authorization. No implementation language, runtime, dependencies, test strategy, or CI architecture has been selected. Do not start coding or merge PR #6 unless the user explicitly resumes this work item.
 
 The manual audit outcomes and validated limitations are documented in [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]]. The requirements PR is planning work, not evidence that the auditor exists.
 
@@ -56,7 +56,11 @@ Every finding includes a rule identifier, status, explanation, and evidence sour
 
 ## Current status
 
-Not started. Requirements work in the Virgo software repository is intentionally paused/deferred until the profile and manual repository-management phases have been completed. The open requirements PR is not the current next task.
+**Not started; implementation remains deferred by explicit project scope.** Requirements are drafted in open PR #6 and await owner review. Phase 1 and Phase 2 are complete/closed, but their completion does not automatically resume this supporting software work item. The active Phase 3 primary workstream is repository improvement and engineering standards; the auditor remains deferred until the user explicitly resumes it.
+
+## PStack controls
+
+When this work item is explicitly resumed, follow [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]]: validate requirements and API permissions, define acceptance criteria, design a read-only architecture, use fixture-driven tests for `present`/`missing`/`unknown`, verify credential handling and least privilege, adversarially review, and update the knowledge base. Do not begin implementation based only on the existence of PR #6.
 
 ## Connected notes
 
