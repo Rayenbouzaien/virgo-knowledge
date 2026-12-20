@@ -199,3 +199,14 @@ The repository owner confirmed that browser acceptance tests were completed succ
 - No license has been declared. Repository description and topics remain unset.
 
 **Disposition:** implementation and owner-reported functional acceptance are complete for PR #1. The PR is ready for the owner's merge decision. The broader repository audit is not fully closed: Advanced Security availability/settings, branch governance, and license/metadata decisions remain unresolved.
+
+
+## 9. PR #1 merged — 2026-12-20
+
+- Owner explicitly authorized merge.
+- GitHub confirmed PR #1 merged into `main` using squash merge.
+- Merge commit on `main`: `eafca5e7f451b72b6c47d794d17ea84c65515f20`.
+- PR state verified as `closed`, `merged: true`; merged at `2026-12-20T14:35:03Z`.
+- PR head incorporated: `06cbf33970b60d25f3f26a4c4006383b6cb90ad8`.
+- The pre-merge CI run #50637521614 passed on the PR head. No workflow run was returned yet for the squash merge commit at the time of this checkpoint; do not claim post-merge CI passed.
+- Remediation and owner-reported browser acceptance are complete. Broader repository audit remains open for Advanced Security settings, branch protection/rulesets, and owner decisions on license, description, and topics.
