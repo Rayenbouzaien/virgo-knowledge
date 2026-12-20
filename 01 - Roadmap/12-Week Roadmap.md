@@ -4,7 +4,7 @@ The roadmap is outcome-driven. It prioritizes improving the user's real GitHub p
 
 ## Current status — 2026-12-20
 
-Phase 1 (profile, inventory, and approved cleanup) is complete. Phase 2 (manual repository audits) is **closed with controlled exceptions**. The current status is maintained in [[../00 - Home/Dashboard|Dashboard]] and the authoritative [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]]. The 12-week table below is a capability roadmap, not a live phase tracker or a claim that every listed week is complete. Dated progress checkpoints later in this file are historical evidence; they must not override the current dashboard/closeout record.
+**Current phase: Phase 3 — Repository Improvement & Engineering Standards — IN PROGRESS.** Phase 1 (profile, inventory, and approved cleanup) is complete. Phase 2 (manual repository audits) is **closed with controlled exceptions**. The current status is maintained in [[../00 - Home/Dashboard|Dashboard]] and the authoritative [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]]. All engineering work follows [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]]. The 12-week table below is a capability roadmap, not a live phase tracker or a claim that every listed week is complete. Dated progress checkpoints later in this file are historical evidence; they must not override the current dashboard/closeout record.
 
 | Week | Focus | Required outcome |
 |---|---|---|
@@ -173,6 +173,7 @@ Phase 2 findings and carry-forwards are the starting point. The next task must c
 
 ## Phase 3 progress checkpoint — 2026-12-20
 
+- Added [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]] as the mandatory engineering lifecycle and playbook-routing standard; linked it from the Project Map, Execution Strategy, and Dashboard.
 - Corrected the Phase 3 definition across Dashboard, Execution Strategy, and this roadmap: it now continues from Phase 2 evidence and approved carry-forwards; it does not restart audits or require a flagship-selection/baseline exercise.
 - Reviewed Netvis3d Dependabot PRs #3–#7 against live GitHub state. All five are currently mergeable, and each has successful CI and Security workflow runs.
 - All five PRs remain open and unmerged. Merge authorization is still required from the user.
