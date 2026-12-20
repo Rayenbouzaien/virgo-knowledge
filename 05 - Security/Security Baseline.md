@@ -24,6 +24,10 @@
 - [ ] Treat pull-request content as untrusted input.
 - [ ] Avoid privileged workflows that check out and execute untrusted code.
 
+## Engineering process
+
+Apply [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]] to every security change: establish the current state and evidence, map permissions and blast radius, prefer least privilege, test the behavior, adversarially review the diff, and re-fetch the setting or workflow to verify the outcome. Report inaccessible controls as unknown or blocked, never as disabled.
+
 ## Operational rule
 Feature availability can depend on repository visibility, organization policy, and GitHub plan. Verify current availability in GitHub settings and official documentation rather than assuming every control is enabled.
 
