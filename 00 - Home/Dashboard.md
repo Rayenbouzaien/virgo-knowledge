@@ -85,7 +85,7 @@ A structured, role-separated adversarial review produced a recommended architect
 
 ## Current next action
 
-Draft the product-facing PRD and logical architecture in `Rayenbouzaien/virgo`, reconcile auditor requirements PR #6 against the arena baseline, and request owner review. The architecture baseline is recorded on knowledge PR #6 branch `docs/virgo-change-history`; that PR remains open and unmerged. Do not begin implementation or merge without explicit approval.
+The platform PRD v0.1.0 is drafted in [VIRGO PR #9](https://github.com/Rayenbouzaien/virgo/pull/9) (draft, open, unmerged) on branch `docs/stage-1-product-requirements`. It defines the product requirements and leaves implementation technology decisions open. The PRD and README commits are recorded in `09 - Logs/Index.md`. Next: complete the Stage 1 system context, domain model, logical architecture, threat model, integration contracts, and ADRs; reconcile PR #6 with the platform PRD; then request owner approval. Do not merge PR #6, PR #9, or the knowledge PR #6 without explicit approval, and do not begin application implementation before Stage 1 approval.
 
 ## Knowledge navigation
 
