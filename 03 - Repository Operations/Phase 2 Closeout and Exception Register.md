@@ -48,7 +48,7 @@ These items remain visible and must not be silently relabeled as complete:
 
 ### Netvis3d
 - Verify private vulnerability reporting availability/enabled state in repository Settings → Code security and analysis. The connector could not read this setting; result is `unknown`, not `disabled`.
-- Review five open Dependabot update PRs (#3–#7). Their heads are reported non-mergeable at this checkpoint; resolve/rebase and run required checks before any merge.
+- Five Dependabot update PRs (#3–#7) remain open and unmerged. A live Phase 3 review on 2026-12-20 found all five currently mergeable, with successful CI and Security runs on each current head. The earlier non-mergeable observation is superseded. Merge still requires explicit user authorization.
 - Preserve the Windows runtime report's `api_exit_code: 3` caveat even though shutdown assertions passed.
 - Do not call the repository vulnerability-free.
 
