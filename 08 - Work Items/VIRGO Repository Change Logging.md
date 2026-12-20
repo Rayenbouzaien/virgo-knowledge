@@ -54,7 +54,7 @@ The index explicitly labels historical files removed during the vault split, pro
 - All 48 individual log files were fetched back from branch `docs/virgo-change-history`; each had a title and full-hash field.
 - The index was fetched back; it contains 48 chronological commit rows and 48 full commit hashes.
 - README, Dashboard, and PStack were fetched back. The Dashboard index link is correct, and the PStack logging section is present.
-- GitHub compare reports the branch is 53 commits ahead and 0 behind `main`, with 52 changed files. The change set consists of 48 individual logs, one index, and three knowledge-navigation/protocol documents.
+- GitHub compare reports the branch is 54 commits ahead and 0 behind `main`, with 53 changed files. The change set consists of 48 individual logs, one index, and four knowledge/task documents.
 - No VIRGO software-repository files were modified by this task.
 - No tests or application builds apply to this documentation-only knowledge-vault change.
 
