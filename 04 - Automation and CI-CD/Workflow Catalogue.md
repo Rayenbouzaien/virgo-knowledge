@@ -1,8 +1,12 @@
-# GitHub Actions — Workflow Catalogue
+# VIRGO — CI/CD Workflow Catalogue
 
 ## Engineering process
 
 Use [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]] for workflow design and implementation: inspect the actual stack and commands, define acceptance criteria, use least privilege, pin actions, test changes, review the complete diff, and verify runs on the exact commit. Do not add placeholder workflows that cannot execute meaningful checks.
+
+## VIRGO operating model
+
+VIRGO orchestrates project-specific pipelines; it does not impose one workflow on every target. Discover each repository's actual stack, commands, runner requirements, and deployment model before creating or changing a workflow. Keep target repositories read-only until an owner-approved profile and automation policy exist.
 
 ## Recommended progression
 1. Continuous integration: install dependencies, lint, test.
@@ -12,6 +16,12 @@ Use [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]] for
 5. Scheduled maintenance: stale reports or dependency checks only when justified.
 
 ## Workflow design rules
+- Associate every result with the exact repository, commit/ref, workflow run, and timestamp.
+- Normalize statuses without losing project-specific details: passed, failed, skipped, cancelled, timed out, and unknown.
+- Treat unavailable permissions and missing checks as unknown, not success.
+- Gate changes on the target project's verified acceptance criteria.
+- Do not deploy from an untrusted pull-request context.
+- Preserve a recovery path for deployment workflows.
 - Set `permissions` explicitly; start with `contents: read`.
 - Grant write permissions only to the job that requires them.
 - Pin third-party Actions to full commit SHAs; document the version/tag.
