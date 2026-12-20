@@ -1,4 +1,5 @@
 # Virgo — Execution Strategy and Operating Rules
+<!-- knowledge-state: project_phase=3; phase_status=in_progress -->
 
 ## Primary objective
 
