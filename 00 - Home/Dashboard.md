@@ -8,7 +8,7 @@ VIRGO is the engineering operations, repository governance, and CI/CD platform f
 
 VIRGO protects the health and evolution of the other projects. It does not define their product goals, merge their roadmaps, or force them into a common technology stack. Each remains an independent system.
 
-The full authoritative product description and safety invariants live in [`Rayenbouzaien/virgo/README.md`](https://github.com/Rayenbouzaien/virgo/blob/main/README.md).
+The full authoritative product description and safety invariants live in [`Rayenbouzien/virgo/README.md`](https://github.com/Rayenbouzaien/virgo/blob/main/README.md).
 
 ## What VIRGO owns
 
@@ -60,6 +60,10 @@ These are product stages, not an authorization to skip architecture decisions or
 
 The issue templates are repository-governance tooling for `Rayenbouzaien/virgo`, not a runtime capability and not a requirement to impose templates on all target repositories.
 
+## VIRGO repository change history
+
+The new [[../09 - Logs/Index|change-log index]] contains 48 individual commit records identified and inspected during the initial history reconstruction on 2026-12-20. Each record stores the full commit hash, title, change type, date, summary, changed paths, and historical PR/merge state. The baseline includes historical commits later removed or superseded and clearly labels the open, unmerged PR #6 proposal. Additional commits must be appended as they occur; the index documents the initial discovery coverage and its limitations.
+
 ## Operating rules
 
 1. Follow root `AGENTS.md`, this Dashboard, the Agent Operating Contract, and PStack before acting.
@@ -73,6 +77,7 @@ The issue templates are repository-governance tooling for `Rayenbouzaien/virgo`,
 9. Never merge, deploy, delete, or alter consequential settings without the required authorization.
 10. Fetch every changed GitHub resource again and record evidence.
 11. Keep this vault exclusively about VIRGO. Other projects appear only as target systems where integration evidence is necessary.
+12. For every commit that changes `Rayenbouzaien/virgo`, create a dedicated record in `09 - Logs/` and update its index. Include PR-branch commits, merge commits, and post-merge corrections; never present an unmerged commit as a main-branch change.
 
 ## Current next action
 
@@ -90,3 +95,4 @@ The issue forms are owner-confirmed working. Security reporting must use a trust
 - [[../04 - Automation and CI-CD/Workflow Catalogue|CI/CD workflow catalogue]]
 - [[../05 - Security/Security Baseline|Security baseline]]
 - [[../06 - Learning/Official Resources|Official resources]]
+- [[../09 - Logs/Index|VIRGO repository change-log index]]
