@@ -6,6 +6,7 @@ Virgo is an Obsidian-based learning and engineering workspace for building a cre
 Clone this repository, then open the cloned `virgo` folder as an Obsidian vault.
 
 ## Workspace map
+- [[00 - Home/PStack Engineering Protocol]] — mandatory engineering lifecycle and quality gates.
 - [[00 - Home/Dashboard]] — starting point
 - [[01 - Roadmap/12-Week Roadmap]] — structured learning path
 - [[02 - GitHub Domains/Domain Map]] — GitHub capability map
@@ -22,6 +23,7 @@ Clone this repository, then open the cloned `virgo` folder as an Obsidian vault.
 3. Never commit credentials, tokens, private keys, or personal data.
 4. Record decisions, trade-offs, test results, and follow-up work.
 5. Keep this vault portable: avoid machine-specific paths and secrets.
+6. Apply PStack to engineering work: inspect first, define acceptance criteria, implement minimally, verify, review the diff, and synchronize evidence.
 
 ## Scope
 This repository contains the Virgo project only. Other projects belong in the separate `me-work` Obsidian vault and should not be invented or added here without an agreed scope.
