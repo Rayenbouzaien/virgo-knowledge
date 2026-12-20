@@ -36,7 +36,8 @@ See [[../03 - Repository Operations/GitHub Account Repository Inventory|GitHub A
 
 ## Operating rules
 
-1. Consult the relevant knowledge notes and current GitHub evidence before acting.
+1. Apply [[PStack Engineering Protocol]] to every engineering task: classify, inspect, diagnose, design, implement, verify, adversarially review, document, and synchronize.
+2. Consult the relevant knowledge notes and current GitHub evidence before acting.
 2. Treat `virgo-knowledge` as the source of truth for decisions, evidence, and status; treat `virgo` as the separate software repository.
 3. Distinguish verified, owner-confirmed, inferred, unknown, deferred, and blocked states.
 4. Never interpret unavailable permissions or API fields as proof that a security control is disabled.
@@ -73,7 +74,9 @@ Phase 2 already included repository-by-repository audits, cleanup, remediation, 
 
 **Completed:** live review of the five Netvis3d Dependabot PRs (#3–#7). All five are currently mergeable and each has successful CI and Security workflow runs. All remain open and unmerged pending explicit user authorization. The detailed evidence is recorded in [[../03 - Repository Operations/Netvis3d Audit|Netvis3d Audit]] and the carry-forward state is updated in the [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]].
 
-**Next gate:** obtain the user's explicit merge decision; do not merge automatically.
+**PStack governance revision:** created the canonical PStack Engineering Protocol and aligned the Project Map and Execution Strategy. The remaining consistency pass covers the Roadmap, repository audit records, and deferred work-item notes.
+
+**Netvis3d PR decision:** PRs #3–#7 remain open and unmerged. Their green CI/Security results and mergeability do not grant merge authorization.
 
 ## Knowledge navigation
 
