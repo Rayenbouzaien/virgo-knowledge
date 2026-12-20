@@ -30,17 +30,15 @@ The full authoritative product description and safety invariants live in [`Rayen
 
 ## Current product state — 2026-12-20
 
-**Product definition reset and recorded. Architecture and requirements work is the next stage.**
+**Stage 1 — Product requirements and architecture is in progress.** Implementation is not authorized until architecture decisions are reviewed and approved.
 
 Verified live baseline:
 - `Rayenbouzaien/virgo` is private; default branch is `main`.
-- Its current tree contains only `README.md` and `AGENTS.md`.
-- The README and agent instructions now describe VIRGO as the cross-project engineering operations and CI/CD platform.
-- No application source, automated test suite, or CI workflow exists on `main` yet.
-- No implementation stack or runtime has been approved in the product README.
-- The private knowledge vault has been refocused on VIRGO only.
-
-Open GitHub items require fresh inspection before action. Existing issues or pull requests must not be treated as approved architecture or implementation merely because they exist.
+- Its current `main` baseline remains documentation-only; no application source, automated test suite, or CI workflow has been established.
+- No implementation stack or runtime has been approved.
+- The private knowledge vault is dedicated to VIRGO operational development knowledge.
+- PR #6 (legacy read-only auditor requirements) remains open and unmerged.
+- PR #8 (GitHub issue forms and triage guidance) is open and unmerged; six files have been fetched back from its branch. GitHub UI rendering and private vulnerability reporting availability remain unverified.
 
 ## Product development stages
 
@@ -52,6 +50,15 @@ Open GitHub items require fresh inspection before action. Existing issues or pul
 6. **Continuous operations:** scheduled audits, drift detection, dependency maintenance, alerting, and policy refinement.
 
 These are product stages, not an authorization to skip architecture decisions or start implementation prematurely.
+
+## Stage 1 work in progress
+
+- Product requirements and architecture baseline.
+- Reconciliation of the legacy auditor proposal in PR #6 with the broader platform mission.
+- GitHub issue workflow for the VIRGO product repository: PR #8 adds bug, feature, architecture/design, and engineering-task forms plus triage/security guidance. It remains under review; it is not merged or complete.
+- Validate GitHub's rendered issue forms and confirm private vulnerability reporting availability before approving PR #8.
+
+The issue templates are repository-governance tooling for `Rayenbouzaien/virgo`, not a runtime capability and not a requirement to impose templates on all target repositories.
 
 ## Operating rules
 
@@ -69,7 +76,7 @@ These are product stages, not an authorization to skip architecture decisions or
 
 ## Current next action
 
-Create the VIRGO product requirements and architecture baseline from the README mission. Resolve the open legacy auditor specification against the new platform scope before implementation planning. Do not begin coding or add CI workflows until the architecture and implementation stack are explicitly selected.
+Review PR #8 in GitHub's New Issue UI, verify the private vulnerability reporting path, and record the outcome. Continue the Stage 1 PRD/architecture work and reconcile PR #6 without merging either PR absent explicit approval.
 
 ## Knowledge navigation
 
