@@ -107,3 +107,11 @@ The initial connected listing returned 30 unique repositories: 21 public and 9 p
 - GitHub rulesets API denied access with HTTP 403 because this private repository requires GitHub Pro or public visibility for rulesets. Advanced Security settings remain unverified; no settings were changed.
 - README now gives explicit local URLs for both pages. Manual browser testing is still required for media playback, webcam permission/release, codec behavior, recordings, downloads, and console errors. Do not mark the audit complete or merge before these gates are handled.
 - Detailed evidence: [[audio Audit]].
+
+
+## Repository #5 — audio owner runtime acceptance (2026-12-20)
+
+- Owner confirmed successful browser testing of both `index.html` and `atov.html`, including playback, visualizer modes, webcam permission/release, recording, downloaded WebM playback, audio-track inclusion in audio recordings, and browser-console review.
+- Record this as owner-confirmed runtime acceptance; the audit did not independently reproduce the browser session or inspect raw console/media artifacts.
+- PR [#1](https://github.com/Rayenbouzaien/audio/pull/1) remains open and mergeable at head `06cbf33970b60d25f3f26a4c4006383b6cb90ad8`. Latest static CI run [#50637521614](https://github.com/Rayenbouzaien/audio/actions/runs/50637521614) passed.
+- Remediation and functional acceptance are complete; PR is ready for owner merge decision. Do not describe the broader repository audit as fully closed: Advanced Security settings and ruleset/branch governance remain unresolved, and no license/metadata decision has been made.
