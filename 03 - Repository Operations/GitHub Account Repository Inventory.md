@@ -96,3 +96,14 @@ The initial connected listing returned 30 unique repositories: 21 public and 9 p
 - Preliminary high-priority findings: recording download controls do not download because `href`/`download` are assigned to buttons with empty click handlers; the audio renderer maps a grid larger than the 1024-element analyser buffer incorrectly.
 - Medium findings include video per-frame canvas allocation, incomplete media/object-URL cleanup, render-loop cancellation, and media API error handling.
 - No remediation has been applied. Browser runtime, network/privacy, full GitHub issue/PR/release inventory, and Advanced Security settings remain unverified.
+
+
+## Repository #5 — audio expanded audit checkpoint (2026-12-20)
+
+- Full static remediation has been implemented on `fix/media-lifecycle-recording`; PR [#1](https://github.com/Rayenbouzaien/audio/pull/1) is open and ready for review, not merged.
+- Latest head: `54ea3db1a7d305a2a25302acf73e4bbda4382f48`; GitHub Actions run [#50637379281](https://github.com/Rayenbouzaien/audio/actions/runs/50637379281) passed.
+- Added README, dependency-free HTML/JavaScript validator, and a minimal static validation workflow. Fixed download controls, audio analyser mapping, media resource cleanup, rendering loop cancellation, canvas reuse, recorder error handling, and audio track inclusion in audio WebM recordings.
+- Configuration review found no description/topics, no releases, no existing open issues or PRs before PR #1, no declared license, and `main` reported `protected: false`.
+- GitHub rulesets API denied access with HTTP 403 because this private repository requires GitHub Pro or public visibility for rulesets. Advanced Security settings remain unverified; no settings were changed.
+- Manual browser testing is still required for media playback, webcam permission/release, codec behavior, recordings, downloads, and console errors. Do not mark the audit complete or merge before these gates are handled.
+- Detailed evidence: [[audio Audit]].
