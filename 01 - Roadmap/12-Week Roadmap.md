@@ -31,12 +31,11 @@ A week or phase is complete only when:
 
 ## Strategy
 
-1. Improve the GitHub profile first.
-2. Inventory and manually audit repositories.
-3. Agree on repository classifications and cleanup actions.
-4. Select one flagship repository and improve it end-to-end.
-5. Apply proven standards and controls to other repositories.
-6. Build the Repository Auditor only after the manual audit process has established useful, evidence-based rules.
+1. Complete the profile, inventory, approved cleanup, and manual repository audit outcomes — already completed/closed as recorded above.
+2. Continue from the Phase 2 closeout register; do not repeat inventory, cleanup, audits, or baseline exercises.
+3. Apply remaining approved improvements and fit-for-purpose engineering standards to suitable repositories.
+4. Address collaboration, security governance, CI/CD, delivery, and automation capabilities in the later phases where they are not already implemented.
+5. Build the Repository Auditor only after the manual audit process has established useful, evidence-based rules and only when explicitly authorized.
 
 The schedule is a guide, not a reason to skip prerequisites. If a phase takes longer, continue until its outcome is verified.
 
@@ -170,3 +169,11 @@ Phase 2 already examined the repositories and completed real remediation work. P
 
 ### Entry rule
 Phase 2 findings and carry-forwards are the starting point. The next task must come from that existing register, not from a newly invented selection process. The user has already authorized Phase 3; do not ask them to repeat that instruction.
+
+
+## Phase 3 progress checkpoint — 2026-12-20
+
+- Corrected the Phase 3 definition across Dashboard, Execution Strategy, and this roadmap: it now continues from Phase 2 evidence and approved carry-forwards; it does not restart audits or require a flagship-selection/baseline exercise.
+- Reviewed Netvis3d Dependabot PRs #3–#7 against live GitHub state. All five are currently mergeable, and each has successful CI and Security workflow runs.
+- All five PRs remain open and unmerged. Merge authorization is still required from the user.
+- Evidence and supersession notes are recorded in the Netvis3d audit and Phase 2 closeout register.
