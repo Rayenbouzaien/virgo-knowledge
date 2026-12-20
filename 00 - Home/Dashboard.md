@@ -21,8 +21,8 @@ Phase 2 is closed administratively. This does not certify every repository as se
 | [[../03 - Repository Operations/Netvis3d Audit|Netvis3d]] | Baseline audit complete; five Dependabot PRs and private vulnerability-reporting verification carried forward |
 | [[../03 - Repository Operations/audio Audit|audio]] | Implementation merged and owner-tested; private-repository governance/security/metadata exceptions carried forward |
 | [[../03 - Repository Operations/virgo Audit|virgo]] | Baseline audit complete; documentation-only shell, metadata/governance follow-ups recorded |
-| `cryptanalysis-toolkit` | Deferred until user confirms active development is finished |
-| `call_safra` | Deferred until February 2027 |
+| [[../03 - Repository Operations/cryptanalysis-toolkit Audit|cryptanalysis-toolkit]] | Deferred until user confirms active development is finished |
+| [[../03 - Repository Operations/call_safra Audit|call_safra]] | Metadata snapshot recorded; full audit deferred until February 2027 |
 | `ieee-rREA` | Retired by deletion; historical audit preserved |
 | `virgo-knowledge` | Internal knowledge base; not a portfolio audit deliverable |
 
