@@ -1,5 +1,9 @@
 # GitHub Actions — Workflow Catalogue
 
+## Engineering process
+
+Use [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]] for workflow design and implementation: inspect the actual stack and commands, define acceptance criteria, use least privilege, pin actions, test changes, review the complete diff, and verify runs on the exact commit. Do not add placeholder workflows that cannot execute meaningful checks.
+
 ## Recommended progression
 1. Continuous integration: install dependencies, lint, test.
 2. Pull-request validation: run the same checks for proposed changes.
