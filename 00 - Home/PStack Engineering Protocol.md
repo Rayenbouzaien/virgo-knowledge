@@ -153,3 +153,20 @@ For substantive work, record:
 ## 6. Non-negotiable quality gate
 
 **No inspect → no edit. No acceptance criteria → no implementation. No verification → no completion claim. No evidence → no status promotion. No explicit merge approval → no merge.**
+
+
+## 7. Agent and subagent coordination
+
+The detailed mandatory coordination contract is [[Agent Operating Contract]]. Every coordinator and every delegated agent must independently load it before acting.
+
+- Bootstrap from root `AGENTS.md`; then read the Agent Operating Contract, Dashboard, Execution Strategy, PStack, and only the relevant canonical task/decision/evidence notes.
+- The coordinator owns task scope, acceptance criteria, state, cross-agent reconciliation, final review, knowledge synchronization, and user handoff.
+- Subagents receive bounded work packages and a context bundle. Their default mode is read-only/report-only. Explicitly assign file/resource write ownership before allowing edits.
+- Parallelize only independent work with disjoint write scopes. One writer per file, branch, or external resource at a time.
+- Every subagent returns exact sources, evidence-backed findings, conflicts, changes, verification, risks/unknowns, and next action.
+- Maintain one canonical task state. Do not duplicate completed work or promote status without evidence.
+- Resolve deterministic inconsistencies automatically only when the correct repair is unambiguous. Refresh evidence-resolvable external state. Flag semantic conflicts about intent, scope, priority, dates, and approvals; never silently rewrite them.
+- At closure, synchronize the canonical task note and only the dependent summaries that changed, fetch them back, and verify the result.
+- If the actual PStack playbook instructions are unavailable in the runtime, disclose that limitation instead of claiming the playbook was applied.
+
+**Agent quality gate:** no bootstrap → no action; no bounded task → no delegation; no evidence → no status promotion; no synchronization → no closure.

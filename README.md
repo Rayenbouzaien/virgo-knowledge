@@ -5,7 +5,13 @@ Virgo is an Obsidian-based learning and engineering workspace for building a cre
 ## Open in Obsidian
 Clone `Rayenbouzaien/virgo-knowledge`, then open the cloned `virgo-knowledge` directory as an Obsidian vault.
 
+## Mandatory agent entrypoint
+
+All AI agents and subagents must read the root `AGENTS.md` before acting. It routes them to the canonical [[00 - Home/Agent Operating Contract]], PStack protocol, and current project state.
+
 ## Workspace map
+- `AGENTS.md` — mandatory agent/subagent bootstrap instructions.
+- [[00 - Home/Agent Operating Contract]] — context loading, authority, delegation, contradiction handling, and handoff.
 - [[00 - Home/PStack Engineering Protocol]] — mandatory engineering lifecycle and quality gates.
 - [[00 - Home/Dashboard]] — starting point
 - [[01 - Roadmap/12-Week Roadmap]] — structured learning path

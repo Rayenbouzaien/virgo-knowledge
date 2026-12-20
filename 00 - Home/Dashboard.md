@@ -36,6 +36,18 @@ See [[../03 - Repository Operations/GitHub Account Repository Inventory|GitHub A
 
 ## Operating rules
 
+1. Apply [[Agent Operating Contract]] and root `AGENTS.md` before any agent or subagent task; every delegated agent must load its own context.
+2. Apply [[PStack Engineering Protocol]] to every engineering task: classify, inspect, diagnose, design, implement, verify, adversarially review, document, and synchronize.
+3. Consult the relevant knowledge notes and current GitHub evidence before acting.
+4. Treat `virgo-knowledge` as the source of truth for decisions, evidence, and status; treat `virgo` as the separate software repository.
+5. Distinguish verified, owner-confirmed, inferred, unknown, deferred, and blocked states.
+6. Never interpret unavailable permissions or API fields as proof that a security control is disabled.
+7. Never delete repositories/files/branches, change visibility, or alter consequential settings without explicit approval.
+8. Never merge a pull request without explicit authorization.
+9. Preserve historical evidence; add dated corrections rather than silently rewriting the event chronology.
+10. Verify every write by fetching the updated file or resource again.
+11. Do not call a repository vulnerability-free or fully secure based only on passing CI or a limited scan.
+12. Do not start the Repository Auditor or Taurus unless the user explicitly resumes those work items.
 1. Apply [[PStack Engineering Protocol]] to every engineering task: classify, inspect, diagnose, design, implement, verify, adversarially review, document, and synchronize.
 2. Consult the relevant knowledge notes and current GitHub evidence before acting.
 3. Treat `virgo-knowledge` as the source of truth for decisions, evidence, and status; treat `virgo` as the separate software repository.
@@ -78,8 +90,13 @@ Phase 2 already included repository-by-repository audits, cleanup, remediation, 
 
 **Netvis3d PR decision:** PRs #3–#7 remain open and unmerged. Their green CI/Security results and mergeability do not grant merge authorization.
 
+## Agent coordination
+
+All agents and subagents must follow [[Agent Operating Contract]]; root `AGENTS.md` is the mandatory bootstrap entrypoint. The coordinator owns scope, task state, review, and synchronization. Subagents are read-only by default and must return evidence-backed handoffs.
+
 ## Knowledge navigation
 
+- [[Agent Operating Contract]]
 - [[Execution Strategy and Operating Rules]]
 - [[Virgo Project Map]]
 - [[../03 - Repository Operations/Repository Audit|Repository Audit checklist]]
