@@ -1,6 +1,6 @@
 # VIRGO Platform — Product Requirements and Architecture
 
-**Status:** READY FOR PRODUCT DEFINITION; implementation is not authorized until architecture decisions are approved.
+**Status:** IN PROGRESS — product requirements, architecture baseline, and repository-governance workflow are being defined. Application implementation is not authorized until architecture decisions are approved.
 
 ## Objective
 
@@ -36,7 +36,35 @@ The authoritative product mission and safety invariants are in `Rayenbouzaien/vi
 
 Do not choose technologies before comparing them against requirements and operating constraints.
 
-## First bounded deliverable
+## Stage 1 repository-governance deliverable: GitHub issue workflow
+
+This is a development-governance requirement for the **VIRGO product repository**. It is not a VIRGO runtime capability and does not imply that VIRGO will install templates into target repositories.
+
+Pull request: https://github.com/Rayenbouzaien/virgo/pull/8  
+Branch: `docs/github-issue-templates`  
+State: **OPEN — awaiting review; not merged.**
+
+Added on the PR branch:
+- Bug report issue form.
+- Feature request issue form.
+- Architecture/design proposal issue form.
+- Bounded engineering task issue form.
+- Issue-form configuration disabling blank issues and directing security reports to GitHub private vulnerability reporting, if available.
+- Contributor-facing issue triage and security disclosure guidance.
+
+Security handling deliberately does not provide a public vulnerability form. The repository's private vulnerability reporting availability remains unverified and must be checked in GitHub settings/UI. The YAML files have been fetched back from the branch, but GitHub-rendered form validation remains outstanding.
+
+Acceptance criteria:
+- [x] Four structured issue forms committed to the review branch.
+- [x] Blank issue creation disabled in the form configuration.
+- [x] Public issue guidance warns against disclosing secrets or sensitive vulnerability details.
+- [x] Contributor-facing triage guidance added.
+- [x] All six files fetched back successfully from the PR branch.
+- [ ] Verify the forms render correctly in GitHub's New Issue UI.
+- [ ] Confirm whether private vulnerability reporting is enabled and that its contact link works.
+- [ ] Review and explicitly approve PR #8 before merge.
+
+## First bounded product-definition deliverable
 
 Produce a product requirements document and architecture decision set covering actors and use cases, functional/non-functional requirements, trust boundaries and threat model, target-project onboarding, audit/evidence lifecycle, CI/CD and remediation lifecycle, risk tiers and approvals, failure isolation and recovery, and a reasoned technology selection.
 
@@ -50,11 +78,14 @@ Produce a product requirements document and architecture decision set covering a
 - High-impact actions require explicit human authorization.
 - No technology stack or implementation architecture is silently invented.
 - Architecture decisions identify trade-offs, failure modes, and recovery behavior.
+- Repository-governance deliverables for the VIRGO product repository are tracked separately from runtime product capabilities.
 
 ## PStack controls
 
 Use PStack requirements/interrogation and architecture playbooks, followed by blast-radius and verification reviews. Inspect the current VIRGO repository, open PRs/issues, and relevant decisions before drafting. Do not duplicate or silently supersede an existing proposal; reconcile it with the new product mission and record the disposition.
 
+The PStack protocol is available, but the actual PStack playbook skill files were not available in this runtime. Do not claim those playbooks were executed.
+
 ## Next action
 
-Inspect the existing VIRGO issue/PR state and the prior read-only auditor specification. Determine which parts remain valid, which conflict with the platform mission, and whether a new PRD/architecture document should supersede them. Do not merge or close existing GitHub items without explicit authorization.
+Review PR #8, validate GitHub's rendered issue forms, and verify private vulnerability reporting availability. In parallel, continue reconciling the open legacy auditor specification (PR #6) with the broader VIRGO platform PRD. Do not merge PR #8 or PR #6 without explicit approval, and do not begin application implementation before architecture approval.
