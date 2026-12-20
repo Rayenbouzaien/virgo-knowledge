@@ -8,7 +8,7 @@ VIRGO is the engineering operations, repository governance, and CI/CD platform f
 
 VIRGO protects the health and evolution of the other projects. It does not define their product goals, merge their roadmaps, or force them into a common technology stack. Each remains an independent system.
 
-The full authoritative product description and safety invariants live in [`Rayenbouzien/virgo/README.md`](https://github.com/Rayenbouzaien/virgo/blob/main/README.md).
+The full authoritative product description and safety invariants live in [`Rayenbouzaien/virgo/README.md`](https://github.com/Rayenbouzaien/virgo/blob/main/README.md).
 
 ## What VIRGO owns
 
