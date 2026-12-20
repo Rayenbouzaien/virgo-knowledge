@@ -201,3 +201,8 @@ The Obsidian knowledge base and Virgo software repository are separate. The init
 The owner confirmed successful browser acceptance of both audio-to-ASCII and video-to-ASCII tools, including media selection/playback, visualizer modes, webcam permission and release, recording, downloaded WebM playback, audio-track inclusion in audio recordings, and browser-console review. This is owner-reported evidence; no independent browser session or raw artifacts were available.
 
 PR [#1](https://github.com/Rayenbouzaien/audio/pull/1) remains open and mergeable at head `06cbf33970b60d25f3f26a4c4006383b6cb90ad8`. Latest static CI run [#50637521614](https://github.com/Rayenbouzaien/audio/actions/runs/50637521614) passed. The implementation and owner-reported functional acceptance are complete; the PR is ready for the owner's merge decision. The broader audit remains open for Advanced Security settings, branch governance, and license/metadata decisions. CodeRabbit's line-by-line review was unavailable.
+
+
+## audio PR #1 merged — 2026-12-20
+
+PR [#1](https://github.com/Rayenbouzaien/audio/pull/1) has been merged into `main` by squash merge. GitHub verified merge commit `eafca5e7f451b72b6c47d794d17ea84c65515f20` and closed/merged PR state. Pre-merge CI run #50637521614 passed; post-merge CI for the squash commit was not yet available at this checkpoint. Owner-confirmed browser acceptance and remediation are complete. The broader audit remains open for Advanced Security settings, branch protection/rulesets, and license/metadata decisions.
