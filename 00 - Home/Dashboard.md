@@ -4,7 +4,7 @@
 
 ## Current state — 2026-12-20
 
-**Phase 2 — Repository auditing: CLOSED WITH CONTROLLED EXCEPTIONS.**
+**Phase 3 — Repository Improvement: IN PROGRESS.** Phase 2 (manual repository auditing) is closed with controlled exceptions.
 
 Phase 1 is complete:
 - GitHub profile and special profile README completed.
@@ -47,9 +47,13 @@ See [[../03 - Repository Operations/GitHub Account Repository Inventory|GitHub A
 9. Do not call a repository vulnerability-free or fully secure based only on passing CI or a limited scan.
 10. Do not start the Repository Auditor or Taurus unless the user explicitly resumes those work items.
 
-## Next phase
+## Phase 3 — Repository Improvement
 
-Phase 2 is closed. Do not silently start a new phase or select a new project. Wait for the user's next objective; carry-forward items must follow the dates and conditions in the closeout register.
+**Goal:** turn audit findings into measurable improvements in selected real repositories. This is not a new profile redesign, another inventory exercise, or the Repository Auditor software project.
+
+**First milestone:** select one flagship repository using evidence-based criteria (project maturity, relevance to the user's target engineering profile, demonstrable functionality, maintainability, and realistic improvement scope). Then establish a baseline, agree on a bounded improvement plan, implement changes through reviewable commits/PRs, run tests and security checks, and verify the result. Only after the flagship improvement is accepted should proven standards be propagated to other suitable repositories.
+
+Phase 2 exceptions remain tracked in the closeout register; Phase 3 does not erase or silently resolve them.
 
 ## Knowledge navigation
 
