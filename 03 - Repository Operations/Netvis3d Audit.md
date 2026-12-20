@@ -1,4 +1,5 @@
 # Repository Audit — Netvis3d
+<!-- knowledge-state: audit_status=baseline_complete; dependabot_prs=decision_required; vulnerability_reporting=unknown -->
 
 ## Current status — rechecked 2026-12-20
 
