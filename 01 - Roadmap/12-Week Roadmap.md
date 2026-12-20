@@ -1,4 +1,5 @@
 # 12-Week GitHub Mastery Roadmap
+<!-- knowledge-state: project_phase=3; phase_status=in_progress -->
 
 The roadmap is outcome-driven. It prioritizes improving the user's real GitHub profile and repositories before building supporting automation. Adjust pacing to repository complexity and actual evidence. Do not skip foundational phases to start a tool prematurely.
 
