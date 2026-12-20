@@ -4,7 +4,7 @@
 
 ## Current state — 2026-12-20
 
-**Phase 3 — Repository Improvement: IN PROGRESS.** Phase 2 (manual repository auditing) is closed with controlled exceptions.
+**Phase 3 — Repository Improvement & Engineering Standards: IN PROGRESS.** Phase 2 (manual repository auditing) is closed with controlled exceptions.
 
 Phase 1 is complete:
 - GitHub profile and special profile README completed.
@@ -18,7 +18,7 @@ Phase 2 is closed administratively. This does not certify every repository as se
 | Repository | Current disposition |
 |---|---|
 | [[../03 - Repository Operations/PRO-PFE-YOPY Audit|PRO-PFE-YOPY]] | Audit checkpoint complete; user-approved testing/history/branch follow-ups carried forward |
-| [[../03 - Repository Operations/Netvis3d Audit|Netvis3d]] | Baseline audit complete; five Dependabot PRs and private vulnerability-reporting verification carried forward |
+| [[../03 - Repository Operations/Netvis3d Audit|Netvis3d]] | Baseline audit complete; five Dependabot PRs are green and mergeable but await explicit merge authorization; private vulnerability-reporting state remains unknown |
 | [[../03 - Repository Operations/audio Audit|audio]] | Implementation merged and owner-tested; private-repository governance/security/metadata exceptions carried forward |
 | [[../03 - Repository Operations/virgo Audit|virgo]] | Baseline audit complete; documentation-only shell, metadata/governance follow-ups recorded |
 | [[../03 - Repository Operations/cryptanalysis-toolkit Audit|cryptanalysis-toolkit]] | Deferred until user confirms active development is finished |
@@ -38,15 +38,15 @@ See [[../03 - Repository Operations/GitHub Account Repository Inventory|GitHub A
 
 1. Apply [[PStack Engineering Protocol]] to every engineering task: classify, inspect, diagnose, design, implement, verify, adversarially review, document, and synchronize.
 2. Consult the relevant knowledge notes and current GitHub evidence before acting.
-2. Treat `virgo-knowledge` as the source of truth for decisions, evidence, and status; treat `virgo` as the separate software repository.
-3. Distinguish verified, owner-confirmed, inferred, unknown, deferred, and blocked states.
-4. Never interpret unavailable permissions or API fields as proof that a security control is disabled.
-5. Never delete repositories/files/branches, change visibility, or alter consequential settings without explicit approval.
-6. Never merge a pull request without explicit authorization.
-7. Preserve historical evidence; add dated corrections rather than silently rewriting the event chronology.
-8. Verify every write by fetching the updated file or resource again.
-9. Do not call a repository vulnerability-free or fully secure based only on passing CI or a limited scan.
-10. Do not start the Repository Auditor or Taurus unless the user explicitly resumes those work items.
+3. Treat `virgo-knowledge` as the source of truth for decisions, evidence, and status; treat `virgo` as the separate software repository.
+4. Distinguish verified, owner-confirmed, inferred, unknown, deferred, and blocked states.
+5. Never interpret unavailable permissions or API fields as proof that a security control is disabled.
+6. Never delete repositories/files/branches, change visibility, or alter consequential settings without explicit approval.
+7. Never merge a pull request without explicit authorization.
+8. Preserve historical evidence; add dated corrections rather than silently rewriting the event chronology.
+9. Verify every write by fetching the updated file or resource again.
+10. Do not call a repository vulnerability-free or fully secure based only on passing CI or a limited scan.
+11. Do not start the Repository Auditor or Taurus unless the user explicitly resumes those work items.
 
 ## Phase 3 — Repository Improvement & Engineering Standards
 
@@ -74,7 +74,7 @@ Phase 2 already included repository-by-repository audits, cleanup, remediation, 
 
 **Completed:** live review of the five Netvis3d Dependabot PRs (#3–#7). All five are currently mergeable and each has successful CI and Security workflow runs. All remain open and unmerged pending explicit user authorization. The detailed evidence is recorded in [[../03 - Repository Operations/Netvis3d Audit|Netvis3d Audit]] and the carry-forward state is updated in the [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]].
 
-**PStack governance revision:** created the canonical PStack Engineering Protocol and aligned the Project Map and Execution Strategy. The remaining consistency pass covers the Roadmap, repository audit records, and deferred work-item notes.
+**PStack governance revision:** complete for the core knowledge system. The canonical PStack protocol is linked from the Dashboard, Project Map, Execution Strategy, Roadmap, Domain Map, repository audit checklist, Workflow Catalogue, Security Baseline, and Auditor work item. Current audit and exception records were reconciled without reopening completed audits.
 
 **Netvis3d PR decision:** PRs #3–#7 remain open and unmerged. Their green CI/Security results and mergeability do not grant merge authorization.
 
