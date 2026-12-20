@@ -12,7 +12,7 @@
 
 Each log note records:
 1. A concise title summarizing the change.
-2. Full 40-character Git commit SHA and commit date (UTC).
+2. Full Git commit object ID, untruncated (the current repository format returns 64-character IDs) and commit date (UTC).
 3. Change type/category.
 4. Repository and commit link.
 5. Summary and changed paths.
