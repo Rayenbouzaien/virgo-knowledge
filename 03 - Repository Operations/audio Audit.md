@@ -1,4 +1,5 @@
 # audio — Repository Audit
+<!-- knowledge-state: implementation_status=complete; governance_status=exceptions_open -->
 
 ## Current status — rechecked 2026-12-20
 
