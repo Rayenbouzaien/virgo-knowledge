@@ -17,7 +17,7 @@ Live GitHub recheck:
 
 The source remediation, CI, ruleset, owner-confirmed secret-scanning/push-protection, Windows runtime, and licensing gates are complete. Remaining repository maintenance is limited to the five open dependency PRs (technically green/mergeable but awaiting owner authorization) and the private vulnerability-reporting setting. Do not merge PRs without explicit authorization and do not claim the repository is vulnerability-free.
 
-**Status:** Remediation merged; CI, dependency audit, and CodeQL passed; local runtime validation and remaining hardening are pending.  
+**Historical status at the initial audit checkpoint (2026-12-19):** Remediation merged; CI, dependency audit, and CodeQL passed; local runtime validation and remaining hardening were then pending. The current runtime and dependency-PR state is recorded at the top of this note and in the dated checkpoints below.  
 **Audit dates:** 2026-12-18 to 2026-12-19  
 **Repository:** [Rayenbouzaien/Netvis3d](https://github.com/Rayenbouzaien/Netvis3d)  
 **Visibility:** Public  
