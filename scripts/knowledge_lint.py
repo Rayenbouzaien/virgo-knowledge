@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -105,10 +106,12 @@ def main():
             continue
         if args.fix:
             if matches:
-                first = matches[0]
-                text = text[:first.start()] + wanted + text[first.end():]
-                # Remove duplicate state markers after replacing the first.
-                text = MARKER_RE.sub(lambda m: wanted if m.start() == first.start() else "", text)
+                count = 0
+                def replace_marker(_match):
+                    nonlocal count
+                    count += 1
+                    return wanted if count == 1 else ""
+                text = MARKER_RE.sub(replace_marker, text)
             else:
                 lines = text.splitlines(keepends=True)
                 insert_at = 1 if lines and lines[0].startswith("# ") else 0
@@ -161,7 +164,7 @@ def main():
     for rel, message in fixed:
         print(f"FIXED {rel}: {message}")
 
-    summary_path = Path(__.environ["GITHUB_STEP_SUMMARY"]) if "GITHUB_STEP_SUMMARY" in __import__("os").environ else None
+    summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"]) if "GITHUB_STEP_SUMMARY" in os.environ else None
     if summary_path:
         lines = ["## VIRGO knowledge lint", f"- Errors: **{errors}**",
                  f"- Warnings: **{warnings}**", f"- Auto-repairs: **{len(fixed)}**", ""]
