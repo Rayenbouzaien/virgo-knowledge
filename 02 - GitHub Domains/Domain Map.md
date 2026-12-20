@@ -3,7 +3,6 @@
 | Domain | Capabilities to master | Evidence |
 |---|---|---|
 | Engineering process | PStack task routing, inspection, root-cause analysis, design, TDD, verification, adversarial review, and evidence synchronization | [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]]
-|---|---|---|
 | Identity | Profile, bio, pinned repositories, contribution activity | Profile review |
 | Repositories | Visibility, README, license, topics, templates, archive | Repository audit |
 | Collaboration | Issues, labels, milestones, Projects, Discussions | Managed backlog |
