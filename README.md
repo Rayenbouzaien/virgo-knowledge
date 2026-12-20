@@ -19,7 +19,7 @@ Clone `Rayenbouzaien/virgo-knowledge`, then open the cloned `virgo-knowledge` di
 
 ## Automated knowledge quality
 
-The vault runs a GitHub Actions consistency linter for Obsidian links, relative Markdown links, duplicate headings, and canonical current-state markers. See [[00 - Home/Knowledge Consistency Lint]] for the rule catalogue and safe auto-fix boundaries.
+The vault is configured with a GitHub Actions consistency linter for Obsidian links, relative Markdown links, duplicate headings, and canonical current-state markers. See [[00 - Home/Knowledge Consistency Lint]] for the rule catalogue and safe auto-fix boundaries.
 
 ## Working principles
 1. Verify current GitHub capabilities against official documentation.
