@@ -1,5 +1,19 @@
 # GitHub Account Repository Inventory
 
+
+## Current reconciliation — verified 2026-12-20
+
+> This section is the current snapshot. The inventory tables and dated checkpoints below preserve the original 2026-12-18 inventory and its historical sequence; they are not a live repository list or current task queue.
+
+- Original snapshot: 30 repositories (21 public, 9 private).
+- Cleanup verified: 19 deleted and 3 archived; 8 initially retained.
+- Later retirement: `ieee-rREA` deleted and independently returned HTTP 404, leaving 7 retained records.
+- Retained records: `PRO-PFE-YOPY`, `Netvis3d`, `audio`, `cryptanalysis-toolkit`, `call_safra`, `virgo`, and `virgo-knowledge`.
+- `virgo-knowledge` is the internal knowledge base, not a portfolio audit deliverable.
+- The live connected-account listing returned 11 repositories on 2026-12-20: the 7 retained records, the 3 archived repositories (`MLM`, `classquiz-survey-platform`, `cookit-full`), and the separate public special profile repository `Rayenbouzaien/Rayenbouzaien`.
+- The special profile repository was created outside the original 30-repository snapshot; do not count it as an eighth retained project.
+- Phase 1 (profile and repository inventory/cleanup) is complete. Phase 2 is closed with controlled exceptions; see [[Phase 2 Closeout and Exception Register]].
+- The dated notes below about the then-current audit target, PR #1 being open, or the next sequential repository are historical checkpoints superseded by the current status blocks in the Dashboard and each audit record.
 **Account:** [@Rayenbouzaien](https://github.com/Rayenbouzaien)  
 **Inventory date:** 2026-12-18  
 **Source:** Connected GitHub account repository listing  
