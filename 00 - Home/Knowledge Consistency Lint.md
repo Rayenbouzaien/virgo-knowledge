@@ -12,12 +12,13 @@
 | K011 | Error | A relative Markdown link is broken or escapes the vault. |
 | K020 | Warning | A note repeats a heading at the same text level; review whether this is intentional. |
 | K030 | Error | A current-state marker contradicts the canonical registry. |
+| K040 | Error | Conflicting PR or phase claims appear inside a current-status section. |
 
 The canonical machine-readable current state is **.knowledge-lint.json**. The seven registered notes carry a marker such as:
 
-\`\`\`text
+```text
 <!-- knowledge-state: project_phase=3; phase_status=in_progress -->
-\`\`\`
+```
 
 The registry is authoritative for the marker values, not a replacement for dated evidence or the human-readable audit chronology.
 
@@ -32,16 +33,16 @@ It automatically repairs only deterministic state-marker drift:
 
 For same-repository pull requests, the workflow commits those repairs back to the pull-request branch and then reruns the checks.
 
-It does **not** automatically rewrite natural-language claims, change repository decisions, close issues, merge pull requests, or reinterpret historical evidence. Those operations require source evidence and human judgment. Broken or ambiguous links and other unresolved errors are flagged in the Actions log and workflow summary; they are not guessed at.
+K040 checks explicit PR and phase status conflicts in sections headed Current status/state/disposition. It is intentionally conservative and does not claim to understand every natural-language contradiction. It does **not** automatically rewrite prose, change repository decisions, close issues, merge pull requests, or reinterpret historical evidence. Those operations require source evidence and human judgment. Broken or ambiguous links and other unresolved errors are flagged in the Actions log and workflow summary; they are not guessed at.
 
 ## Run locally
 
 From the vault root:
 
-\`\`\`bash
+```bash
 python3 scripts/knowledge_lint.py
 python3 scripts/knowledge_lint.py --fix
-\`\`\`
+```
 
 - Default mode is read-only and exits non-zero on errors.
 - **--fix** applies only the safe state-marker repairs, then reports remaining errors.
