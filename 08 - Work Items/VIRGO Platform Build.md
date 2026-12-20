@@ -42,9 +42,9 @@ This is a development-governance requirement for the **VIRGO product repository*
 
 Pull request: https://github.com/Rayenbouzaien/virgo/pull/8  
 Branch: `docs/github-issue-templates`  
-State: **OPEN — awaiting review; not merged.**
+State: **MERGED to `main` on 2026-12-20** (merge commit `53d012047246bd45cb534103bec3627b24fd1fd763f8423dfa9d9c0ec545b3cd`).
 
-Added on the PR branch:
+Now present on the default branch (`main`):
 - Bug report issue form.
 - Feature request issue form.
 - Architecture/design proposal issue form.
@@ -52,7 +52,7 @@ Added on the PR branch:
 - Issue-form configuration disabling blank issues and directing security reports to GitHub private vulnerability reporting, if available.
 - Contributor-facing issue triage and security disclosure guidance.
 
-Security handling deliberately does not provide a public vulnerability form. The repository's private vulnerability reporting availability remains unverified and must be checked in GitHub settings/UI. All six files were fetched back after the latest revisions. Static review against GitHub's published issue-form schema found an important repository constraint: required-field enforcement is documented as available only for public repositories. Because VIRGO is private, the forms provide structured prompts but cannot enforce mandatory responses; triage must check completeness manually. GitHub also stores active issue templates on the default branch, so the live New Issue chooser cannot validate this PR branch before merge.
+Security handling deliberately does not provide a public vulnerability form. The repository's private vulnerability reporting availability remains unverified and must be checked in GitHub settings/UI. All six files were fetched back from `main` after merge. Static review against GitHub's published issue-form schema found an important repository constraint: required-field enforcement is documented as available only for public repositories. Because VIRGO is private, the forms provide structured prompts but cannot enforce mandatory responses; triage must check completeness manually. GitHub also stores active issue templates on the default branch, so the live New Issue chooser cannot validate this PR branch before merge.
 
 Acceptance criteria:
 - [x] Four structured issue forms committed to the review branch.
@@ -61,8 +61,8 @@ Acceptance criteria:
 - [x] Contributor-facing triage guidance added.
 - [x] All six files fetched back successfully from the PR branch after revisions.
 - [x] Static review against GitHub's published schema completed; private-repository required-field limitation documented.
-- [ ] Merge PR #8 after explicit owner approval; templates are not active until merged to the default branch.
-- [ ] Verify the forms render correctly in GitHub's New Issue UI after merge.
+- [x] PR #8 merged to `main`; all six files fetched back from the default branch.
+- [ ] Verify the forms render correctly in GitHub's New Issue UI.
 - [ ] Confirm whether private vulnerability reporting is enabled and that its contact link works.
 
 ## First bounded product-definition deliverable
@@ -89,4 +89,4 @@ The PStack protocol is available, but the actual PStack playbook skill files wer
 
 ## Next action
 
-Review and explicitly approve PR #8. After it is merged to the default branch, validate GitHub's rendered issue forms and verify private vulnerability reporting availability. In parallel, continue reconciling the open legacy auditor specification (PR #6) with the broader VIRGO platform PRD. Do not merge PR #8 or PR #6 without explicit approval, and do not begin application implementation before architecture approval.
+Validate GitHub's rendered issue forms in the New Issue UI and verify private vulnerability reporting availability. Record both outcomes; do not claim the security contact link works until the repository setting is confirmed. In parallel, continue reconciling the open legacy auditor specification (PR #6) with the broader VIRGO platform PRD. Do not merge PR #8 or PR #6 without explicit approval, and do not begin application implementation before architecture approval.
