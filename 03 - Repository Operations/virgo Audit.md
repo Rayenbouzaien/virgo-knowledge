@@ -1,4 +1,5 @@
 # Virgo — Repository Audit
+<!-- knowledge-state: audit_status=baseline_complete; implementation_status=not_started; repository_auditor=deferred -->
 
 **Repository:** [Rayenbouzaien/virgo](https://github.com/Rayenbouzaien/virgo)  
 **Audit date:** 2026-12-20  
