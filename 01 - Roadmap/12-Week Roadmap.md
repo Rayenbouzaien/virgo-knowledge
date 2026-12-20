@@ -144,3 +144,29 @@ The schedule is a guide, not a reason to skip prerequisites. If a phase takes lo
 - Corrected active `main-ci-protection` ruleset verified as ID `29993079`, with the six exact required check contexts, strict up-to-date policy, deletion/force-push protection, CodeQL and code-quality thresholds, and no bypass actors.
 - Documentation PR #9 merged successfully after all six required checks passed; merge commit `8d1601b7b5b789d6ddfe5bf60d0fb11542430db6`.
 - This closes the CI/governance documentation and ruleset configuration milestone for Netvis3d. It does not close the full repository audit: Windows/Npcap runtime validation, secret-scanning/push-protection verification, and license/ownership confirmation remain open.
+
+
+## Phase 3 kickoff — Repository Improvement (2026-12-20)
+
+**Status: IN PROGRESS.** This phase follows Phase 2 manual repository auditing, which is closed with controlled exceptions.
+
+### Purpose in plain language
+Phase 2 identified what is healthy, what is weak, and what needs attention. Phase 3 acts on those findings: improve one strategically valuable repository to a demonstrably stronger engineering standard, then reuse the validated practices where appropriate. The objective is a stronger real portfolio, not simply more GitHub configuration or automation files.
+
+### Scope
+1. Compare eligible repositories and select one flagship repository using evidence: relevance to the user's engineering direction, project substance, current maturity, demonstrable functionality, and feasible improvement scope.
+2. Record its baseline: purpose, architecture, setup, tests, documentation, maintainability, security posture, and known limitations.
+3. Agree on a prioritized, bounded improvement backlog.
+4. Implement improvements in small, reviewable changes; do not perform destructive or major scope changes without approval.
+5. Run relevant tests, static checks, and security checks; inspect the resulting GitHub state.
+6. Record before/after evidence and lessons; decide whether to apply validated standards to other repositories.
+
+### Out of scope for this phase
+- Repeating profile optimization, repository inventory, or Phase 2 audits.
+- Building the GitHub Repository Auditor (a later work item).
+- Starting Taurus.
+- Automatically applying identical workflows or standards to every repository.
+- Resuming cryptanalysis-toolkit before development is confirmed finished, or starting the call_safra audit before February 2027 absent an explicit schedule change.
+
+### Entry state and first action
+The Phase 2 audit notes are the evidence base. No flagship repository is selected yet. **First action: perform a comparative selection of eligible candidates**; do not modify a repository until the selection and improvement scope are agreed. virgo-knowledge remains the source of truth, and every material status change must be fetched back and verified.
