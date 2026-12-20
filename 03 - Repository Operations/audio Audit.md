@@ -172,3 +172,30 @@ The repository remains private. No visibility, licensing, branch-protection, or 
 - **License and metadata:** owner decision still required for a license; description and topics remain unset.
 
 Do not merge PR #1 or mark the repository audit complete until the browser acceptance gates are completed or explicitly deferred by the owner. The static CI pass is not evidence of working browser media APIs or codec compatibility.
+
+
+## 8. Owner-reported browser runtime acceptance — 2026-12-20
+
+The repository owner confirmed that browser acceptance tests were completed successfully for both tools (index.html and atov.html), covering:
+
+- Audio file selection, playback, pause/resume, waveform and spectrum modes.
+- Audio recording, downloaded WebM playback, and inclusion of the audio track.
+- Video file playback and ASCII rendering.
+- Webcam permission and rendering.
+- Stop & Release Media behavior, including webcam indicator shutdown.
+- Video recording and downloaded WebM playback.
+- Browser console review for uncaught errors.
+
+**Evidence classification:** owner-confirmed runtime acceptance. The tests were performed in the owner's browser; no independent browser session or raw console/media artifacts were available to this audit. This closes the manual acceptance gate as owner-reported, not as independently reproduced evidence.
+
+### Final PR review state
+
+- Latest PR head remains `06cbf33970b60d25f3f26a4c4006383b6cb90ad8`.
+- Latest GitHub Actions run [#50637521614](https://github.com/Rayenbouzaien/audio/actions/runs/50637521614) completed successfully; job `HTML and JavaScript validation` passed.
+- PR [#1](https://github.com/Rayenbouzaien/audio/pull/1) remains open, ready for review, and mergeable. It has **not** been merged.
+- CodeRabbit supplied a high-level walkthrough only; line-by-line review and Verify were unavailable under the connected organization's current plan. Do not represent this as a full automated code review.
+- Browser tests are owner-confirmed. Static CI is independently verified. No dedicated secret scan was run, and Advanced Security settings remain unverified.
+- `main` remains reported as unprotected; the rulesets endpoint was denied for this private repository. No repository security/governance settings were changed.
+- No license has been declared. Repository description and topics remain unset.
+
+**Disposition:** implementation and owner-reported functional acceptance are complete for PR #1. The PR is ready for the owner's merge decision. The broader repository audit is not fully closed: Advanced Security availability/settings, branch governance, and license/metadata decisions remain unresolved.
