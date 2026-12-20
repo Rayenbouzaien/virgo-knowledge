@@ -21,7 +21,7 @@ Live GitHub recheck:
 **Audit started:** 2026-12-19  
 **Audit phase:** Initial inventory and static source review  
 **Disposition:** Improve (user's existing classification)  
-**Status:** In progress — preliminary findings only; no remediation or runtime acceptance yet.
+**Historical status at the initial audit checkpoint (2026-12-19):** Preliminary findings only; remediation and runtime acceptance had not yet occurred. The current implementation, owner-confirmed runtime acceptance, merge, and post-merge CI status are recorded at the top of this note and in later dated checkpoints.
 
 ## 1. Repository identity and inventory
 
