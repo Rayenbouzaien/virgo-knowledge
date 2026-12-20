@@ -10,12 +10,12 @@ Live GitHub recheck:
 - Owner confirmed secret scanning and push protection are enabled. Treat these as owner-confirmed, not API-verified.
 - Windows/Npcap runtime harness passed on the owner's Windows 11/Python 3.14 host. Preserve the report's `api_exit_code: 3` observation; shutdown assertions passed, but the raw server log was not independently reviewed.
 - MIT license is present on `main`.
-- Five Dependabot update PRs are currently open: #3 pydantic-settings, #4 httpx, #5 rich, #6 pytest, and #7 pytest-asyncio. Each fetched PR was reported `mergeable: false` at this checkpoint. They are not merged; review conflicts and CI before any merge.
+- Five Dependabot update PRs are currently open: #3 pydantic-settings, #4 httpx, #5 rich, #6 pytest, and #7 pytest-asyncio. The later live review dated 2026-12-20 supersedes the earlier `mergeable: false` observation: all five are now reported `mergeable: true`, with successful CI and Security runs on each current PR head. They remain open and unmerged pending explicit owner authorization.
 - Issue #2 remains open for private vulnerability-reporting availability/enabled state. The connected API path could not read the setting; its state is `unknown`, not assumed disabled.
 - The five Dependabot PRs plus issue #2 account for the six open issue/PR entries returned by GitHub.
 - Main branch is protected; other current branches are not individually protected.
 
-The source remediation, CI, ruleset, owner-confirmed secret-scanning/push-protection, Windows runtime, and licensing gates are complete. Remaining repository maintenance is explicitly limited to the five open dependency PRs and the private vulnerability-reporting setting. Do not merge PRs without explicit authorization and do not claim the repository is vulnerability-free.
+The source remediation, CI, ruleset, owner-confirmed secret-scanning/push-protection, Windows runtime, and licensing gates are complete. Remaining repository maintenance is limited to the five open dependency PRs (technically green/mergeable but awaiting owner authorization) and the private vulnerability-reporting setting. Do not merge PRs without explicit authorization and do not claim the repository is vulnerability-free.
 
 **Status:** Remediation merged; CI, dependency audit, and CodeQL passed; local runtime validation and remaining hardening are pending.  
 **Audit dates:** 2026-12-18 to 2026-12-19  
