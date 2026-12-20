@@ -1,0 +1,155 @@
+# PStack Engineering Protocol
+
+**Status:** Active operating standard for all VIRGO engineering work  
+**Adopted:** 2026-12-19  
+**Scope:** Repository work, software design, implementation, debugging, refactoring, testing, security, CI/CD, automation, technical documentation, and maintenance.
+
+PStack is the default engineering methodology for VIRGO. It is not a request to generate code immediately. It is a controlled workflow for understanding the system, making the smallest sound change, and proving the result.
+
+## 1. Mandatory execution lifecycle
+
+Every engineering task follows this lifecycle. Skip a stage only when it is demonstrably inapplicable, and state why.
+
+### 1. Classify and route
+- Identify the task type: bug, feature, investigation, refactor, security review, performance, runtime forensics, shipping, automation, or technical writing.
+- Select the closest PStack playbook; combine playbooks only when the task genuinely crosses categories.
+- Identify the expected deliverable and the acceptance conditions.
+- Separate explicit requirements from assumptions and unresolved decisions.
+
+### 2. Inspect before changing
+- Read the relevant project instructions, architecture, source files, tests, configuration, recent history, and existing issue/PR context.
+- Inspect the actual repository state and working tree before editing.
+- Trace the affected execution path and dependencies; do not infer implementation from filenames or old notes.
+- Establish a baseline: existing tests, build state, failing behavior, logs, or reproducible evidence.
+- Identify compatibility constraints, platform/runtime versions, permissions, secrets, data sensitivity, and external dependencies.
+
+### 3. Understand and diagnose
+- Reproduce the reported behavior when possible.
+- Trace symptoms to the root cause rather than patching the visible symptom.
+- Use targeted questions only when a genuinely blocking requirement cannot be resolved from the repository or prior decisions.
+- Preserve established behavior unless the requirement explicitly changes it.
+- Mark inaccessible or unverified facts as unknown; never convert missing evidence into a negative finding.
+
+### 4. Design and bound the change
+- State the intended behavior and acceptance criteria before implementation.
+- Prefer the smallest robust design that fits the existing architecture.
+- Map affected components, interfaces, data flows, dependencies, and likely regression paths.
+- Consider failure modes, edge cases, concurrency, resource lifecycle, security boundaries, and rollback.
+- Avoid unnecessary abstractions, frameworks, dependencies, scaffolding, or speculative features.
+- Do not silently expand scope.
+
+### 5. Implement
+- Make focused, reviewable changes.
+- Use test-driven development when behavior can be expressed as executable tests: add or update a failing test, implement the fix, then make the test pass.
+- Preserve API and data compatibility unless a breaking change is approved and documented.
+- Keep secrets out of source, logs, fixtures, and reports.
+- Follow least privilege for tokens, CI permissions, and automation.
+- Do not perform destructive GitHub actions, change repository visibility, or alter consequential settings without explicit approval.
+- Never merge a pull request without explicit authorization.
+
+### 6. Verify
+Run the checks that actually apply to the project and report exact results:
+- Unit and integration tests.
+- Static analysis, type checks, lint, and formatting.
+- Build/package validation.
+- Runtime or end-to-end checks for behavior that static tests cannot prove.
+- Dependency and security checks appropriate to the stack.
+- CI workflow results on the relevant commit/PR head.
+- Documentation examples and setup instructions where they are executable.
+
+Do not claim a check passed if it was not run. Distinguish local, CI, owner-confirmed, and independently reproduced evidence. Record skipped checks and why they were skipped.
+
+### 7. Adversarial review
+Review the complete diff as a skeptical maintainer:
+- Re-check the original requirement and acceptance criteria.
+- Look for regressions, unhandled edge cases, error-path gaps, unsafe defaults, injection, credential exposure, permission escalation, race conditions, resource leaks, and misleading documentation.
+- Check the blast radius and compatibility of each change.
+- Remove dead code, accidental scope, generated noise, and unsupported claims.
+- Verify that tests prove the intended behavior rather than only implementation details.
+
+### 8. Document and synchronize
+- Update the relevant README, architecture notes, decisions, changelog, issue/PR, or runbook when the change affects them.
+- Update `virgo-knowledge` with the decision, scope, evidence, test results, limitations, and remaining work.
+- Keep internal planning in `virgo-knowledge`; keep software and developer-facing documentation in `virgo`.
+- Preserve historical checkpoints. Add dated supersession notes instead of silently rewriting past observations.
+- Fetch every updated GitHub file/resource again and verify its content or state.
+
+### 9. Close the task with evidence
+A task is complete only when:
+- The agreed scope is implemented or explicitly dispositioned.
+- Applicable verification has passed, or limitations are recorded.
+- The diff has been reviewed.
+- Knowledge records are synchronized and fetched back.
+- Remaining work is classified as approved, decision-required, blocked, deferred, or not started.
+
+The handoff must state: what changed, why, files/resources touched, verification evidence, known limitations, and the single next actionable step.
+
+## 2. PStack playbook routing
+
+Use the closest playbook from the user's PStack toolkit:
+
+| Work type | Primary playbook(s) |
+|---|---|
+| Unclear task / requirements | `interrogate`, `poteto-mode` |
+| Architecture or system design | `architect`, `figure-it-out` |
+| Bug or unexpected behavior | `root-cause`, `verification` |
+| New behavior / feature | `architect`, `tdd`, `verification` |
+| Refactoring / maintenance | `blast-radius`, `verification`, `unslop` |
+| Security review | `blast-radius`, `verification`, adversarial review |
+| Performance issue | `root-cause`, `verification`, measurement-first review |
+| Runtime / environment failure | `figure-it-out`, runtime-forensics, `verification` |
+| Repetitive workflow | `automate-me`, least-privilege review |
+| Multi-part execution | `swarm` only when parallel work is separable and coordination is useful |
+| Delivery / release | shipping, `show-me-your-work`, `verification` |
+| Technical documentation | technical-writing, `sharpen`, `unslop` |
+| Explanation / learning | `why`, `how`, `recall` |
+| Retrospective / process quality | `reflect`, `arena` when alternatives need comparison |
+
+Other named PStack tools such as `automate-me`, `sharpen`, `unslop`, and `show-me-your-work` are applied where relevant. Do not invoke parallel agents or broad automation merely because the playbook exists.
+
+## 3. VIRGO-specific controls
+
+1. `virgo-knowledge` is the authoritative internal record; consult it before work and synchronize it after meaningful changes.
+2. `virgo` is the software repository. Never copy private vault notes into its public-facing documentation.
+3. The primary workstream is improving real repositories and engineering practice. Supporting software is justified by a demonstrated need.
+4. Phase 1 is complete. Phase 2 is closed with controlled exceptions. Phase 3 is active and must continue from its existing carry-forward register.
+5. Do not repeat completed inventory, cleanup, or audits. Reopen an audit only when new evidence or a changed scope requires it.
+6. Do not start the GitHub Repository Auditor or Taurus unless the user explicitly resumes that work.
+7. Keep `cryptanalysis-toolkit` paused until the user confirms active development is finished.
+8. Keep the full `call_safra` audit deferred until February 2027 unless the user changes that schedule.
+9. Keep user-deferred YOPY work deferred.
+10. Do not merge Netvis3d Dependabot PRs #3–#7 without explicit authorization, even though the latest review found them mergeable with green CI and Security runs.
+11. Keep owner decisions, plan/permission limitations, and unknown security settings visible.
+12. Do not invent a stack, test command, CI workflow, rule threshold, release process, or security status.
+
+## 4. Evidence and status vocabulary
+
+Use these terms consistently:
+- **Verified:** directly checked through source, command output, API response, test, or workflow evidence.
+- **Owner-confirmed:** explicitly tested or confirmed by the user; not independently reproduced.
+- **Inferred:** reasoned from available evidence but not directly observed.
+- **Unknown:** evidence or permissions are insufficient to determine the state.
+- **Blocked:** cannot proceed because of a documented dependency, permission, plan, or external condition.
+- **Decision-required:** technically actionable but needs an explicit owner choice.
+- **Deferred:** intentionally postponed by the user or by an agreed schedule.
+- **Proposed:** suggested but not approved or implemented.
+- **In progress:** actively being worked on; not yet complete.
+- **Complete:** acceptance conditions passed and evidence recorded.
+
+## 5. Required task record
+
+For substantive work, record:
+- Date and repository/area.
+- Task classification and selected PStack playbook.
+- Problem statement and acceptance criteria.
+- Relevant baseline and inspected evidence.
+- Design/implementation summary.
+- Files and GitHub resources changed.
+- Exact tests, commands, workflow runs, and results.
+- Adversarial review findings.
+- Known limitations and status of remaining items.
+- Next action and any required owner decision.
+
+## 6. Non-negotiable quality gate
+
+**No inspect → no edit. No acceptance criteria → no implementation. No verification → no completion claim. No evidence → no status promotion. No explicit merge approval → no merge.**
