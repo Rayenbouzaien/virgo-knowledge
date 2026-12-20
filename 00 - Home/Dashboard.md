@@ -81,6 +81,9 @@ Phase 2 already included repository-by-repository audits, cleanup, remediation, 
 
 ## Knowledge navigation
 
+- [[Knowledge Consistency Lint]] — automated consistency checks, safe state-marker repair, and CI reporting.
+## Knowledge navigation
+
 - [[Execution Strategy and Operating Rules]]
 - [[Virgo Project Map]]
 - [[../03 - Repository Operations/Repository Audit|Repository Audit checklist]]
