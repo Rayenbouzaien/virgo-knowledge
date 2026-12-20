@@ -2,6 +2,8 @@
 
 | Domain | Capabilities to master | Evidence |
 |---|---|---|
+| Engineering process | PStack task routing, inspection, root-cause analysis, design, TDD, verification, adversarial review, and evidence synchronization | [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]]
+|---|---|---|
 | Identity | Profile, bio, pinned repositories, contribution activity | Profile review |
 | Repositories | Visibility, README, license, topics, templates, archive | Repository audit |
 | Collaboration | Issues, labels, milestones, Projects, Discussions | Managed backlog |
@@ -15,6 +17,10 @@
 
 ## Feature selection rule
 Use a feature when it solves a real maintenance, quality, security, collaboration, or discoverability problem. Do not enable features merely to make a repository look sophisticated.
+
+## Engineering execution
+
+Use [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]] to execute work in any domain. This map defines capability areas; PStack defines the engineering process used to change or verify them.
 
 ## Connected notes
 - [[../01 - Roadmap/12-Week Roadmap|12-week roadmap]] — learning sequence.
