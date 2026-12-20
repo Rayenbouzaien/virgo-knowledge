@@ -52,17 +52,18 @@ Added on the PR branch:
 - Issue-form configuration disabling blank issues and directing security reports to GitHub private vulnerability reporting, if available.
 - Contributor-facing issue triage and security disclosure guidance.
 
-Security handling deliberately does not provide a public vulnerability form. The repository's private vulnerability reporting availability remains unverified and must be checked in GitHub settings/UI. The YAML files have been fetched back from the branch, but GitHub-rendered form validation remains outstanding.
+Security handling deliberately does not provide a public vulnerability form. The repository's private vulnerability reporting availability remains unverified and must be checked in GitHub settings/UI. All six files were fetched back after the latest revisions. Static review against GitHub's published issue-form schema found an important repository constraint: required-field enforcement is documented as available only for public repositories. Because VIRGO is private, the forms provide structured prompts but cannot enforce mandatory responses; triage must check completeness manually. GitHub also stores active issue templates on the default branch, so the live New Issue chooser cannot validate this PR branch before merge.
 
 Acceptance criteria:
 - [x] Four structured issue forms committed to the review branch.
 - [x] Blank issue creation disabled in the form configuration.
 - [x] Public issue guidance warns against disclosing secrets or sensitive vulnerability details.
 - [x] Contributor-facing triage guidance added.
-- [x] All six files fetched back successfully from the PR branch.
-- [ ] Verify the forms render correctly in GitHub's New Issue UI.
+- [x] All six files fetched back successfully from the PR branch after revisions.
+- [x] Static review against GitHub's published schema completed; private-repository required-field limitation documented.
+- [ ] Merge PR #8 after explicit owner approval; templates are not active until merged to the default branch.
+- [ ] Verify the forms render correctly in GitHub's New Issue UI after merge.
 - [ ] Confirm whether private vulnerability reporting is enabled and that its contact link works.
-- [ ] Review and explicitly approve PR #8 before merge.
 
 ## First bounded product-definition deliverable
 
@@ -88,4 +89,4 @@ The PStack protocol is available, but the actual PStack playbook skill files wer
 
 ## Next action
 
-Review PR #8, validate GitHub's rendered issue forms, and verify private vulnerability reporting availability. In parallel, continue reconciling the open legacy auditor specification (PR #6) with the broader VIRGO platform PRD. Do not merge PR #8 or PR #6 without explicit approval, and do not begin application implementation before architecture approval.
+Review and explicitly approve PR #8. After it is merged to the default branch, validate GitHub's rendered issue forms and verify private vulnerability reporting availability. In parallel, continue reconciling the open legacy auditor specification (PR #6) with the broader VIRGO platform PRD. Do not merge PR #8 or PR #6 without explicit approval, and do not begin application implementation before architecture approval.
