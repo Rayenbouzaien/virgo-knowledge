@@ -74,19 +74,21 @@ These rules are mandatory for all Virgo work:
 12. **Profile content must be evidence-based.** Use only facts present in the user's CV or their actual GitHub repositories, plus the explicitly requested description of the 13-project collection. Do not invent, infer, or showcase individual projects, achievements, technologies, experience, or claims without evidence and user approval.
 13. **Respect the portfolio scope.** The profile README should mention the 13-project collection as a collection. Do not create a project showcase or describe individual collection projects unless the user asks.
 
-## Current position — updated 2026-12-18
+## Current position — updated 2026-12-20
 
-- The private Obsidian knowledge base has been separated from the Virgo software repository.
-- The initial GitHub inventory covered 30 repositories (21 public, 9 private). The user supplied classifications for all repositories.
-- Repository cleanup is complete and independently verified: 19 repositories deleted, 3 archived, and 8 retained (5 Keep, 3 Improve). See [[../03 - Repository Operations/GitHub Account Repository Inventory|GitHub Account Repository Inventory]] for exact names and verification details.
-- The user supplied a CV and GitHub account screenshot. The initial profile assessment has been completed.
-- The CV identifies the user as a third-year Computer Science / Software Engineering student at ESST, with expected graduation in June 2027. Do not describe the user as already graduated.
-- The user is developing a collection of 13 zodiac-inspired projects. Virgo is first; Taurus is planned next; Didymoi replaces Gemini; Ophiuchus is the 13th. Each project will have its own concept, technical purpose, and visual identity while contributing to a shared creative universe. The public profile README now introduces this as a long-term collection and clearly states that the concepts are planned, not all completed. Keep this as secondary portfolio context, not the main professional positioning.
-- The public special profile repository `Rayenbouzaien/Rayenbouzaien` contains the completed CV-based profile README. It includes the user's technical profile, internships, achievements, education, social links, and a planned 13-project zodiac-inspired collection. Individual project showcases are intentionally omitted until the user selects which projects to feature. The collection is explicitly described as long-term planned scope, not as 13 completed projects. The README update was committed and read back from GitHub. A subsequent refinement removed the unapproved Selected Work section, removed the unavailable third-party activity graph embed pending a dependable replacement, and changed the language list to a centered two-by-two card table.
-- The published README includes PostgreSQL, Redis, and Cassandra under databases, and Hadoop/HDFS under Big Data & Distributed Storage. Keep HDFS categorized as distributed file-system storage rather than as a database. Do not present technologies as professional experience unless supported by practical evidence.
-- The user wants the profile to be visually engaging while remaining professional and avoiding ASCII art. Current proposed direction: dark navy base, restrained cyan/violet accents, a custom header banner, technology icons, project thumbnails, and a limited set of dynamic GitHub statistics/activity visuals. Prefer maintainable SVG assets generated in the profile repository (for example through GitHub Actions) over excessive third-party embeds; distinguish periodically refreshed statistics from real-time data.
-- **Current next task:** conduct sequential, evidence-based audits of the eight retained repositories, one repository at a time. The active audit is `PRO-PFE-YOPY`; see [[../03 - Repository Operations/PRO-PFE-YOPY Audit|YOPY audit]]. The `Netvis3d` audit is paused after initial remote inspection. The `cryptanalysis-toolkit` audit is paused until the user's current development work there is finished next week. The profile review and contribution graph work are complete.
-- The Repository Auditor remains deferred to the automation phase. Taurus is also deferred. Do not start either now.
+- Phase 1 is complete: GitHub profile optimization, profile README, contribution graph, repository inventory, and approved cleanup.
+- Phase 2 is **closed with controlled exceptions**. See [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]] for the authoritative disposition and residual-risk register.
+- Original inventory: 30 repositories (21 public, 9 private); 19 deleted, 3 archived, 8 initially retained. The later deletion of `ieee-rREA` leaves seven retained records.
+- The seven retained records are `PRO-PFE-YOPY`, `Netvis3d`, `audio`, `cryptanalysis-toolkit`, `call_safra`, `virgo`, and `virgo-knowledge`. The knowledge base is internal context, not a portfolio audit deliverable.
+- `PRO-PFE-YOPY`: checkpoint complete; PHPUnit warning/coverage work, historical cache/PR-ref review, broader SQLi coverage, and complete current branch-history verification remain explicit carry-forwards.
+- `Netvis3d`: baseline audit complete; main ruleset and six required checks verified; secret scanning/push protection owner-confirmed; Windows/Npcap runtime passed with the documented API exit-code caveat; MIT license merged. Five Dependabot PRs (#3–#7) remain open and unmerged; private vulnerability reporting remains unknown through connector access.
+- `audio`: PR #1 merged as `eafca5e7f451b72b6c47d794d17ea84c65515f20`; post-merge static validation run #50638218287 passed; owner-confirmed browser acceptance complete. Advanced Security, branch governance, license, and metadata remain carry-forward items.
+- `virgo`: baseline audit complete; the repository is a documentation-only software shell. Stale repository description, four unprotected branches, open PR #6 and issue #4, and private-plan ruleset limitation are recorded. No implementation has been started.
+- `cryptanalysis-toolkit` remains deferred until the user confirms active development is finished.
+- `call_safra` remains deferred until February 2027.
+- `ieee-rREA` was retired by deletion; its historical audit remains preserved.
+- `virgo-knowledge` is the authoritative internal record and must be synchronized after meaningful work.
+- Do not start the Repository Auditor or Taurus without an explicit request. Do not start a new phase or select a new target without the user's direction.
 
 ## Related notes
 
