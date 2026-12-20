@@ -435,3 +435,22 @@ The current job contexts to select in a `main` ruleset are `CI / Python 3.11 / u
 - License/ownership acceptance criterion is complete.
 - Remaining audit gate: independently verify whether GitHub private vulnerability reporting is available/enabled. The connected GitHub integration cannot read that setting.
 - Netvis3d issue [#2](https://github.com/Rayenbouzaien/Netvis3d/issues/2) updated; it remains open for the private vulnerability reporting setting only.
+
+
+## Phase 3 dependency-maintenance review — 2026-12-20
+
+A fresh live GitHub review supersedes the earlier checkpoint that reported all five Dependabot PRs as non-mergeable.
+
+| PR | Dependency update | Current mergeability | CI | Security |
+|---|---|---|---|---|
+| #3 | `pydantic-settings` `>=2.7.0` → `>=2.16.4` | Mergeable | Passed | Passed |
+| #4 | `httpx` `>=0.27.2` → `>=0.29.0` | Mergeable | Passed | Passed |
+| #5 | `rich` `>=13.7.1` → `>=15.0.0` | Mergeable | Passed | Passed |
+| #6 | `pytest` `>=8.2.0` → `>=9.2.0` | Mergeable | Passed | Passed |
+| #7 | `pytest-asyncio` `>=0.23.6` → `>=1.5.0` | Mergeable | Passed | Passed |
+
+Each PR remains open and unmerged. The current PR head SHAs were fetched, GitHub reported `mergeable: true` for all five, and the associated pull-request CI and Security workflow runs both completed successfully for every head. This is current workflow evidence, not a substitute for owner approval or a claim that the updates have been merged into `main`.
+
+**Disposition:** review checkpoint complete; all five updates are technically eligible for owner decision based on current mergeability and green CI/Security runs. No PR was merged. Await explicit user authorization before merging any of them.
+
+**Supersession:** this 2026-12-20 checkpoint replaces the earlier statement in the current-status summary that all five PRs were `mergeable: false`; that was accurate at the earlier observation time but is no longer current.
