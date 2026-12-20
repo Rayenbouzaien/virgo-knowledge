@@ -17,7 +17,7 @@ Carry-forward items remain as explicitly deferred by the owner: PHPUnit warning/
 
 This is a checkpoint disposition, not a vulnerability-free or fully security-cleared declaration. See the dated sections below for the original evidence and remediation chronology.
 
-**Status:** In progress — security and repository-hygiene remediation completed; application-level audit pending  
+**Historical status at the initial audit checkpoint (2026-12-18):** Security and repository-hygiene remediation completed; application-level audit was then pending. The current checkpoint disposition and accepted follow-ups are recorded at the top of this note.  
 **Audit date:** 2026-12-18  
 **Repository:** [Rayenbouzaien/PRO-PFE-YOPY](https://github.com/Rayenbouzaien/PRO-PFE-YOPY)  
 **Visibility:** Public  
