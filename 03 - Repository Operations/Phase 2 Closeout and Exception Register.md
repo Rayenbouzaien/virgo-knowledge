@@ -1,4 +1,5 @@
 # Phase 2 — Repository Audit Closeout
+<!-- knowledge-state: project_phase=3; phase_2_status=closed_with_controlled_exceptions -->
 
 **Status:** CLOSED WITH CONTROLLED EXCEPTIONS  
 **Closeout date:** 2026-12-20  
