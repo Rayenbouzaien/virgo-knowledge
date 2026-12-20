@@ -67,7 +67,7 @@ These rules are mandatory for all Virgo work. The detailed engineering lifecycle
 - Synchronize documentation and knowledge records, fetch back every write, and report exact evidence.
 - Never claim completion for unverified work.
 
-1. **Obsidian is the project memory and source of truth.** Consult the relevant notes in `virgo-knowledge` before proposing or executing project work. Do not rely only on recent chat context.
+1. **Agent bootstrap is mandatory.** Every coordinator and subagent must follow the root `AGENTS.md` and [[Agent Operating Contract]] before acting; each agent independently loads its own context.\n2. **Obsidian is the project memory and source of truth.** Consult the relevant notes in `virgo-knowledge` before proposing or executing project work. Do not rely only on recent chat context.
 2. **Record decisions in Obsidian.** When the user establishes or changes the objective, scope, priority, workflow, or a meaningful decision, update the relevant knowledge note in `virgo-knowledge`.
 3. **Keep both repositories aligned.** `virgo-knowledge` stores internal plans, decisions, learning notes, and progress. `virgo` stores the actual software, tests, and developer-facing documentation. Do not confuse their roles.
 4. **Check before acting.** Inspect the actual repository, files, settings, and evidence before declaring something missing, broken, complete, or unnecessary.
