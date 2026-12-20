@@ -71,6 +71,8 @@ Each log note records:
 | 2026-12-20 | Remove unavailable private vulnerability reporting link | `b3d9d48a8082f9cb85f821a14468ad18d54cc6315d1c97d7cc5ecd6c93a30ebf` | Security correction / configuration | Mainline follow-up; verified | [[2026-12-20-173508-b3d9d48a]] |
 | 2026-12-20 | Clarify private security disclosure procedure | `4392434cdc75f239e4b5e93bc82cd7f79d78c0452b11f6e834e3a12c363ba5d1` | Security documentation | Mainline follow-up; verified | [[2026-12-20-173510-4392434c]] |
 
+| 2026-12-20 | Strengthen read-only auditor requirements after adversarial review | `cea3356ecbf02b872d988246e658ef7402de2c024f0c7786bc51b278e114192d` | Requirements / product scope / security and reliability docs | PR #6 branch commit; open and unmerged | [[2026-12-20-183146-cea3356]] |
+
 ## Status conventions
 
 - **Merged / mainline:** accepted into the software repository's default branch.
