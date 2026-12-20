@@ -24,6 +24,7 @@ flowchart TD
     H --> A
     H --> S
     H --> W
+    H --> P2["Phase 2 Closeout and Exception Register"]
 
     X --> R
     X --> O
@@ -61,6 +62,10 @@ flowchart TD
 ### Reusable assets and implementation
 - [[07 - Templates/Repository README Template|Repository README Template]]
 - [[08 - Work Items/GitHub Repository Auditor|GitHub Repository Auditor]]
+
+## Current operational status
+
+Phase 2 is closed with controlled exceptions. The Dashboard and [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]] are the authoritative current status sources. Historical dated notes remain evidence, not a live task queue.
 
 ## How to read this map
 
