@@ -109,18 +109,18 @@ Other named PStack tools such as `automate-me`, `sharpen`, `unslop`, and `show-m
 
 ## 3. VIRGO-specific controls
 
-1. `virgo-knowledge` is the authoritative internal record; consult it before work and synchronize it after meaningful changes.
-2. `virgo` is the software repository. Never copy private vault notes into its public-facing documentation.
-3. The primary workstream is improving real repositories and engineering practice. Supporting software is justified by a demonstrated need.
-4. Phase 1 is complete. Phase 2 is closed with controlled exceptions. Phase 3 is active and must continue from its existing carry-forward register.
-5. Do not repeat completed inventory, cleanup, or audits. Reopen an audit only when new evidence or a changed scope requires it.
-6. Do not start the GitHub Repository Auditor or Taurus unless the user explicitly resumes that work.
-7. Keep `cryptanalysis-toolkit` paused until the user confirms active development is finished.
-8. Keep the full `call_safra` audit deferred until February 2027 unless the user changes that schedule.
-9. Keep user-deferred YOPY work deferred.
-10. Do not merge Netvis3d Dependabot PRs #3–#7 without explicit authorization, even though the latest review found them mergeable with green CI and Security runs.
-11. Keep owner decisions, plan/permission limitations, and unknown security settings visible.
-12. Do not invent a stack, test command, CI workflow, rule threshold, release process, or security status.
+1. `virgo` is the actual VIRGO product repository and the authoritative home of its product mission, developer-facing requirements, architecture, source, tests, and configuration.
+2. `virgo-knowledge` is a private, temporary operational knowledge vault for VIRGO only. It is not a separate product and is intended to be retired after VIRGO is completed and necessary operational documentation is transferred.
+3. VIRGO is the engineering operations, repository governance, and CI/CD platform for the 13-project collection. Each target project remains independent and retains its own purpose, stack, architecture, dependencies, and delivery requirements.
+4. VIRGO must discover and verify each target project's technical profile before acting. Never infer stack, commands, deployment model, data sensitivity, or acceptable risk.
+5. Default target integration is read-only. Write automation is opt-in, isolated, risk-tiered, attributable, and governed by explicit owner-approved policies.
+6. Never impose identical workflows or quality gates across heterogeneous projects. Use project-specific adapters, commands, and policies.
+7. Assess compatibility and cross-project blast radius before shared dependency, infrastructure, or integration changes.
+8. Never merge, deploy, delete, or change consequential settings without explicit authorization or an approved policy that clearly covers the action.
+9. Never bypass failing quality gates. Never claim zero-failure guarantees; design for prevention, detection, containment, and recovery.
+10. Preserve unknown states when permissions or evidence are insufficient.
+11. Do not invent an implementation stack, database, runner model, deployment target, CI workflow, policy threshold, or security state.
+12. The current product stage is requirements and architecture. Do not begin speculative implementation before the architecture and stack are approved.
 
 ## 4. Evidence and status vocabulary
 
