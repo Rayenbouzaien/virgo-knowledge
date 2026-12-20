@@ -47,13 +47,27 @@ See [[../03 - Repository Operations/GitHub Account Repository Inventory|GitHub A
 9. Do not call a repository vulnerability-free or fully secure based only on passing CI or a limited scan.
 10. Do not start the Repository Auditor or Taurus unless the user explicitly resumes those work items.
 
-## Phase 3 — Repository Improvement
+## Phase 3 — Repository Improvement & Engineering Standards
 
-**Goal:** turn audit findings into measurable improvements in selected real repositories. This is not a new profile redesign, another inventory exercise, or the Repository Auditor software project.
+**Status: IN PROGRESS — explicitly authorized 2026-12-20.**
 
-**First milestone:** select one flagship repository using evidence-based criteria (project maturity, relevance to the user's target engineering profile, demonstrable functionality, maintainability, and realistic improvement scope). Then establish a baseline, agree on a bounded improvement plan, implement changes through reviewable commits/PRs, run tests and security checks, and verify the result. Only after the flagship improvement is accepted should proven standards be propagated to other suitable repositories.
+**Goal:** continue from the actual Phase 2 evidence. Apply the remaining approved improvements and establish consistent, fit-for-purpose engineering practices across the retained repositories.
 
-Phase 2 exceptions remain tracked in the closeout register; Phase 3 does not erase or silently resolve them.
+Phase 2 already included repository-by-repository audits, cleanup, remediation, pull requests, tests, CI/security work, and evidence capture. Phase 3 must build on that work; it must not repeat it.
+
+**Execution rules:**
+1. Use the Phase 2 closeout register and repository audit notes as the backlog and evidence base.
+2. Refresh only the live state needed to act on a specific carry-forward item; do not restart repository audits or establish another portfolio baseline.
+3. Work on already-identified, actionable improvements in priority order. Separate approved work from items requiring a user decision, blocked items, and scheduled/deferred items.
+4. Apply engineering standards where they fit the repository: documentation and setup conventions, tests and quality gates, security/maintenance practices, and collaboration conventions. Do not impose identical scaffolding on every project.
+5. Make changes reviewable and verify them. Never merge PRs, change consequential settings, or perform destructive actions without explicit authorization.
+6. Record evidence and update this knowledge base after meaningful work.
+
+**Not Phase 3 tasks:** profile redesign, inventory/classification, cleanup repetition, another full audit, a new flagship selection exercise, or a fresh baseline exercise. Do not start the Repository Auditor or Taurus.
+
+**Carry-forward constraints:** `cryptanalysis-toolkit` remains paused pending the user's confirmation; `call_safra` remains deferred until February 2027. User-deferred YOPY items remain deferred. Netvis3d Dependabot PRs remain unmerged pending review/authorization. Unknown or plan-blocked settings must remain labelled unknown/blocked.
+
+**Immediate execution rule:** choose the next concrete task from the existing Phase 2 carry-forward register, using current live evidence only to confirm that task is still actionable. Do not ask the user to repeat prior decisions or redo completed work.
 
 ## Knowledge navigation
 
