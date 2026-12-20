@@ -1,0 +1,96 @@
+# VIRGO Repository Change Log — Index
+
+> Chronological index of verified commit-level changes in `Rayenbouzaien/virgo`. Each record has a dedicated note with the full SHA, change type, summary, changed paths, and historical status.
+
+- **Repository tracked:** `Rayenbouzaien/virgo`
+- **Index created:** 2026-12-20
+- **Coverage:** 48 commit records discovered and inspected through GitHub commit metadata/diffs and pull-request state during this initialization pass.
+- **Scope:** Changes to the VIRGO software repository only. Commits made solely in `virgo-knowledge` are not included.
+- **Important:** Historical records include commits later removed, superseded, or left on an unmerged proposal branch. Their state is shown explicitly; a log entry does not mean a change is present on current `main`.
+
+## Record format
+
+Each log note records:
+1. A concise title summarizing the change.
+2. Full 40-character Git commit SHA and commit date (UTC).
+3. Change type/category.
+4. Repository and commit link.
+5. Summary and changed paths.
+6. Historical state (mainline, merged PR, open/unmerged PR, superseded, or removed).
+
+## Chronological log
+
+| Date (UTC) | Change title | Full commit SHA | Type | State | Record |
+|---|---|---|---|---|---|
+| 2026-12-17 | Initialize VIRGO repository README | `a4fc7fab181909acabff81aa5b3d6ec770fdae9690a218fd30122cf1187d4c86` | Initialization / documentation | Historical initial repository state | [[2026-12-17-194344-a4fc7fab]] |
+| 2026-12-17 | Add initial Git ignore rules | `1436e6f647b54ac620d1f942b93587258cbad51079b86e64f583be8ed598772a` | Repository configuration / hygiene | Removed during vault split | [[2026-12-17-194607-1436e6f6]] |
+| 2026-12-17 | Configure Obsidian attachment defaults | `ce63a30929bc8b78f2b657236612c743f249e2d055455873a9fdb539834ad903` | Tooling configuration | Removed during vault split | [[2026-12-17-194609-ce63a309]] |
+| 2026-12-17 | Create initial project dashboard | `b2952f8f9bedeb989ab5e69bf76459be8d28a4bb233d4613368af98d0c7ca35b` | Documentation / planning | Superseded; removed during vault split | [[2026-12-17-194611-b2952f8f]] |
+| 2026-12-17 | Create initial 12-week roadmap | `920fb9d96db25cf9b46dcaa9c5979e8430a5061f24b99964f7eb1aef72a8c23b` | Documentation / roadmap | Superseded; removed during vault split | [[2026-12-17-194613-920fb9d9]] |
+| 2026-12-17 | Create GitHub capability domain map | `d10fea96543d6594600b2a5233843ea7b26d74d9430e6dad94de2726f451bdb6` | Documentation / taxonomy | Superseded; removed during vault split | [[2026-12-17-194615-d10fea96]] |
+| 2026-12-17 | Create repository audit checklist | `6174f1c0814f16f05709197af55538d593f30a71326ab03674b5e5635c6944a3` | Documentation / audit | Superseded; removed during vault split | [[2026-12-17-194618-6174f1c0]] |
+| 2026-12-17 | Create GitHub Actions workflow catalogue | `14595949e051fdae914d350cc47513913f28401433af02c15617bf8611bc984a` | Documentation / CI-CD | Superseded; removed during vault split | [[2026-12-17-194619-14595949]] |
+| 2026-12-17 | Create initial GitHub security baseline | `8eda48e2e8f43a7a1301fa9935d6edac4f2ebe2da198aca2ea0e0cb7aae4df74` | Documentation / security | Superseded; removed during vault split | [[2026-12-17-194621-8eda48e2]] |
+| 2026-12-17 | Create official GitHub resources index | `9aeff6b72d69f9418bb7da99c85e359934ea613d2ac40317d7601275a060cdbd` | Documentation / references | Superseded; removed during vault split | [[2026-12-17-194623-9aeff6b7]] |
+| 2026-12-17 | Create reusable repository README template | `8a2f920ccf88f752601b68f3a50b6f4749fa8718417d5317a32fc720e60a8b97` | Documentation / template | Superseded; removed during vault split | [[2026-12-17-194626-8a2f920c]] |
+| 2026-12-17 | Create initial GitHub Repository Auditor work item | `1f46434fca5f82de2701f27b8b0dad0212ead20deca84675954532b074a8c871` | Requirements / planning | Historical concept; later expanded in PR #6 | [[2026-12-17-194628-1f46434f]] |
+| 2026-12-17 | Add project knowledge map | `9f8f60f755648ba56bfc564d05647acc56b74ccb7ed5ddb77ec6cc3347cbcc8b` | Documentation / navigation | Removed during vault split | [[2026-12-17-195015-9f8f60f7]] |
+| 2026-12-17 | Link dashboard to project map | `97f741cae312ce14a197c6cc68f769b5c4a7a6b854e0faa155f2970f417c0b35` | Documentation / navigation | Removed during vault split | [[2026-12-17-195017-97f741ca]] |
+| 2026-12-17 | Add graph navigation to dashboard | `28fa5db7e0cf6f2d6518a1a58e56160baf0a9d1e38282c5c8b90e1134024c2b5` | Documentation / navigation | Removed during vault split | [[2026-12-17-195219-28fa5db7]] |
+| 2026-12-17 | Connect roadmap notes for graph view | `393ea74167513066c5d4bcc0daad34d5d30843e9ce793a2943fe1f384ffbeba4` | Documentation / knowledge graph | Removed during vault split | [[2026-12-17-195232-393ea741]] |
+| 2026-12-17 | Connect domain map notes for graph view | `c0ac3cc56d6ee4031ba76b45abac40010315b5f6d5f024e9575c4e490b244165` | Documentation / knowledge graph | Removed during vault split | [[2026-12-17-195234-c0ac3cc5]] |
+| 2026-12-17 | Connect repository audit notes for graph view | `7bf88e6a3679fca86c96edfe1769fa8defcc81a6280d0d98eeba224781b902d5` | Documentation / knowledge graph | Removed during vault split | [[2026-12-17-195236-7bf88e6a]] |
+| 2026-12-17 | Connect workflow catalogue notes for graph view | `f0f85aa65e3e4752318ca29f63485e60d21dbdd54c956233ebf70f32fb6657da` | Documentation / knowledge graph | Removed during vault split | [[2026-12-17-195239-f0f85aa6]] |
+| 2026-12-17 | Connect security baseline notes for graph view | `647dc0fa96bc0957e4b348758aff7a3df1a78904f777d1f53e9aeac72e81724a` | Documentation / knowledge graph | Removed during vault split | [[2026-12-17-195242-647dc0fa]] |
+| 2026-12-17 | Connect official resources for graph navigation | `b1789bafc481fa94ad46e925ac2433a69a59d6eae9eff3a0f1fd8d4f57db9f53` | Documentation / knowledge graph | Removed during vault split | [[2026-12-17-195244-b1789baf]] |
+| 2026-12-17 | Connect README template for graph navigation | `51b96e3120e2bcd98d4e18c271343c006f0f678d48cd033c8cb9c379f0429ef9` | Documentation / knowledge graph | Removed during vault split | [[2026-12-17-195247-51b96e31]] |
+| 2026-12-17 | Connect auditor work item for graph navigation | `fa49340e7b1ad5388bbfc0942367dd4fac545799d1dfc3832a8bb381a452f223` | Documentation / knowledge graph | Removed during vault split | [[2026-12-17-195250-fa49340e]] |
+| 2026-12-17 | Separate Obsidian vault from VIRGO software repository | `6ab33fef92a2e00a20897117469d1510bd02351fc091e5bcd5079678827917e9` | Repository boundary / migration | PR #5 branch commit; merged | [[2026-12-17-201924-6ab33fef]] |
+| 2026-12-17 | Merge repository and knowledge-vault separation (PR #5) | `33369e68ad1ad844a1815b9f619078fa1a34912a87972cdf286d8b23e579e3ec` | Merge / repository architecture | Merged to main | [[2026-12-17-201941-33369e68]] |
+| 2026-12-17 | Propose read-only GitHub Repository Auditor requirements (PR #6) | `9ba194a2dbc713466e69f6594f1f720360ce7e0380458ba6741d28d3f2d6b8ea` | Requirements / proposal | PR #6 open and unmerged | [[2026-12-17-202241-9ba194a2]] |
+| 2026-12-20 | Add mandatory agent context bootstrap (PR #7 branch) | `a69f2c42ededc29fdea65187efe7a21d14b3e16ec3ac4787ddcd188432513e9d` | Agent governance | PR #7 branch commit; merged | [[2026-12-20-154655-a69f2c42]] |
+| 2026-12-20 | Merge mandatory VIRGO agent bootstrap (PR #7) | `95c3eeefdbe1002e49d2963590c8e75430c81f56e5f729a55a5c189c5ea44723` | Merge / agent governance | Merged to main | [[2026-12-20-154708-95c3eeef]] |
+| 2026-12-20 | Redefine VIRGO as ecosystem engineering and CI-CD platform | `650749263c81d14542c8f9187df2fbb38e56dbf072328c24b8d04ea7cf3c9874` | Product scope / requirements | Mainline product-definition change | [[2026-12-20-160724-65074926]] |
+| 2026-12-20 | Align agent instructions with VIRGO product mission | `c34dd693b0a11ce6c7e878f812fc32e0ca45adb83b7754062d0a38071a6bd414` | Agent governance | Mainline documentation change | [[2026-12-20-160726-c34dd693]] |
+| 2026-12-20 | Add bug report issue form | `890cba2440f00fe1bb101c9f249b40c1b85a945305bfcda94f99cda3648a4bf1` | Issue intake / governance | PR #8 branch commit; merged | [[2026-12-20-172002-890cba24]] |
+| 2026-12-20 | Add feature request issue form | `911173a7c3d4345b2f20e9a3d72dc020b6ee7c8d8bb671d36a8d5d15c23719cc` | Issue intake / governance | PR #8 branch commit; merged | [[2026-12-20-172004-911173a7]] |
+| 2026-12-20 | Add architecture proposal issue form | `67e1f48c8034813e132583f4273bb6bf577727850034816b49ff9afa77791358` | Issue intake / governance | PR #8 branch commit; merged | [[2026-12-20-172006-67e1f48c]] |
+| 2026-12-20 | Add bounded engineering task issue form | `dcd2fe9e33767c5cf69ac88294d093322adafdca36f7f5d5120a2a3e7837d485` | Issue intake / governance | PR #8 branch commit; merged | [[2026-12-20-172009-dcd2fe9e]] |
+| 2026-12-20 | Configure issue forms and initial security contact link | `05d45673928a7c7576d30bd2ae3d8732691ead980aadcfa582bdba620fbdaf86` | Issue configuration | PR #8 branch commit; link later removed | [[2026-12-20-172011-05d45673]] |
+| 2026-12-20 | Add issue triage and security disclosure guidance | `fb1e6c7c6dc7ec2c6fcb07264c5242b6dd95567f20eb358dfdcca3f5d0d477f5` | Contributor documentation | PR #8 branch commit; merged and later refined | [[2026-12-20-172013-fb1e6c7c]] |
+| 2026-12-20 | Document private-repository limits in bug report form | `559c39ed8fd2a254068c33212eaa3b0f9aed40cb28eb0c2dbdb190a89728df13` | Platform constraint / docs correction | PR #8 branch commit; merged | [[2026-12-20-172912-559c39ed]] |
+| 2026-12-20 | Document private-repository limits in feature request form | `5eeeefec5ee055c4c20d2253d6c833ecd4316cb5c3876559c3a1238e378d4be2` | Platform constraint / docs correction | PR #8 branch commit; merged | [[2026-12-20-172914-5eeeefec]] |
+| 2026-12-20 | Document private-repository limits in architecture form | `9d1fee2f55a2f6b604df30410cb978bb2b949759f49871f0228dcd8cede7d388` | Platform constraint / docs correction | PR #8 branch commit; merged | [[2026-12-20-172917-9d1fee2f]] |
+| 2026-12-20 | Document private-repository limits in engineering task form | `436eb7b6aeb842fda507c07b391e0283723f22a8755fcb061cdfb9c9cb4697fd` | Platform constraint / docs correction | PR #8 branch commit; merged | [[2026-12-20-172919-436eb7b6]] |
+| 2026-12-20 | Document private issue-form validation limitation in triage guide | `d3be439598cd0f4050f5f75f33ed0c25de248ac7fa68759e94d580daa881d20e` | Platform constraint / docs correction | PR #8 branch commit; merged | [[2026-12-20-172922-d3be4395]] |
+| 2026-12-20 | Remove empty validation blocks from architecture form | `faa70beb770a51d4938736a066e9d7f9610a196c6d2ca06d58757fe1f341ef67` | Bug fix / schema cleanup | PR #8 branch commit; merged | [[2026-12-20-173050-faa70beb]] |
+| 2026-12-20 | Remove empty validation blocks from bug report form | `420450e54461eb74cec50700a5d99784da6184bcab6d12a7c2d28f478eca99ca` | Bug fix / schema cleanup | PR #8 branch commit; merged | [[2026-12-20-173052-420450e5]] |
+| 2026-12-20 | Remove empty validation blocks from engineering task form | `ce2e9ec9834dfb9ee007f7b40ae45af14ad44d55fd29947a90e86d438a012c78` | Bug fix / schema cleanup | PR #8 branch commit; merged | [[2026-12-20-173054-ce2e9ec9]] |
+| 2026-12-20 | Remove empty validation blocks from feature request form | `cf66ce2b02b3172ed999d9be84668156dc5b7e7056454c85edc56bd4cd5c8c66` | Bug fix / schema cleanup | PR #8 head commit; merged | [[2026-12-20-173057-cf66ce2b]] |
+| 2026-12-20 | Merge structured issue forms and triage guidance (PR #8) | `53d012047246bd45cb534103bec3627b24fd1fd763f8423dfa9d9c0ec545b3cd` | Merge / repository governance | Merged to main; owner confirmed forms work | [[2026-12-20-173111-53d01204]] |
+| 2026-12-20 | Remove unavailable private vulnerability reporting link | `b3d9d48a8082f9cb85f821a14468ad18d54cc6315d1c97d7cc5ecd6c93a30ebf` | Security correction / configuration | Mainline follow-up; verified | [[2026-12-20-173508-b3d9d48a]] |
+| 2026-12-20 | Clarify private security disclosure procedure | `4392434cdc75f239e4b5e93bc82cd7f79d78c0452b11f6e834e3a12c363ba5d1` | Security documentation | Mainline follow-up; verified | [[2026-12-20-173510-4392434c]] |
+
+## Status conventions
+
+- **Merged / mainline:** accepted into the software repository's default branch.
+- **PR branch:** commit exists on a pull-request branch; inspect the PR state before treating it as current product behavior.
+- **Open / unmerged:** proposal is not part of main. PR #6 is the known open example in this snapshot.
+- **Superseded / removed:** historical change no longer represents the current main-branch state.
+- **Owner-confirmed:** the owner explicitly validated behavior; it is not an independent assistant reproduction.
+
+## Ongoing logging policy
+
+For every future change to `Rayenbouzaien/virgo`:
+- Add one record per distinct commit, including commits on PR branches.
+- Never omit merge commits or post-merge corrective commits.
+- Use the commit's full SHA, not an abbreviated hash.
+- Classify the change (feature, fix, refactor, docs, architecture, security, CI/CD, dependency, configuration, merge, or other precise type).
+- Summarize the actual diff, list changed paths, and record verification evidence only when it exists.
+- Record PR/branch state and whether the change reached `main`.
+- Add the record to this index in chronological order.
+- Fetch the updated log and index back from GitHub to verify them.
+
+## Coverage limitations
+
+This baseline was reconstructed from the commit search results and targeted commit fetches available through the connected GitHub integration, including PR #5, PR #6, PR #7, PR #8, and the post-merge corrections. The recorded 48 commits are individually identified; if GitHub later exposes additional historical commits not returned by the initial search, append them with their original commit dates and hashes rather than rewriting existing records.
