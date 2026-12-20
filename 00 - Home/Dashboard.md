@@ -94,6 +94,16 @@ Phase 2 already included repository-by-repository audits, cleanup, remediation, 
 
 All agents and subagents must follow [[Agent Operating Contract]]; root `AGENTS.md` is the mandatory bootstrap entrypoint. The coordinator owns scope, task state, review, and synchronization. Subagents are read-only by default and must return evidence-backed handoffs.
 
+## Agent coordination hardening — 2026-12-20
+
+**Implemented and merged:** PR #5 adds the mandatory root `AGENTS.md` entrypoint, the canonical Agent Operating Contract, and PStack/Dashboard/README integration. The contract defines per-agent bootstrap, source precedence, context bundles, coordinator ownership, read-only-by-default subagents, single-writer rules, evidence-backed handoffs, task-state transitions, contradiction handling, and synchronization.
+
+**Implemented and merged in the software repository:** `Rayenbouzaien/virgo` PR #7 adds its root `AGENTS.md`, requiring every agent working on the software repository to load the private knowledge contract and current project state before acting.
+
+**Superseded mistake:** knowledge-linter PR #4 was closed without merging because it treated the vault as a standalone software target and did not solve agent/subagent context coordination. No linter workflow from that PR is active on `main`.
+
+**Verification boundary:** changed files were fetched back from GitHub after writes and after merges. This establishes repository-level instructions for agent runtimes that honor `AGENTS.md`; runtime-specific enforcement still depends on each agent runner loading repository instructions. Do not claim universal runtime enforcement without testing that runner.
+
 ## Knowledge navigation
 
 - [[Agent Operating Contract]]
