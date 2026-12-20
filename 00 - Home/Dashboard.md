@@ -79,9 +79,13 @@ The proposed [[../09 - Logs/Index|change-log index]] in [knowledge PR #6](https:
 11. Keep this vault exclusively about VIRGO. Other projects appear only as target systems where integration evidence is necessary.
 12. For every commit that changes `Rayenbouzaien/virgo`, create a dedicated record in `09 - Logs/` and update its index. Include PR-branch commits, merge commits, and post-merge corrections; never present an unmerged commit as a main-branch change.
 
+## Stage 1 architecture arena verdict — 2026-12-20
+
+A structured, role-separated adversarial review produced a recommended architecture baseline. The full record is [[../07 - Architecture/Stage 1 Architecture Arena Decision Baseline|Stage 1 Architecture Arena Decision Baseline]]. It recommends VIRGO as a modular, policy-driven, evidence-first Multi-Repository Engineering Operations and Governance Platform with a logical control-plane/execution-plane separation, project-specific adapters, versioned deterministic policies, least-privilege integrations, isolated execution, and human-governed automation. The first operational capability is a deterministic read-only GitHub repository-state auditor. Source-code execution/analysis is excluded from auditor V1 but may be proposed later under a separate threat model. This baseline is a recommendation awaiting owner review; it does not authorize implementation or merge.
+
 ## Current next action
 
-The issue forms are owner-confirmed working. Security reporting must use a trusted private channel because GitHub private vulnerability reporting is unavailable for this private repository. Continue the Stage 1 PRD/architecture work and reconcile PR #6; it remains open and unmerged.
+Draft the product-facing PRD and logical architecture in `Rayenbouzaien/virgo`, reconcile auditor requirements PR #6 against the arena baseline, and request owner review. The architecture baseline is recorded on knowledge PR #6 branch `docs/virgo-change-history`; that PR remains open and unmerged. Do not begin implementation or merge without explicit approval.
 
 ## Knowledge navigation
 
