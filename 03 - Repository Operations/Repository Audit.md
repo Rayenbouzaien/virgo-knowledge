@@ -1,6 +1,6 @@
 # Repository Audit
 
-Use one copy of this checklist per repository. Record evidence and date; do not mark items complete from memory.
+Use one copy of this checklist per repository. Record evidence and date; do not mark items complete from memory. Execute every audit or remediation task under [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]]: inspect the live state, capture evidence, classify unknowns correctly, review the blast radius, and verify every change.
 
 ## Identity and purpose
 - [ ] Repository name communicates purpose.
