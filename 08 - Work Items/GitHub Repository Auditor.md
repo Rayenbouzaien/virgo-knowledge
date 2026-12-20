@@ -2,6 +2,12 @@
 
 > **Priority: Deferred.** This is a supporting automation project, not the first Virgo activity.
 
+## Current status — rechecked 2026-12-20
+
+**Deferred; not authorized for implementation.** Phase 2 manual audits are closed with controlled exceptions. The Virgo software repository now has an open requirements PR [#6](https://github.com/Rayenbouzaien/virgo/pull/6) containing a draft read-only auditor specification. It remains unmerged and requires owner review. No implementation language, runtime, dependencies, or CI architecture has been selected. Do not start coding or merge PR #6 unless the user explicitly resumes this work item.
+
+The manual audit outcomes and validated limitations are documented in [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]]. The requirements PR is planning work, not evidence that the auditor exists.
+
 ## Objective
 
 Build a small tool that audits selected repositories against a configurable set of repository hygiene and security indicators, then produces a readable report.
