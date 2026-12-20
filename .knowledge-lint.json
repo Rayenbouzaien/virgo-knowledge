@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "description": "Canonical machine-readable current state for the VIRGO knowledge vault. Historical prose remains immutable evidence; current-state markers are synchronized from this registry.",
+  "state_markers": {
+    "00 - Home/Dashboard.md": {
+      "project_phase": "3",
+      "phase_status": "in_progress"
+    },
+    "00 - Home/Execution Strategy and Operating Rules.md": {
+      "project_phase": "3",
+      "phase_status": "in_progress"
+    },
+    "01 - Roadmap/12-Week Roadmap.md": {
+      "project_phase": "3",
+      "phase_status": "in_progress"
+    },
+    "03 - Repository Operations/Phase 2 Closeout and Exception Register.md": {
+      "project_phase": "3",
+      "phase_2_status": "closed_with_controlled_exceptions"
+    },
+    "03 - Repository Operations/Netvis3d Audit.md": {
+      "audit_status": "baseline_complete",
+      "dependabot_prs": "decision_required",
+      "vulnerability_reporting": "unknown"
+    },
+    "03 - Repository Operations/audio Audit.md": {
+      "implementation_status": "complete",
+      "governance_status": "exceptions_open"
+    },
+    "03 - Repository Operations/virgo Audit.md": {
+      "audit_status": "baseline_complete",
+      "implementation_status": "not_started",
+      "repository_auditor": "deferred"
+    }
+  }
+}
