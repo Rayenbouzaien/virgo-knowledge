@@ -41,18 +41,17 @@ It is not the first task and must not displace profile improvement, repository i
 
 | Phase | Focus | Expected outcome |
 |---|---|---|
-| 1 | GitHub profile | Accurate professional presentation and personalized profile README |
-| 2 | Repository inventory and manual audit | Complete inventory and evidence-based assessment |
-| 3 | Repository cleanup and prioritization | Approved cleanup actions; select a flagship repository |
-| 4 | Repository standards | Consistent documentation, license decisions, templates, labels, and contribution guidance where appropriate |
-| 5 | Security baseline | Account and repository security controls reviewed, configured where available, and verified |
-| 6 | Git and collaboration workflow | Branching, commits, pull requests, reviews, Issues, and Projects practiced on real work |
-| 7 | CI/CD and engineering quality | Tests, linting, quality gates, and GitHub Actions applied to suitable repositories |
-| 8 | Delivery and publishing | Releases, versioning, packages, Pages, and documentation publishing where useful |
-| 9 | GitHub automation | CLI, REST/GraphQL API, and repeatable automation tasks |
-| 10 | Repository Auditor | Build and test an evidence-based auditor using the manual audit experience |
-| 11 | Advanced GitHub and open source | Apps, webhooks, contribution workflows, and advanced repository management |
-| 12 | Continuous review | Re-audit repositories, verify improvements, and update the learning plan |
+| 1 | GitHub profile, inventory, and approved cleanup | Accurate professional presentation; complete inventory; user-approved cleanup — complete |
+| 2 | Manual repository audits and evidence-based remediation checkpoints | Retained repositories assessed; approved remediation, tests, PRs, CI/security work, and controlled exceptions recorded — closed with controlled exceptions |
+| 3 | Repository improvement and engineering standards | Apply remaining approved carry-forward improvements and establish fit-for-purpose documentation, setup, testing, quality, security, and maintenance practices across suitable repositories |
+| 4 | Git and collaboration workflow | Branching, commits, pull requests, reviews, Issues, and Projects practiced on real work |
+| 5 | Security governance | Account and repository security controls reviewed, configured where available, and verified; unknown/plan-blocked states remain explicit |
+| 6 | CI/CD and engineering quality | Tests, linting, quality gates, and GitHub Actions applied to suitable repositories where not already implemented |
+| 7 | Delivery and publishing | Releases, versioning, packages, Pages, and documentation publishing where useful |
+| 8 | GitHub automation | CLI, REST/GraphQL API, and repeatable automation tasks |
+| 9 | Repository Auditor | Build and test an evidence-based auditor using the manual audit experience |
+| 10 | Advanced GitHub and open source | Apps, webhooks, contribution workflows, and advanced repository management |
+| 11 | Continuous review | Verify improvements, revisit due exceptions, and update the learning plan |
 
 The phases are outcome-driven, not fixed calendar deadlines. Their order may be adjusted only when a real dependency justifies it.
 
@@ -64,7 +63,7 @@ These rules are mandatory for all Virgo work:
 2. **Record decisions in Obsidian.** When the user establishes or changes the objective, scope, priority, workflow, or a meaningful decision, update the relevant knowledge note in `virgo-knowledge`.
 3. **Keep both repositories aligned.** `virgo-knowledge` stores internal plans, decisions, learning notes, and progress. `virgo` stores the actual software, tests, and developer-facing documentation. Do not confuse their roles.
 4. **Check before acting.** Inspect the actual repository, files, settings, and evidence before declaring something missing, broken, complete, or unnecessary.
-5. **Do not skip phases.** Follow the current priority and dependencies. Do not jump into building tools or automation while foundational account/profile and repository-management work remains undone.
+5. **Respect phase authorization and sequence.** Follow the current authorized phase and its documented dependencies. A phase transition requires the user's direction; once the user authorizes it, execute from the knowledge base without asking them to repeat the authorization. Do not reopen completed outcomes.
 6. **One concrete step at a time.** Explain in plain language what the next action is, why it matters, and what completion looks like. Avoid presenting a large technical plan as if the user must execute it all at once.
 7. **No destructive assumptions.** Never delete repositories or files, archive projects, alter visibility, or make consequential settings changes without explicit approval.
 8. **Verify outcomes.** A task is complete only when its result is checked. Record evidence, limitations, and remaining work.
@@ -88,7 +87,9 @@ These rules are mandatory for all Virgo work:
 - `call_safra` remains deferred until February 2027.
 - `ieee-rREA` was retired by deletion; its historical audit remains preserved.
 - `virgo-knowledge` is the authoritative internal record and must be synchronized after meaningful work.
-- Do not start the Repository Auditor or Taurus without an explicit request. Do not start a new phase or select a new target without the user's direction.
+- Phase 3 was explicitly authorized by the user on 2026-12-20. It is Repository Improvement & Engineering Standards, not another cleanup, audit, flagship-selection, or baseline phase.
+- Phase 3 execution must begin from the approved/actionable carry-forward items in the Phase 2 Closeout and Exception Register. Do not repeat completed audits or remediation. Distinguish approved, decision-required, blocked, and deferred work.
+- Do not start the Repository Auditor or Taurus without an explicit request.
 
 ## Related notes
 
