@@ -62,7 +62,7 @@ The issue templates are repository-governance tooling for `Rayenbouzaien/virgo`,
 
 ## VIRGO repository change history
 
-The new [[../09 - Logs/Index|change-log index]] contains 48 individual commit records identified and inspected during the initial history reconstruction on 2026-12-20. Each record stores the full commit hash, title, change type, date, summary, changed paths, and historical PR/merge state. The baseline includes historical commits later removed or superseded and clearly labels the open, unmerged PR #6 proposal. Additional commits must be appended as they occur; the index documents the initial discovery coverage and its limitations.
+The proposed [[../09 - Logs/Index|change-log index]] in [knowledge PR #6](https://github.com/Rayenbouzaien/virgo-knowledge/pull/6) contains 48 individual commit records identified and inspected during the initial history reconstruction on 2026-12-20. Each record stores the full commit hash, title, change type, date, summary, changed paths, and historical PR/merge state. The baseline includes historical commits later removed or superseded and clearly labels the open, unmerged VIRGO PR #6 proposal. The knowledge-vault PR remains open pending owner review; the proposed folder is not yet on `main`. Additional commits must be appended as they occur; the index documents the initial discovery coverage and its limitations.
 
 ## Operating rules
 
