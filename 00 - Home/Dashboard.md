@@ -38,7 +38,7 @@ Verified live baseline:
 - No implementation stack or runtime has been approved.
 - The private knowledge vault is dedicated to VIRGO operational development knowledge.
 - PR #6 (legacy read-only auditor requirements) remains open and unmerged.
-- PR #8 (GitHub issue forms and triage guidance) is open and unmerged; six files have been fetched back after revision. Static review is complete. Because VIRGO is private, GitHub's documented required-field enforcement is unavailable; the forms provide prompts and triage must enforce completeness. Live UI rendering and private vulnerability reporting availability remain unverified.
+- PR #8 (GitHub issue forms and triage guidance) was merged to `main` on 2026-12-20 (merge commit `53d012047246bd45cb534103bec3627b24fd1fd763f8423dfa9d9c0ec545b3cd`). All six files were fetched back from `main`. Because VIRGO is private, GitHub's documented required-field enforcement is unavailable; the forms provide prompts and triage must enforce completeness. Live UI rendering and private vulnerability reporting availability remain unverified.
 
 ## Product development stages
 
@@ -55,8 +55,8 @@ These are product stages, not an authorization to skip architecture decisions or
 
 - Product requirements and architecture baseline.
 - Reconciliation of the legacy auditor proposal in PR #6 with the broader platform mission.
-- GitHub issue workflow for the VIRGO product repository: PR #8 adds bug, feature, architecture/design, and engineering-task forms plus triage/security guidance. It remains under review; it is not merged or active on `main`. Static schema review is complete, but the live New Issue chooser can only be tested after merge because GitHub reads templates from the default branch.
-- Review and explicitly approve PR #8. After merge, validate the rendered issue forms and confirm private vulnerability reporting availability.
+- GitHub issue workflow for the VIRGO product repository: PR #8 merged the bug, feature, architecture/design, and engineering-task forms plus triage/security guidance into `main`. The six files are present on the default branch. Static schema review is complete; live New Issue rendering and private vulnerability reporting availability remain unverified.
+- Validate the rendered issue forms in GitHub's New Issue UI and confirm whether private vulnerability reporting is enabled.
 
 The issue templates are repository-governance tooling for `Rayenbouzaien/virgo`, not a runtime capability and not a requirement to impose templates on all target repositories.
 
@@ -76,7 +76,7 @@ The issue templates are repository-governance tooling for `Rayenbouzaien/virgo`,
 
 ## Current next action
 
-Review PR #8 in GitHub's New Issue UI, verify the private vulnerability reporting path, and record the outcome. Continue the Stage 1 PRD/architecture work and reconcile PR #6 without merging either PR absent explicit approval.
+Validate the merged issue forms in GitHub's New Issue UI, verify private vulnerability reporting availability, and record the outcome. Continue the Stage 1 PRD/architecture work and reconcile PR #6; it remains open and unmerged.
 
 ## Knowledge navigation
 
