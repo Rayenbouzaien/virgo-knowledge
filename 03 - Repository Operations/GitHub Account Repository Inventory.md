@@ -129,3 +129,11 @@ The initial connected listing returned 30 unique repositories: 21 public and 9 p
 
 - Verified post-merge push workflow for squash commit `eafca5e7f451b72b6c47d794d17ea84c65515f20`: [Static validation run #50638218287](https://github.com/Rayenbouzaien/audio/actions/runs/50638218287) completed successfully.
 - The implementation and post-merge CI gates for audio are complete. Its wider audit remains open for security-setting/governance review and owner metadata/license decisions; see [[audio Audit]].
+
+
+## Repository #7 — ieee-rREA initial audit checkpoint (2026-12-20)
+
+- User selected `ieee-rREA` as the next sequential audit after the audio post-merge CI checkpoint.
+- Confirmed public repository, `main` default branch, MIT license, no description/topics, unprotected `main` and `fontend` branches, no rulesets, no Actions workflow runs, no releases, and one merged PR (#1).
+- Static review found an inaccurate 14-byte README, an orphaned React/TypeScript root entry point, broken internal references, missing `auth.js`, fake client-side login/registration, exposed weak unsalted SHA-256 demo credential digests, and editor controls without tracked JavaScript implementations.
+- No code or settings were changed. Full evidence, severity notes, limitations, and proposed remediation are recorded in [[ieee-rREA Audit]].
