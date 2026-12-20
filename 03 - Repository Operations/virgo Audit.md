@@ -80,3 +80,41 @@ The draft is a useful scope boundary, not implementation evidence. The PR has no
 ## Final disposition
 
 **Baseline audit complete.** The repository is an early-stage, documentation-only project shell with known metadata and governance gaps. No remediation was applied because the project architecture and initial requirements are still being finalized. The open PR and issue remain visible follow-up work. This audit does not authorize starting the Repository Auditor implementation.
+
+
+
+## PStack revalidation — live repository checkpoint — 2026-12-20
+
+This dated checkpoint refreshes the actionable facts only; it does not restart the completed Phase 2 audit.
+
+### Current GitHub evidence
+
+| Item | Verified state |
+|---|---|
+| Repository | Private; default branch `main` |
+| Repository description | Still describes the former Obsidian workspace and is therefore stale |
+| Default-branch tree | One tracked file: `README.md` |
+| README | Accurately describes Virgo as a practical GitHub engineering/mastery project and separates the private knowledge vault |
+| Branches | Four: `main`, `docs/auditor-requirements`, `chore/split-obsidian-vault`, `archive/obsidian-vault-before-split` |
+| Branch protection | All four branches report `protected: false` |
+| Actions workflows | No workflow runs found; no application stack or meaningful test command has been selected |
+| Open PR | #6, requirements-only, open, not merged, GitHub reports mergeable |
+| PR #6 head | `9ba194a2dbc713466e69f6594f1f720360ce7e0380458ba6741d28d3f2d6b8ea` |
+| Open issue | #4, “Define Virgo's GitHub Projects board and delivery workflow”, status Backlog |
+| License | None declared |
+
+PR #6 adds a draft read-only GitHub Repository Auditor requirements document. It does not add application code, dependencies, tests, or CI. The requirements explicitly defer implementation language/runtime, CLI, dependencies, exact rule thresholds, and CI design. CodeRabbit's available review is a high-level walkthrough only; line-by-line Verify is unavailable on the connected plan. The PR remains an owner-review decision, not implementation approval.
+
+The issue #4 API record shows it is open and currently in the Backlog status. This does not prove that the complete board workflow or all acceptance criteria have been implemented.
+
+### PStack disposition
+
+- **Verified:** the repository remains a documentation-only shell; README is aligned; PR #6 and issue #4 remain open; no Actions runs exist; all four branches are unprotected.
+- **Decision-required:** whether to accept/merge PR #6; whether to change the stale repository description; whether to add a license.
+- **Blocked / plan-limited:** private-repository ruleset/branch-governance controls could not be configured or fully inspected through the current plan/connector path (previous HTTP 403 evidence remains applicable).
+- **Not started:** application implementation, tests, and CI. Do not invent a stack or add placeholder workflows.
+- **Deferred:** GitHub Repository Auditor implementation remains explicitly deferred. The user has not resumed that work item.
+
+### Change boundary
+
+No branch, PR, issue, repository description, visibility, license, or security setting was changed during this revalidation. Do not merge PR #6 or close issue #4 without explicit direction.
