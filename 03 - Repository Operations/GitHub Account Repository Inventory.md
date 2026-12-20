@@ -101,9 +101,9 @@ The initial connected listing returned 30 unique repositories: 21 public and 9 p
 ## Repository #5 — audio expanded audit checkpoint (2026-12-20)
 
 - Full static remediation has been implemented on `fix/media-lifecycle-recording`; PR [#1](https://github.com/Rayenbouzaien/audio/pull/1) is open and ready for review, not merged.
-- Latest head: `54ea3db1a7d305a2a25302acf73e4bbda4382f48`; GitHub Actions run [#50637379281](https://github.com/Rayenbouzaien/audio/actions/runs/50637379281) passed.
+- Latest head: `06cbf33970b60d25f3f26a4c4006383b6cb90ad8`; GitHub Actions run [#50637521614](https://github.com/Rayenbouzaien/audio/actions/runs/50637521614) passed.
 - Added README, dependency-free HTML/JavaScript validator, and a minimal static validation workflow. Fixed download controls, audio analyser mapping, media resource cleanup, rendering loop cancellation, canvas reuse, recorder error handling, and audio track inclusion in audio WebM recordings.
 - Configuration review found no description/topics, no releases, no existing open issues or PRs before PR #1, no declared license, and `main` reported `protected: false`.
 - GitHub rulesets API denied access with HTTP 403 because this private repository requires GitHub Pro or public visibility for rulesets. Advanced Security settings remain unverified; no settings were changed.
-- Manual browser testing is still required for media playback, webcam permission/release, codec behavior, recordings, downloads, and console errors. Do not mark the audit complete or merge before these gates are handled.
+- README now gives explicit local URLs for both pages. Manual browser testing is still required for media playback, webcam permission/release, codec behavior, recordings, downloads, and console errors. Do not mark the audit complete or merge before these gates are handled.
 - Detailed evidence: [[audio Audit]].
