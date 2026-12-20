@@ -2,11 +2,15 @@
 
 The roadmap is outcome-driven. It prioritizes improving the user's real GitHub profile and repositories before building supporting automation. Adjust pacing to repository complexity and actual evidence. Do not skip foundational phases to start a tool prematurely.
 
+## Current status — 2026-12-20
+
+Phase 1 (profile, inventory, and approved cleanup) is complete. Phase 2 (manual repository audits) is **closed with controlled exceptions**. The current status is maintained in [[../00 - Home/Dashboard|Dashboard]] and the authoritative [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]]. The 12-week table below is a capability roadmap, not a live phase tracker or a claim that every listed week is complete. Dated progress checkpoints later in this file are historical evidence; they must not override the current dashboard/closeout record.
+
 | Week | Focus | Required outcome |
 |---|---|---|
 | 1 | Profile and account presentation | **Completed:** CV/GitHub-backed README, language layout, contribution graph, and streak-card readability reviewed and accepted by the user. |
 | 2 | Repository inventory and classification | **Completed:** 30 repositories inventoried and user-classified. |
-| 3 | Approved cleanup and prioritization | **Completed:** 19 deletions and 3 archives independently verified; 8 repositories retained (5 Keep, 3 Improve). |
+| 3 | Approved cleanup and prioritization | **Completed:** 19 deletions and 3 archives independently verified; 8 initially retained (5 Keep, 3 Improve). `ieee-rREA` was later retired, leaving 7 retained records. |
 | 4 | Repository standards | README and setup quality improved; license decisions documented; contribution guidance and templates added where appropriate |
 | 5 | Git workflow, Issues and Projects | Branching, commits, pull requests, reviews, labels, milestones, and project tracking practiced |
 | 6 | Security baseline | Account 2FA and relevant repository security controls reviewed, configured where available, and verified |
