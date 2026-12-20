@@ -65,9 +65,13 @@ Acceptance criteria:
 - [x] Owner confirmed that all four issue forms render and work in GitHub's New Issue UI.
 - [x] Removed the unavailable private-vulnerability-reporting contact link and documented trusted-private-channel disclosure handling for this private repository.
 
+## Stage 1 architecture arena outcome — 2026-12-20
+
+Recorded in [[../07 - Architecture/Stage 1 Architecture Arena Decision Baseline|Stage 1 Architecture Arena Decision Baseline]]. Recommended product category: modular, policy-driven, evidence-first Multi-Repository Engineering Operations and Governance Platform. Recommended logical architecture: central control plane, isolated execution capabilities, project-specific adapters, explicit authorization, and evidence pipeline. Auditor V1 is read-only GitHub repository-state inspection; source-code execution/analysis is deferred to a separately threat-modeled capability. Deterministic policy and automation form the correctness foundation; AI remains optional and constrained. No implementation language, framework, database, queue, hosting, runner model, or policy-engine implementation has been selected. The baseline is a recommendation awaiting owner review.
+
 ## First bounded product-definition deliverable
 
-Produce a product requirements document and architecture decision set covering actors and use cases, functional/non-functional requirements, trust boundaries and threat model, target-project onboarding, audit/evidence lifecycle, CI/CD and remediation lifecycle, risk tiers and approvals, failure isolation and recovery, and a reasoned technology selection.
+Produce the product-facing PRD and logical architecture in `Rayenbouzaien/virgo`, covering actors/use cases, functional and non-functional requirements, system context, trust boundaries and threat model, project/repository domain model, audit/evidence lifecycle, CI/CD and remediation lifecycle, risk tiers and approvals, failure isolation/recovery, integration contracts, unresolved architecture decisions, and stage acceptance gates. Reconcile the existing auditor requirements PR #6 against the arena baseline.
 
 ## Acceptance criteria
 
