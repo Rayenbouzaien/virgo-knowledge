@@ -73,6 +73,9 @@ Each log note records:
 
 | 2026-12-20 | Strengthen read-only auditor requirements after adversarial review | `cea3356ecbf02b872d988246e658ef7402de2c024f0c7786bc51b278e114192d` | Requirements / product scope / security and reliability docs | PR #6 branch commit; open and unmerged | [[2026-12-20-183146-cea3356]] |
 
+| 2026-12-20 | Define VIRGO Stage 1 product requirements (PR #9) | `18b619afc08ee6d756b1542ebaca37c84571aa058e03d2c6ae63237aeafbab5c` | Product requirements / documentation | PR #9 branch commit; open and unmerged | [[2026-12-20-1850-18b619af]] |
+| 2026-12-20 | Link the VIRGO Stage 1 PRD from README (PR #9) | `64e9a52a02d7300cd757e4042e44743590bb20141491d5b244ff534fa2670f5e` | Documentation navigation | PR #9 branch commit; open and unmerged | [[2026-12-20-1851-64e9a52a]] |
+
 ## Status conventions
 
 - **Merged / mainline:** accepted into the software repository's default branch.
