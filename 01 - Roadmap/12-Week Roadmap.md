@@ -6,20 +6,20 @@ The roadmap is outcome-driven. It prioritizes improving the user's real GitHub p
 
 **Current phase: Phase 3 — Repository Improvement & Engineering Standards — IN PROGRESS.** Phase 1 (profile, inventory, and approved cleanup) is complete. Phase 2 (manual repository audits) is **closed with controlled exceptions**. The current status is maintained in [[../00 - Home/Dashboard|Dashboard]] and the authoritative [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]]. All engineering work follows [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]]. The 12-week table below is a capability roadmap, not a live phase tracker or a claim that every listed week is complete. Dated progress checkpoints later in this file are historical evidence; they must not override the current dashboard/closeout record.
 
-| Week | Focus | Required outcome |
+| Week | Focus | Current outcome / remaining scope |
 |---|---|---|
-| 1 | Profile and account presentation | **Completed:** CV/GitHub-backed README, language layout, contribution graph, and streak-card readability reviewed and accepted by the user. |
-| 2 | Repository inventory and classification | **Completed:** 30 repositories inventoried and user-classified. |
-| 3 | Approved cleanup and prioritization | **Completed:** 19 deletions and 3 archives independently verified; 8 initially retained (5 Keep, 3 Improve). `ieee-rREA` was later retired, leaving 7 retained records. |
-| 4 | Repository standards | README and setup quality improved; license decisions documented; contribution guidance and templates added where appropriate |
-| 5 | Git workflow, Issues and Projects | Branching, commits, pull requests, reviews, labels, milestones, and project tracking practiced |
-| 6 | Security baseline | Account 2FA and relevant repository security controls reviewed, configured where available, and verified |
-| 7 | GitHub Actions fundamentals | Suitable CI workflow runs on pushes and pull requests |
-| 8 | Testing and quality | Automated tests, linting, and appropriate quality gates applied to the flagship repository |
-| 9 | Releases and publishing | Versioning, changelog, release process, and GitHub Pages or documentation publishing applied where useful |
-| 10 | GitHub CLI and APIs | Repeatable task using GitHub CLI, REST API, or GraphQL API |
-| 11 | Repository Auditor | Build a read-only auditor based on audit rules validated during manual repository reviews |
-| 12 | Open source and final review | One contribution or documented contribution attempt; repeat repository audit and record verified improvements |
+| 1 | Profile and account presentation | **Complete:** profile README, contribution graph, and presentation accepted by the user. |
+| 2 | Repository inventory and classification | **Complete:** original 30-repository inventory and user classifications recorded. |
+| 3 | Approved cleanup and prioritization | **Complete:** 19 deletions and 3 archives verified; later retirement of `ieee-rREA` recorded. Historical inventory counts remain preserved. |
+| 4 | Repository standards | **In progress in Phase 3:** apply PStack and fit-for-purpose README, setup, testing, maintenance, and contribution standards to existing repositories. Do not impose identical scaffolding. |
+| 5 | Git workflow, Issues and Projects | **Practiced:** real branches, PRs, reviews, merges, and issue work completed. Remaining project-board workflow is tracked in Virgo issue #4; do not repeat completed Git exercises. |
+| 6 | Security governance | **Partially completed:** YOPY and Netvis3d controls were configured/verified to the documented extent; audio and Virgo retain plan-limited or owner-decision exceptions. Use the closeout register; do not claim a portfolio-wide security baseline. |
+| 7 | GitHub Actions and CI | **Applied where meaningful:** YOPY, Netvis3d, and audio have verified CI/security workflows. Virgo has no application stack or meaningful test commands yet, so no placeholder workflow is to be added. |
+| 8 | Testing and quality | **Applied per repository:** use existing test/quality evidence and only address documented carry-forwards. No flagship repository is being selected. |
+| 9 | Releases and publishing | **Not started as a portfolio objective:** add releases or publishing only where a repository has a release-worthy artifact and a verified delivery process. |
+| 10 | GitHub CLI and APIs | **Not started:** select a repeatable real maintenance task before introducing automation. |
+| 11 | Repository Auditor | **Deferred:** requirements PR #6 is open for owner review; implementation is not authorized. |
+| 12 | Open source and final review | **Future:** pursue a suitable contribution when scope and timing permit; verify improvements from existing evidence rather than restarting all audits. |
 
 ## Completion criteria
 
