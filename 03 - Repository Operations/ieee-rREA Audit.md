@@ -77,3 +77,64 @@
 - Highest-risk finding: fake authentication flow combined with publicly exposed weak credential digests.
 - Highest-value improvement: establish an explicit prototype-vs-production scope, then remove fake authentication and repair the broken application entry/navigation.
 - Next gate: confirm intended product scope before implementation. No remediation PR should be created until that scope is clear.
+
+
+## Deep inspection — complete `pages/` tree (2026-12-20)
+
+The complete recursive tree was inspected, not only the page entry points. `pages/` contains **38 tracked files**:
+- 7 HTML pages: landing, combined login/register, dashboard, editor, profile, settings, templates.
+- 8 SCSS source files.
+- 14 CSS files (including duplicated `dist/` outputs).
+- 8 source maps.
+- 1 public `users.json` file.
+- There are **no standalone JavaScript or TypeScript files anywhere in the repository**. The behavior that exists is limited to inline scripts in HTML pages.
+
+### Page-by-page behavior and routing
+
+| Page | Intended role | Observed implementation | Result |
+|---|---|---|---|
+| `pages/index.html` | ReportAssist landing page | Feature/marketing content and links into the auth page. Loads both `style.css` (missing) and `landing.css` (present). | Landing page can receive styling from `landing.css`, but also requests a broken stylesheet. |
+| `pages/signup.html` | Login and registration | Two cards switched by inline JS. Both forms prevent normal submission; buttons redirect directly to the dashboard. No form action, backend request, account creation, session, or persistence. | Visual-only authentication mock. |
+| `pages/dashboard/dashboard.html` | Project dashboard | Hard-coded project cards and user identity; GSAP animations. Cards link to the editor. Search, project management and account state are not implemented. “New Report” links to missing `pages/main/index.html`. | Static dashboard mock. |
+| `pages/main/projet.html` | Academic report editor | Static editor layout, outline, toolbar, sample media, LaTeX modal markup. Calls undefined `exportPDF`, `logout`, `loadSection`, `formatDoc`, `openLatexModal`, `closeLatexModal`, and `insertLatex`. Save has no handler; Image/Table controls have no implementation. KaTeX CSS is loaded, but KaTeX JavaScript is not. | Editor is not functionally implemented. |
+| `pages/templates/templates.html` | Template gallery | Hard-coded PFE, internship, and IEEE-paper cards. Filter buttons have no listeners. `startWithTemplate` exists, but redirects to missing `pages/templates/index.html?template=...`. Calls missing `../auth.js` / `checkLogin()`. | Gallery renders, but filter/use-template flow is broken. |
+| `pages/profile/profile.html` | User profile and writing statistics | Hard-coded “Student User” profile, statistics and recent activity. Calls missing `../auth.js` / `checkLogin()`. Edit Profile and Change Password buttons have no handlers. | Static profile mock; no account data or editing. |
+| `pages/settings/settings.html` | Report preferences | Static settings controls. Calls missing `../auth.js` / `checkLogin()`. `saveSettings()` only displays an alert and stores nothing. | Settings are not persisted or applied to the editor. |
+
+### Routing and asset resolution — expanded result
+
+The following internal targets do not exist in the committed tree:
+- `pages/index.html` → `pages/style.css`.
+- `pages/dashboard/dashboard.html` → `pages/main/index.html` (“New Report”).
+- `pages/main/projet.html` → `pages/main/help.html`.
+- `pages/profile/profile.html`, `pages/settings/settings.html`, `pages/templates/templates.html` → `pages/auth.js`.
+- Template selection redirects to `pages/templates/index.html`, which is absent.
+- Root `index.html` requests `/index.css` and `/index.tsx`; neither exists.
+
+The login/register redirect to `pages/dashboard/dashboard.html` and dashboard project-card links to `pages/main/projet.html` do resolve, but that only proves navigation between static pages, not authentication or report functionality.
+
+### Security and data review
+
+- `pages/users.json` is served from the public repository and contains two demo usernames with unsalted SHA-256 digests. The digests match the trivial strings `admin` and `secret`; SHA-256 is not a password-storage scheme. There is no code consuming this JSON, so it is not an operative authentication database. Nevertheless, it must not be repurposed as one, and neither demo password should be reused anywhere.
+- All profile, role, account, project, activity and statistics values are hard-coded demonstration content. No user-specific access control exists. Every HTML page can be opened directly.
+- No backend, API endpoint, database, server-side session, cookie handling, authorization check, or data persistence layer exists in the repository.
+- No API key or backend secret was identified in the inspected tracked files. This is a source-tree observation, not a credential-scanning result.
+- External runtime resources include Google Fonts, Font Awesome, GSAP, Tailwind CDN, KaTeX, ESM.sh React/ReactDOM and `@google/genai`, UI Avatars, Picsum and Transparent Textures. Availability and integrity therefore depend on third parties. The root React scaffold's imports do not make it a working application because its entry modules are absent.
+
+### Frontend quality and build hygiene
+
+- Only `settings.scss` and `templates.scss` define explicit responsive breakpoints. The other six SCSS files have no `@media` rules; mobile behavior needs a deliberate pass.
+- The source SCSS and checked-in CSS are not governed by a build script, package manifest, lockfile, or documented Sass command.
+- Multiple alternate `dist/` CSS files are committed alongside the CSS actually referenced by pages. Their blob hashes and byte lengths differ from the corresponding non-dist files; the HTML pages inspected reference the non-dist files. Treat the alternate outputs as duplicate/unverified build artifacts until a single authoritative build process is defined.
+- Source maps are committed for several CSS files. The repository also contains a zero-byte root `test.drawio` file.
+- Form labels are not programmatically associated with their inputs, and the form fields lack `name` attributes. The UI should receive a semantic/accessibility review if retained.
+
+### Revised product conclusion
+
+The evidence supports classifying this repository as an **unfinished static frontend prototype for an academic report assistant**, not as a functioning platform and not as an application with implemented AI. The root `ReportGenius AI` React scaffold and the `ReportAssist` static pages are two inconsistent entry-point concepts. The visible pages communicate a useful product idea—academic report drafting with templates, LaTeX, profile/preferences and PDF export—but most of those workflows are mock UI.
+
+**Recommended direction for this audit:** retain it as a frontend prototype and make that scope explicit. Do not introduce a backend, authentication service, database, or AI integration merely to make the UI appear complete. First consolidate the entry point and branding, remove the unused credential file, repair navigation, either implement or clearly disable dead controls, document the prototype boundary and external dependencies, establish one Sass/CSS build path, and add static validation plus branch governance. A production platform would be a separate, explicitly scoped engineering project with its own requirements and threat model.
+
+### Verification boundaries
+
+This was a complete remote source-tree/static review of all 38 files under `pages/` plus root README, root entry point and license. It was not a browser execution, accessibility audit, dynamic penetration test, deployment test, dependency vulnerability scan, or secret scan. The findings describe committed source, not a claim about any local uncommitted copy or external deployment.
