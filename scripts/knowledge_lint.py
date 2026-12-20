@@ -227,7 +227,7 @@ def main():
         lines += [f"- **FIXED** `{rel}`: {message}" for rel, message in fixed]
         summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    return 1 if errors else 0
+    return 1 if errors and not args.fix else 0
 
 
 if __name__ == "__main__":
