@@ -1,4 +1,5 @@
 # Virgo — Dashboard
+<!-- knowledge-state: project_phase=3; phase_status=in_progress -->
 
 > Operating dashboard for improving the user's real GitHub presence, repository engineering, security practices, and GitHub mastery through verifiable work.
 
