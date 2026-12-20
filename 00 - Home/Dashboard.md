@@ -76,7 +76,7 @@ The issue templates are repository-governance tooling for `Rayenbouzaien/virgo`,
 
 ## Current next action
 
-Validate the merged issue forms in GitHub's New Issue UI, verify private vulnerability reporting availability, and record the outcome. Continue the Stage 1 PRD/architecture work and reconcile PR #6; it remains open and unmerged.
+The issue forms are owner-confirmed working. Security reporting must use a trusted private channel because GitHub private vulnerability reporting is unavailable for this private repository. Continue the Stage 1 PRD/architecture work and reconcile PR #6; it remains open and unmerged.
 
 ## Knowledge navigation
 
