@@ -180,7 +180,7 @@ Every commit that changes `Rayenbouzaien/virgo` must have a dedicated historical
 
 Each record must contain:
 1. A concise title that summarizes the actual change.
-2. The full 40-character commit SHA and commit date in UTC.
+2. The full commit object ID exactly as returned by GitHub, without truncation, and the commit date in UTC. Do not hard-code an assumed hash length; this repository currently returns 64-character commit IDs.
 3. A precise change type (for example: feature, fix, refactor, documentation, architecture, security, CI/CD, dependency, configuration, or merge).
 4. The repository and canonical commit link.
 5. A factual summary of the diff and all changed paths.
