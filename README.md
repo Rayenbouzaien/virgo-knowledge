@@ -17,6 +17,10 @@ Clone `Rayenbouzaien/virgo-knowledge`, then open the cloned `virgo-knowledge` di
 - [[07 - Templates/Repository README Template]] — reusable standards
 - [[08 - Work Items/GitHub Repository Auditor]] — practical portfolio project
 
+## Automated knowledge quality
+
+The vault runs a GitHub Actions consistency linter for Obsidian links, relative Markdown links, duplicate headings, and canonical current-state markers. See [[00 - Home/Knowledge Consistency Lint]] for the rule catalogue and safe auto-fix boundaries.
+
 ## Working principles
 1. Verify current GitHub capabilities against official documentation.
 2. Prefer practical implementation and evidence over checklists alone.
