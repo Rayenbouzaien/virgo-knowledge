@@ -1,31 +1,33 @@
-# GitHub Domain Map
+# VIRGO — GitHub and Engineering Capability Map
 
-| Domain | Capabilities to master | Evidence |
+| Domain | VIRGO capability | Evidence |
 |---|---|---|
-| Engineering process | PStack task routing, inspection, root-cause analysis, design, TDD, verification, adversarial review, and evidence synchronization | [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]]
-| Identity | Profile, bio, pinned repositories, contribution activity | Profile review |
-| Repositories | Visibility, README, license, topics, templates, archive | Repository audit |
-| Collaboration | Issues, labels, milestones, Projects, Discussions | Managed backlog |
-| Git workflow | Branches, pull requests, reviews, tags | Merged PR history |
-| Automation | Actions, reusable workflows, scheduled jobs | Successful workflow runs |
-| Quality | Tests, lint, coverage, dependency review | Required checks |
-| Security | 2FA, rulesets, secret scanning, Dependabot, CodeQL | Security settings and alerts |
-| Delivery | Releases, changelog, packages, Pages | Tagged release / published docs |
-| Automation interfaces | GitHub CLI, REST API, GraphQL API | Reproducible script |
-| Community | CONTRIBUTING, CODE_OF_CONDUCT, issue templates | Maintainer-ready repository |
+| Repository discovery | Repositories, branches, permissions, metadata, topics, ownership | GitHub API snapshots |
+| Source intelligence | Languages, project structure, manifests, build tools, dependency graphs | Repository scan tied to commit |
+| Collaboration | Issues, labels, pull requests, reviews, approvals | GitHub resource state |
+| Git workflow | Branch strategy, protected refs, commits, tags | Branch/ref and ruleset evidence |
+| CI/CD | Actions, reusable workflows, external CI integrations, deployment workflows | Workflow definitions and runs |
+| Quality | Tests, lint, type checks, coverage, builds, compatibility checks | Results tied to exact commit |
+| Security | Secrets handling, dependency advisories, code scanning, token permissions, supply chain | Security evidence and permission scope |
+| Maintenance | Dependency, runtime, action, and tool updates | Version and advisory evidence |
+| Delivery | Releases, artifacts, deployment environments, rollback | Release/deployment records |
+| Observability | Workflow failures, deployment health, drift, operational alerts | Timestamped health and event data |
+| Governance | Project profiles, policies, risk tiers, approval records | Versioned policy and audit trail |
 
-## Feature selection rule
-Use a feature when it solves a real maintenance, quality, security, collaboration, or discoverability problem. Do not enable features merely to make a repository look sophisticated.
+## Selection rule
+
+A GitHub feature or external integration belongs in VIRGO only when it supports a defined product requirement. Do not enable or automate features merely to make the platform appear sophisticated.
 
 ## Engineering execution
 
-Use [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]] to execute work in any domain. This map defines capability areas; PStack defines the engineering process used to change or verify them.
+Use [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]] for implementation and maintenance. This map defines capability areas; PStack defines the engineering process and quality gates.
 
 ## Connected notes
-- [[../01 - Roadmap/12-Week Roadmap|12-week roadmap]] — learning sequence.
-- [[../03 - Repository Operations/Repository Audit|Repository audit]] — turns domains into review criteria.
-- [[../04 - Automation and CI-CD/Workflow Catalogue|Workflow catalogue]] — automation in practice.
-- [[../05 - Security/Security Baseline|Security baseline]] — security in practice.
-- [[../06 - Learning/Official Resources|Official resources]] — documentation sources.
-- [[../08 - Work Items/GitHub Repository Auditor|GitHub Repository Auditor]] — automates selected checks.
-- [[../00 - Home/Virgo Project Map|Project map]]
+
+- [[../01 - Roadmap/12-Week Roadmap|Product development roadmap]]
+- [[../03 - Repository Operations/Repository Audit|Target-project onboarding checklist]]
+- [[../04 - Automation and CI-CD/Workflow Catalogue|CI/CD catalogue]]
+- [[../05 - Security/Security Baseline|Security baseline]]
+- [[../06 - Learning/Official Resources|Official resources]]
+- [[../08 - Work Items/VIRGO Platform Build|VIRGO platform work item]]
+- [[../00 - Home/Virgo Project Map|Product and capability map]]
