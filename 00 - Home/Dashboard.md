@@ -69,6 +69,12 @@ Phase 2 already included repository-by-repository audits, cleanup, remediation, 
 
 **Immediate execution rule:** choose the next concrete task from the existing Phase 2 carry-forward register, using current live evidence only to confirm that task is still actionable. Do not ask the user to repeat prior decisions or redo completed work.
 
+## Phase 3 execution checkpoint — 2026-12-20
+
+**Completed:** live review of the five Netvis3d Dependabot PRs (#3–#7). All five are currently mergeable and each has successful CI and Security workflow runs. All remain open and unmerged pending explicit user authorization. The detailed evidence is recorded in [[../03 - Repository Operations/Netvis3d Audit|Netvis3d Audit]] and the carry-forward state is updated in the [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]].
+
+**Next gate:** obtain the user's explicit merge decision; do not merge automatically.
+
 ## Knowledge navigation
 
 - [[Execution Strategy and Operating Rules]]
