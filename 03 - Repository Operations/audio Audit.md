@@ -1,5 +1,22 @@
 # audio — Repository Audit
 
+## Current status — rechecked 2026-12-20
+
+**Disposition:** Implementation and owner-reported functional acceptance complete; repository governance exceptions carried forward.
+
+Live GitHub recheck:
+- Private repository, default branch `main`.
+- PR #1 is closed and merged; merge commit `eafca5e7f451b72b6c47d794d17ea84c65515f20`.
+- Post-merge Static validation run #50638218287 completed successfully.
+- No open issues or pull requests.
+- Two branches remain: `main` and `fix/media-lifecycle-recording`; neither reports protected. The feature branch is a merged-PR branch and was not deleted.
+- Repository description and topics are unset; no license is declared.
+- Private-repository rulesets endpoint returned HTTP 403 with GitHub's message that GitHub Pro or public visibility is required. No ruleset/branch protection was configured.
+- Advanced Security settings (including secret scanning and push protection) were not independently verified.
+- Both browser pages were accepted by the owner in their browser. This is owner-confirmed runtime evidence, not independently reproduced by this audit.
+
+**Phase 2 disposition:** Implementation, merge, owner-reported browser acceptance, and post-merge static CI are complete. Carry forward the Advanced Security setting review, private branch-governance limitation, and owner decisions on license/description/topics. No license or metadata values are inferred. Do not call the repository fully security-cleared. The detailed dated chronology below is historical; this block is the current status.
+
 **Repository:** [Rayenbouzaien/audio](https://github.com/Rayenbouzaien/audio)  
 **Audit started:** 2026-12-19  
 **Audit phase:** Initial inventory and static source review  
