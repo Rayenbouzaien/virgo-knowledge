@@ -1,5 +1,22 @@
 # Repository Audit — PRO-PFE-YOPY
 
+## Current status — rechecked 2026-12-20
+
+**Disposition:** Phase 2 checkpoint complete; explicitly accepted follow-ups remain.
+
+Live GitHub recheck:
+- Public repository, default branch `main`; `main` reports protected.
+- No open issues and no open pull requests at recheck.
+- Eleven branches are present; only `main` reports protected. The other ten branch refs are unprotected.
+- Repository description is unset and topics are empty.
+- Main protection ruleset `main-protection` (ID `29982280`) is active. It requires PRs and review-thread resolution and enforces CodeQL/code-quality thresholds, but does **not** require CI status checks.
+- The prior history cleanup evidence covers the branch tips inspected at that time. Current branch tips have not all been independently checked for rewritten-history residue; do not claim all refs are clean.
+- Previous CI evidence includes 118 JavaScript tests, 72 PHP tests with 3 warnings, and 82 Python tests. The dependency-refresh workflow reported npm audit 0 vulnerabilities, while a later broad CI snapshot recorded 18 moderate npm development/test advisories. Re-run a fresh dependency audit before making a current dependency-clean claim.
+
+Carry-forward items remain as explicitly deferred by the owner: PHPUnit warning/coverage work, historical GitHub cache and PR-ref review, broader SQL injection coverage beyond the three authenticated endpoints tested at risk 1 / level 1, and full branch-tip/history verification. The SQLMap result is limited to its documented endpoints and low-intensity settings.
+
+This is a checkpoint disposition, not a vulnerability-free or fully security-cleared declaration. See the dated sections below for the original evidence and remediation chronology.
+
 **Status:** In progress — security and repository-hygiene remediation completed; application-level audit pending  
 **Audit date:** 2026-12-18  
 **Repository:** [Rayenbouzaien/PRO-PFE-YOPY](https://github.com/Rayenbouzaien/PRO-PFE-YOPY)  
