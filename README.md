@@ -27,6 +27,7 @@ Every AI agent, coding agent, coordinator, and subagent must read root `AGENTS.m
 - `05 - Security/Security Baseline.md` — security and supply-chain controls.
 - `06 - Learning/Official Resources.md` — primary technical documentation.
 - `07 - Templates/Repository README Template.md` — reusable documentation template.
+- `07 - Architecture/Stage 1 Architecture Arena Decision Baseline.md` — recommended Stage 1 architecture direction and decision register (awaiting owner review).
 - `08 - Work Items/` — VIRGO implementation work items.
 - `09 - Logs/Index.md` — chronological index of VIRGO software-repository commits; each commit has its own detailed log note.
 
