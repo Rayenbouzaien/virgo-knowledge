@@ -109,3 +109,66 @@ Keep the scope proportionate to two small standalone browser tools.
 - [[Repository Audit|Repository audit checklist]]
 - [[GitHub Account Repository Inventory|Retained repository inventory]]
 - [[../00 - Home/Dashboard|Virgo dashboard]]
+
+
+## 7. Expanded audit and remediation checkpoint — 2026-12-20
+
+### Additional repository configuration evidence
+
+| Area | Result |
+|---|---|
+| Existing open issues | None returned by repository-scoped open-issue search |
+| Existing pull requests before remediation | None returned by repository-scoped PR search |
+| Releases | Empty release list |
+| Tags | Not independently verified; connector rejected the tags endpoint |
+| Topics | Empty in repository metadata |
+| Description | Missing |
+| Main branch | `protected: false` verified by branch API |
+| Rulesets | Rulesets API returned HTTP 403: GitHub Pro or public visibility required for this private repository; do not infer a ruleset inventory from that denied response |
+| Workflow state | New `Static validation` workflow is active on the remediation branch |
+| License | None declared |
+| Dependencies | No dependency manifest or third-party runtime library found in the initial root inventory |
+| Advanced Security | Secret scanning, push protection, Dependabot alerts, and code-scanning settings not independently verified |
+
+The repository remains private. No visibility, licensing, branch-protection, or Advanced Security settings were changed. The existing `main` branch remains unprotected according to the branch endpoint. The integration does not expose the required administration write capability to configure protection.
+
+### Remediation branch and pull request
+
+- Created branch: `fix/media-lifecycle-recording`; `main` was not modified directly.
+- Opened PR [#1 — fix: harden ASCII media rendering and recording](https://github.com/Rayenbouzaien/audio/pull/1).
+- Latest verified head: `54ea3db1a7d305a2a25302acf73e4bbda4382f48`.
+- PR state: open, ready for review, mergeable; not merged.
+- Files changed: `.github/workflows/validate.yml`, `README.md`, `atov.html`, `index.html`, and `scripts/validate.py`.
+
+### Implemented changes
+
+1. Fixed both recording download controls by creating and clicking a temporary anchor instead of assigning download attributes to buttons.
+2. Corrected audio analyser resampling so the full 1024-sample buffer is mapped across the configured grid, including grids larger than the source buffer.
+3. Kept a single Web Audio media-element source node for the page lifetime and reused it when selecting another file.
+4. Added the source audio track to the audio visualizer's recorded WebM output.
+5. Replaced mixed timer/animation-frame loops with cancellable, FPS-throttled requestAnimationFrame loops.
+6. Reused the video sampling canvas/context across frames.
+7. Added cleanup for media object URLs, webcam tracks, recording tracks, audio graph connections, and render loops.
+8. Added explicit status handling for unsupported media APIs, playback/permission failures, and recorder errors; recording restart is serialized while a recorder is stopping.
+9. Required active video rendering before recording.
+10. Added README instructions, browser/API requirements, privacy/data-handling notes, recording limitations, and known limitations.
+11. Added a dependency-free validator for HTML5 document structure, required control IDs, duplicate IDs, external script imports, regression guards, and inline JavaScript syntax.
+12. Added a minimal GitHub Actions workflow with read-only contents permission and a full-SHA-pinned checkout action.
+
+### Automated verification
+
+- Latest workflow run [#50637379281](https://github.com/Rayenbouzaien/audio/actions/runs/50637379281) passed on the latest PR head `54ea3db1a7d305a2a25302acf73e4bbda4382f48`.
+- Verified job: `HTML and JavaScript validation`; all steps completed successfully.
+- Earlier PR workflow runs #50637231655, #50637262648, and #50637355297 also passed on earlier heads; run #50637379281 is the current acceptance evidence.
+- CodeRabbit had begun processing the ready-for-review PR; no completed line-by-line review result was available at the last check.
+
+### Outstanding acceptance gates
+
+- **Browser runtime:** not executed in this environment. Manually test audio selection/playback/pause, waveform and spectrum, WebM recording with audio, and downloaded file playback.
+- **Video runtime:** test local video, webcam permission, render start/stop, recording, downloaded WebM playback, and verify the webcam indicator turns off after Stop & Release Media.
+- **Console:** check both pages for uncaught errors during those flows.
+- **Security settings:** confirm whether GitHub secret scanning, push protection, and other Advanced Security controls are available/enabled for this private repository.
+- **Branch governance:** `main` remains unprotected; GitHub rulesets endpoint was denied because this private repository requires GitHub Pro or public visibility for that feature. Decide whether to keep private and upgrade, or retain the current risk with documented controls.
+- **License and metadata:** owner decision still required for a license; description and topics remain unset.
+
+Do not merge PR #1 or mark the repository audit complete until the browser acceptance gates are completed or explicitly deferred by the owner. The static CI pass is not evidence of working browser media APIs or codec compatibility.
