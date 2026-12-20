@@ -57,7 +57,15 @@ The phases are outcome-driven, not fixed calendar deadlines. Their order may be 
 
 ## Operating rules for the assistant
 
-These rules are mandatory for all Virgo work:
+These rules are mandatory for all Virgo work. The detailed engineering lifecycle, playbook routing, evidence vocabulary, and quality gates are defined in [[PStack Engineering Protocol]] and are mandatory for every engineering task:
+
+- Classify and route the task to the closest PStack playbook.
+- Inspect the real repository and establish a baseline before editing.
+- Diagnose root cause and define acceptance criteria before implementation.
+- Implement the smallest robust change; use TDD where applicable.
+- Verify applicable tests/builds/security/runtime behavior and review the full diff adversarially.
+- Synchronize documentation and knowledge records, fetch back every write, and report exact evidence.
+- Never claim completion for unverified work.
 
 1. **Obsidian is the project memory and source of truth.** Consult the relevant notes in `virgo-knowledge` before proposing or executing project work. Do not rely only on recent chat context.
 2. **Record decisions in Obsidian.** When the user establishes or changes the objective, scope, priority, workflow, or a meaningful decision, update the relevant knowledge note in `virgo-knowledge`.
@@ -88,6 +96,7 @@ These rules are mandatory for all Virgo work:
 - `ieee-rREA` was retired by deletion; its historical audit remains preserved.
 - `virgo-knowledge` is the authoritative internal record and must be synchronized after meaningful work.
 - Phase 3 was explicitly authorized by the user on 2026-12-20. It is Repository Improvement & Engineering Standards, not another cleanup, audit, flagship-selection, or baseline phase.
+- PStack is the mandatory default engineering methodology. See [[PStack Engineering Protocol]].
 - Phase 3 execution must begin from the approved/actionable carry-forward items in the Phase 2 Closeout and Exception Register. Do not repeat completed audits or remediation. Distinguish approved, decision-required, blocked, and deferred work.
 - Do not start the Repository Auditor or Taurus without an explicit request.
 
