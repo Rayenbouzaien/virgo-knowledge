@@ -1,4 +1,12 @@
-# GitHub Security Baseline
+# VIRGO — Security and Supply-Chain Baseline
+
+## VIRGO platform security
+- [ ] Threat model covers GitHub integration, control plane, runners, target repositories, package registries, and deployment environments.
+- [ ] Use least-privilege, scoped credentials; avoid collecting secret values.
+- [ ] Isolate execution per target project and treat repository content and pull-request code as untrusted input.
+- [ ] Record policy decisions and automation actions in an auditable event trail.
+- [ ] Define credential storage, rotation, retention, and revocation.
+- [ ] Define safe failure behavior when GitHub, runners, registries, or deployment targets are unavailable.
 
 ## Account security
 - [ ] Enable two-factor authentication.
@@ -27,6 +35,13 @@
 ## Engineering process
 
 Apply [[../00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]] to every security change: establish the current state and evidence, map permissions and blast radius, prefer least privilege, test the behavior, adversarially review the diff, and re-fetch the setting or workflow to verify the outcome. Report inaccessible controls as unknown or blocked, never as disabled.
+
+## Cross-project safety
+- [ ] Every target has a verified project profile and explicit automation authorization.
+- [ ] Cross-project dependencies and shared infrastructure are included in blast-radius analysis.
+- [ ] Updates are compatibility-assessed and tested in isolation before promotion.
+- [ ] High-impact operations require human authorization and a tested recovery plan.
+- [ ] A passing scan or workflow is not represented as proof that a project is fully secure or defect-free.
 
 ## Operational rule
 Feature availability can depend on repository visibility, organization policy, and GitHub plan. Verify current availability in GitHub settings and official documentation rather than assuming every control is enabled.
