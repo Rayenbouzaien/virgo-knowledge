@@ -44,14 +44,14 @@ It is not the first task and must not displace profile improvement, repository i
 | 1 | GitHub profile, inventory, and approved cleanup | Accurate professional presentation; complete inventory; user-approved cleanup — complete |
 | 2 | Manual repository audits and evidence-based remediation checkpoints | Retained repositories assessed; approved remediation, tests, PRs, CI/security work, and controlled exceptions recorded — closed with controlled exceptions |
 | 3 | Repository improvement and engineering standards | Apply remaining approved carry-forward improvements and establish fit-for-purpose documentation, setup, testing, quality, security, and maintenance practices across suitable repositories |
-| 4 | Git and collaboration workflow | Branching, commits, pull requests, reviews, Issues, and Projects practiced on real work |
-| 5 | Security governance | Account and repository security controls reviewed, configured where available, and verified; unknown/plan-blocked states remain explicit |
-| 6 | CI/CD and engineering quality | Tests, linting, quality gates, and GitHub Actions applied to suitable repositories where not already implemented |
-| 7 | Delivery and publishing | Releases, versioning, packages, Pages, and documentation publishing where useful |
-| 8 | GitHub automation | CLI, REST/GraphQL API, and repeatable automation tasks |
-| 9 | Repository Auditor | Build and test an evidence-based auditor using the manual audit experience |
-| 10 | Advanced GitHub and open source | Apps, webhooks, contribution workflows, and advanced repository management |
-| 11 | Continuous review | Verify improvements, revisit due exceptions, and update the learning plan |
+| 4 | Git and collaboration workflow | Build on completed branch/PR/review practice; close only remaining useful Issues/Projects workflow gaps, including the documented Virgo issue #4. |
+| 5 | Security governance | Close only the unresolved controls and owner decisions in the Phase 2 exception register; preserve unknown/plan-blocked states. Do not repeat completed security work. |
+| 6 | CI/CD and engineering quality | Fill documented CI/test gaps only where a real stack and meaningful commands exist; do not add placeholder workflows. |
+| 7 | Delivery and publishing | Add releases, versioning, packages, Pages, or documentation publishing only where a repository has a release-worthy artifact. |
+| 8 | GitHub automation | Automate a demonstrated repetitive maintenance task using CLI/API; do not build speculative automation. |
+| 9 | Repository Auditor | Deferred supporting project; implementation requires the user's explicit resumption and a validated design. |
+| 10 | Advanced GitHub and open source | Explore apps, webhooks, contribution workflows, and advanced repository management when they solve a real need. |
+| 11 | Continuous review | Revisit due exceptions and verify actual improvements without repeating completed audits. |
 
 The phases are outcome-driven, not fixed calendar deadlines. Their order may be adjusted only when a real dependency justifies it.
 
