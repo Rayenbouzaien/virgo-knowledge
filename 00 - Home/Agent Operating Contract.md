@@ -36,7 +36,7 @@ The coordinator and every subagent must independently perform this bootstrap. A 
 2. Read this contract.
 3. Read [[Dashboard]] and [[Execution Strategy and Operating Rules]].
 4. Read [[PStack Engineering Protocol]] when the task is engineering, technical investigation, repository maintenance, security, testing, or automation.
-5. Identify the active phase and current task state. For Phase 3, read the [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]] first; do not restart Phase 1 or Phase 2.
+5. Identify the current VIRGO product stage and task state from the Dashboard and roadmap. The former GitHub profile/inventory/manual-audit phases belong to a superseded portfolio-workspace scope; do not resume them as the current VIRGO product roadmap.
 6. Read only the relevant repository audit, decision, architecture, work-item, and evidence notes needed for the assigned scope.
 7. Inspect live repository/issue/PR/workflow state before acting on an external resource. Use the live state to refresh the specific item, not to restart completed audits.
 8. Record the task's source notes, current state, constraints, and acceptance criteria in the coordinator's task brief.
