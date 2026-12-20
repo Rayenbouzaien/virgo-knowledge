@@ -146,3 +146,12 @@ The initial connected listing returned 30 unique repositories: 21 public and 9 p
 - Public `pages/users.json` contains demo usernames and unsalted SHA-256 digests for trivial passwords. It is not used by a working auth system and must not be reused.
 - Final scope recommendation: preserve this as an explicitly labeled static frontend prototype; consolidate the conflicting root React scaffold and ReportAssist pages, remove credential material, repair/disable dead flows, document limitations, add reproducible static checks and protect main. Do not silently expand this into a backend project.
 - No repository code or settings were changed. See [[ieee-rREA Audit]] for full evidence and limits.
+
+
+## Repository #7 retirement — ieee-rREA deleted (2026-12-20)
+
+- The owner clarified that the intended project was a LaTeX-based academic report editor. After reviewing the actual repository and its 38-file static frontend prototype, the owner chose to create a different project instead of remediating this repository.
+- Owner confirmed the repository was gone. A fresh GitHub REST lookup of `Rayenbouzaien/ieee-rREA` returned HTTP 404 / Not Found, consistent with deletion.
+- Remove `ieee-rREA` from the active retained-repository queue. The historical audit remains preserved at [[ieee-rREA Audit]]; it is closed by retirement, not by implementation or production readiness.
+- The original inventory snapshot and historical classification are intentionally preserved. This entry records the later disposition and supersedes the earlier “Improve / retained” status.
+- Retained-repository count decreases from eight to seven. Do not count this retired repository as an active audit target.
