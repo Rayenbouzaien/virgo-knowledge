@@ -83,6 +83,57 @@ def resolve_markdown_link(source: Path, raw: str):
     return path.exists()
 
 
+def current_sections(text: str):
+    lines = text.splitlines()
+    starts = []
+    for index, line in enumerate(lines):
+        match = re.match(r"^(#{1,6})\\s+(.+)$", line)
+        if match and re.search(r"current (?:status|state|disposition|audit status)", match.group(2), re.I):
+            starts.append((index, len(match.group(1))))
+    for index, level in starts:
+        end = len(lines)
+        for cursor in range(index + 1, len(lines)):
+            heading = re.match(r"^(#{1,6})\\s+", lines[cursor])
+            if heading and len(heading.group(1)) <= level:
+                end = cursor
+                break
+        yield "\\n".join(lines[index:end])
+
+
+def contradiction_findings(text: str):
+    findings = []
+    for section in current_sections(text):
+        pr_states = {}
+        for line in section.splitlines():
+            for match in re.finditer(r"\\b(?:PR|pull request)\\s*#(\\d+)\\b", line, re.I):
+                number = match.group(1)
+                states = pr_states.setdefault(number, set())
+                lower = line.lower()
+                for state in ("open", "closed", "merged", "unmerged"):
+                    if re.search(rf"\\b{state}\\b", lower):
+                        states.add(state)
+        for number, states in pr_states.items():
+            if {"open", "closed"} <= states or {"merged", "unmerged"} <= states:
+                findings.append(f"PR #{number} has conflicting current-state claims: {', '.join(sorted(states))}")
+
+        phase_states = {}
+        for line in section.splitlines():
+            for match in re.finditer(r"\\bphase\\s*(\\d+)\\b", line, re.I):
+                number = match.group(1)
+                states = phase_states.setdefault(number, set())
+                lower = line.lower()
+                if re.search(r"\\bcomplete(?:d)?\\b|\\bclosed\\b", lower):
+                    states.add("complete")
+                if re.search(r"\\bin progress\\b|\\bunderway\\b", lower):
+                    states.add("in_progress")
+                if re.search(r"\\bnot started\\b|\\bnot begun\\b", lower):
+                    states.add("not_started")
+        for number, states in phase_states.items():
+            if len(states) > 1:
+                findings.append(f"Phase {number} has conflicting current-state claims: {', '.join(sorted(states))}")
+    return findings
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--fix", action="store_true",
@@ -135,6 +186,9 @@ def main():
             raw = match.group(1).strip().strip("<>")
             if not resolve_markdown_link(path, raw):
                 issues.append(("ERROR", "K011", rel, f"Broken or escaping relative Markdown link: ({raw})"))
+
+        for finding in contradiction_findings(text):
+            issues.append(("ERROR", "K040", rel, finding))
 
         headings = [h.strip().casefold() for h in HEADING_RE.findall(text)]
         seen = set()
