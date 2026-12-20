@@ -15,7 +15,7 @@ The log is about changes to the VIRGO software repository. Commits made only in 
 
 - [x] Create a dedicated `09 - Logs/` folder.
 - [x] Create one Markdown record for each identified VIRGO commit.
-- [x] Every record includes a descriptive title, full 40-character SHA, UTC date, change type, commit link, summary, changed paths, and historical PR/merge state.
+- [x] Every record includes a descriptive title, full commit object ID (untruncated; this repository currently returns 64-character IDs), UTC date, change type, commit link, summary, changed paths, and historical PR/merge state.
 - [x] Distinguish mainline/merged changes from unmerged PR branch proposals.
 - [x] Preserve historical records for changes later removed or superseded.
 - [x] Create a chronological `09 - Logs/Index.md` with all records and full hashes.
