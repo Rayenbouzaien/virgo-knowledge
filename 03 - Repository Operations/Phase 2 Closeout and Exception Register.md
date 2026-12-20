@@ -82,3 +82,18 @@ These items remain visible and must not be silently relabeled as complete:
 **Phase 2 is closed with controlled exceptions.** The account/profile and inventory/cleanup work is complete; the in-scope audit sequence has a documented disposition for every retained repository. The residuals above are carried forward as explicit owner decisions, plan limitations, or scheduled work.
 
 This is an operational phase closeout, not a blanket security approval. Future work must start from this register and update evidence before changing any status.
+
+
+## Phase 3 carry-forward status update — 2026-12-20
+
+### Netvis3d Dependabot PR review
+
+Live recheck supersedes the Phase 2 closeout snapshot that described PRs #3–#7 as non-mergeable. All five PRs are currently open, unmerged, and reported mergeable by GitHub. For each PR head, both the pull-request CI and Security workflow runs completed successfully:
+
+- #3 `pydantic-settings` `>=2.16.4` — CI passed; Security passed.
+- #4 `httpx` `>=0.29.0` — CI passed; Security passed.
+- #5 `rich` `>=15.0.0` — CI passed; Security passed.
+- #6 `pytest` `>=9.2.0` — CI passed; Security passed.
+- #7 `pytest-asyncio` `>=1.5.0` — CI passed; Security passed.
+
+**Current disposition:** technical review checkpoint complete; merge decision remains with the user. No PR was merged. Do not infer merge authorization from green checks or mergeability. See [[Netvis3d Audit|Netvis3d Audit]] for the detailed dated evidence.
