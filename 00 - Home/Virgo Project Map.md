@@ -16,6 +16,7 @@ flowchart TD
     V --> L["Official Resources"]
     V --> T["Reusable Templates"]
     V --> W["GitHub Repository Auditor"]
+    V --> PS["PStack Engineering Protocol"]
 
     H --> X
     H --> R
@@ -25,6 +26,7 @@ flowchart TD
     H --> S
     H --> W
     H --> P2["Phase 2 Closeout and Exception Register"]
+    H --> PS
 
     X --> R
     X --> O
@@ -46,6 +48,7 @@ flowchart TD
 ## Navigate the knowledge graph
 
 ### Project entry point
+- [[00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]] — mandatory engineering execution standard.
 - [[00 - Home/Dashboard|Dashboard]]
 - [[00 - Home/Execution Strategy and Operating Rules|Execution Strategy and Operating Rules]]
 
@@ -65,11 +68,11 @@ flowchart TD
 
 ## Current operational status
 
-Phase 2 is closed with controlled exceptions. The Dashboard and [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]] are the authoritative current status sources. Historical dated notes remain evidence, not a live task queue.
+**Phase 3 — Repository Improvement & Engineering Standards — is active.** Phase 1 is complete; Phase 2 is closed with controlled exceptions. The Dashboard, Execution Strategy, Roadmap, and [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]] define the current state. All engineering work follows [[PStack Engineering Protocol]]. Historical dated notes remain evidence, not a live task queue.
 
 ## How to read this map
 
-1. Start at the Dashboard and read the Execution Strategy.
+1. Start at the Dashboard and read the Execution Strategy and PStack Engineering Protocol.
 2. Follow the current phase in the Roadmap.
 3. Use the Domain Map to understand the GitHub capabilities relevant to that phase.
 4. Apply the relevant practices to the real GitHub account or a real repository.
