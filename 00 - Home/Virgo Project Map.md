@@ -1,90 +1,63 @@
-# Virgo — Project Map
+# VIRGO — Product and Capability Map
 
-> Central knowledge graph for the Virgo GitHub Mastery project. This note is both a navigable map and a seed for Obsidian's Graph View.
+## Product identity
 
-## Core graph
+VIRGO is the engineering operations, repository governance, and CI/CD platform for the 13-project collection. It is the first project and engineering foundation of that collection.
 
-```mermaid
-flowchart TD
-    V["Virgo — GitHub Mastery"] --> H["Dashboard"]
-    V --> X["Execution Strategy and Operating Rules"]
-    V --> R["12-Week Roadmap"]
-    V --> D["GitHub Domain Map"]
-    V --> O["Repository Operations"]
-    V --> A["Automation & CI/CD"]
-    V --> S["Security Baseline"]
-    V --> L["Official Resources"]
-    V --> T["Reusable Templates"]
-    V --> W["GitHub Repository Auditor"]
-    V --> PS["PStack Engineering Protocol"]
+VIRGO is not a shared application framework for the other projects. It is an independent platform that integrates with them through explicit repository profiles, permissions, policies, and automation boundaries.
 
-    H --> X
-    H --> R
-    H --> D
-    H --> O
-    H --> A
-    H --> S
-    H --> W
-    H --> P2["Phase 2 Closeout and Exception Register"]
-    H --> PS
+## Capability areas
 
-    X --> R
-    X --> O
-    R --> D
-    R --> O
-    R --> A
-    R --> S
-    D --> O
-    D --> A
-    D --> S
-    D --> L
-    O --> T
-    O --> W
-    A --> W
-    S --> A
-    L --> R
-```
+| Capability | Responsibility | Required evidence |
+|---|---|---|
+| Repository discovery | Identify repositories, branches, languages, tooling, workflows, and project boundaries | GitHub API/repository evidence |
+| Project profiles | Store verified per-project stack, commands, environments, dependencies, and owner constraints | Profile with source and timestamp |
+| Auditing | Evaluate code, architecture, dependencies, configuration, documentation, and security | Finding IDs, evidence, confidence, limitations |
+| Policy engine | Apply project-specific quality and risk policies | Versioned policy and decision trace |
+| CI/CD orchestration | Trigger and observe project-specific build, test, security, and delivery pipelines | Workflow run and commit identity |
+| Update intelligence | Detect outdated components and assess compatibility | Version evidence, advisory/changelog, impact report |
+| Remediation | Prepare bounded fixes in isolated workspaces/branches | Diff, issue/PR, test evidence |
+| Regression protection | Validate changed behavior and relevant integration boundaries | Test/build results tied to commit |
+| Delivery control | Gate promotion and deployment by risk and policy | Approval record, gate results, deployment record |
+| Operations and recovery | Detect failures, report degradation, and support rollback/recovery | Alerts, health checks, recovery evidence |
 
-## Navigate the knowledge graph
+## Conceptual flow
 
-### Project entry point
-- [[00 - Home/PStack Engineering Protocol|PStack Engineering Protocol]] — mandatory engineering execution standard.
-- [[00 - Home/Dashboard|Dashboard]]
-- [[00 - Home/Execution Strategy and Operating Rules|Execution Strategy and Operating Rules]]
+`Discover → Profile → Audit → Prioritize → Plan → Isolate → Change → Verify → Review → Promote → Observe → Recover`
 
-### Learning and planning
-- [[01 - Roadmap/12-Week Roadmap|12-Week Roadmap]]
-- [[02 - GitHub Domains/Domain Map|GitHub Domain Map]]
-- [[06 - Learning/Official Resources|Official Resources]]
+## Trust boundaries
 
-### Engineering practice
-- [[03 - Repository Operations/Repository Audit|Repository Audit]]
-- [[04 - Automation and CI-CD/Workflow Catalogue|Workflow Catalogue]]
-- [[05 - Security/Security Baseline|Security Baseline]]
+- GitHub identity and permissions.
+- VIRGO control plane and stored project metadata.
+- Per-project repository and workflow execution environments.
+- Secrets and credentials required by individual integrations.
+- External package registries, build services, deployment platforms, and notification channels.
+- Human approval boundary for consequential operations.
 
-### Reusable assets and implementation
-- [[07 - Templates/Repository README Template|Repository README Template]]
-- [[08 - Work Items/GitHub Repository Auditor|GitHub Repository Auditor]]
+These boundaries must be explicit in the architecture and threat model.
 
-## Current operational status
+## Design constraints
 
-**Phase 3 — Repository Improvement & Engineering Standards — is active.** Phase 1 is complete; Phase 2 is closed with controlled exceptions. The Dashboard, Execution Strategy, Roadmap, and [[../03 - Repository Operations/Phase 2 Closeout and Exception Register|Phase 2 Closeout and Exception Register]] define the current state. All engineering work follows [[PStack Engineering Protocol]]. Historical dated notes remain evidence, not a live task queue.
+1. Multi-project orchestration must not imply shared runtime or shared dependencies.
+2. Each repository gets a project-specific adapter/profile.
+3. Evidence must be traceable to repository, commit/ref, workflow run, timestamp, and tool version where applicable.
+4. Permission failures and missing data must remain unknown, not be misreported as failed controls.
+5. Changes must be isolated and attributable.
+6. Policy decisions must be explainable and auditable.
+7. Credentials must be least-privilege, scoped, and never stored in plaintext.
+8. High-impact operations require explicit authorization and a recovery plan.
+9. The platform must degrade safely when GitHub, package registries, runners, or deployment targets are unavailable.
 
-## How to read this map
+## Implementation boundary
 
-1. Start at the Dashboard and read the Execution Strategy and PStack Engineering Protocol.
-2. Follow the current phase in the Roadmap.
-3. Use the Domain Map to understand the GitHub capabilities relevant to that phase.
-4. Apply the relevant practices to the real GitHub account or a real repository.
-5. Record decisions, progress, evidence, and lessons in this knowledge base.
-6. Build software automation only when it supports a demonstrated need in the primary workstream.
+This map describes intended capability areas, not an approved component architecture. Select services, modules, databases, queues, runners, and frameworks only through an architecture decision backed by requirements and trade-off analysis.
 
-## Graph View setup
+## Connected notes
 
-For a useful global graph:
-- Open **Graph view** from the left ribbon, or use the command palette and search for **Open graph view**.
-- In Graph settings, enable **Arrows** and **Existing files only**.
-- Add a group for this project's notes using the folder path or a tag if you later add a common tag such as `#virgo`.
-- Use this note as the starting point; its wikilinks connect the project notes into Obsidian's native graph.
-
-> Mermaid shows the intended conceptual relationships. Obsidian's native Graph View is generated from the actual internal links between notes, not from Mermaid edges.
+- [[Dashboard]]
+- [[Execution Strategy and Operating Rules]]
+- [[PStack Engineering Protocol]]
+- [[../01 - Roadmap/12-Week Roadmap|Product development roadmap]]
+- [[../02 - GitHub Domains/Domain Map|Capability domain map]]
+- [[../04 - Automation and CI-CD/Workflow Catalogue|CI/CD catalogue]]
+- [[../05 - Security/Security Baseline|Security baseline]]
