@@ -2,55 +2,105 @@
 
 ## Product identity
 
-VIRGO is the engineering operations, repository governance, and CI/CD platform for the 13-project collection. It is the first project and engineering foundation of that collection.
+VIRGO is the engineering operations and repository-governance product being developed in `Rayenbouzaien/virgo`. It manages independent target repositories through explicit profiles, permissions, policies, and operational boundaries.
 
-VIRGO is not a shared application framework for the other projects. It is an independent platform that integrates with them through explicit repository profiles, permissions, policies, and automation boundaries.
+`Rayenbouzaien/virgo-knowledge` is a temporary internal development/operations vault, not a separate product. Keep global collection-wide project descriptions and roadmaps outside this vault.
 
-## Capability areas
+## V1 operating envelope — owner-ratified direction
 
-| Capability | Responsibility | Required evidence |
-|---|---|---|
-| Repository discovery | Identify repositories, branches, languages, tooling, workflows, and project boundaries | GitHub API/repository evidence |
-| Project profiles | Store verified per-project stack, commands, environments, dependencies, and owner constraints | Profile with source and timestamp |
-| Auditing | Evaluate code, architecture, dependencies, configuration, documentation, and security | Finding IDs, evidence, confidence, limitations |
-| Policy engine | Apply project-specific quality and risk policies | Versioned policy and decision trace |
-| CI/CD orchestration | Trigger and observe project-specific build, test, security, and delivery pipelines | Workflow run and commit identity |
-| Update intelligence | Detect outdated components and assess compatibility | Version evidence, advisory/changelog, impact report |
-| Remediation | Prepare bounded fixes in isolated workspaces/branches | Diff, issue/PR, test evidence |
-| Regression protection | Validate changed behavior and relevant integration boundaries | Test/build results tied to commit |
-| Delivery control | Gate promotion and deployment by risk and policy | Approval record, gate results, deployment record |
-| Operations and recovery | Detect failures, report degradation, and support rollback/recovery | Alerts, health checks, recovery evidence |
+- Local-first Windows application for one operator.
+- Local CLI first; no hosted service or inbound listener in V1.
+- GitHub is the initial provider.
+- Explicitly selected private repositories may be inspected read-only.
+- GitHub App installation is preferred; constrained fine-grained PAT fallback.
+- Operational logs: 30-day retention. Generated reports/evidence metadata: 90-day retention.
+- Minimal local reports; raw payloads not retained by default.
+- Operator-initiated export; external copies/backups are outside VIRGO deletion control.
 
-## Conceptual flow
+## Auditor V1 safety boundary
 
-`Discover → Profile → Audit → Prioritize → Plan → Isolate → Change → Verify → Review → Promote → Observe → Recover`
+Auditor V1 is proposed as a read-only GitHub API repository-state collector. It does not write to target repositories, dispatch workflows, trigger events, clone and execute target code, run target tests, scan a local workspace, or perform source-code analysis. AI and privileged actions are excluded.
+
+Evidence must preserve source/provenance, timestamps, limitations, and partial results. Permission failures and unavailable data must not be misreported as missing controls. `Unknown`, `Missing`, and `Not applicable` remain distinct.
+
+## Capability sequence
+
+| Sequence | Capability | Responsibility | Status |
+|---|---|---|---|
+| 0 | Architecture baseline | Requirements, threat model, domain model, integration contracts, ADRs, approval | In progress; owner approval pending |
+| 1 | Core foundation | Configuration, registry, operation lifecycle, authorization/policy boundary, evidence/report contracts | Proposed; detailed boundaries not yet approved |
+| 2 | Repository discovery | Discover selected repositories and collect basic repository metadata | First planned capability after core |
+| 3 | Read-only Auditor | Collect GitHub repository-state evidence and produce partial-result-safe audit output | V1 scope defined; contracts and implementation pending |
+| 4 | Deterministic rules/findings | Evaluate evidence against explicit rules and explain findings | Future slice; separate design/acceptance criteria required |
+| 5 | Evidence and reporting | Local report generation, retention, deletion, and operator-initiated export | Policy ratified; technical design/tests pending |
+| 6 | Further capabilities | Additional quality/maintenance capabilities under separate contracts and approvals | Deferred |
+| 7 | Hosting/augmentation | Hosted, multi-user, augmented, or expanded deployment models | Future review only |
+
+This sequence is a delivery proposal, not an authorization to implement.
+
+## Proposed logical architecture
+
+The current recommendation is a **local modular monolith**, not microservices or a distributed platform for V1.
+
+Candidate module groups:
+
+- **Core:** configuration, project/repository registry, operation lifecycle, authorization and policy, evidence management, reporting contracts.
+- **Capabilities:** repository discovery; read-only Auditor; later capabilities as separately bounded slices.
+- **Integrations:** reviewed first-party GitHub adapter bundled in-process.
+- **Interfaces:** local CLI first.
+- **Quality:** unit, contract, integration, regression tests, and CI validating VIRGO itself.
+
+The module dependency rules, domain entities/value objects, state transitions, persistence, error model, and capability/adapter contracts remain under architecture discussion. Do not treat this candidate map as an approved component design.
+
+## Incremental implementation and verification
+
+After explicit Stage 1 approval:
+
+`Core → capability slice → automated tests → CI validation → review/integration → next capability`
+
+- Introduce a minimal CI pipeline with the first core commits.
+- Define acceptance criteria and failure semantics before implementing each capability.
+- Add unit, contract, integration, and regression tests appropriate to each slice.
+- Require CI validation before integration and resolve failures rather than bypassing gates.
+- Update documentation and operational evidence after each accepted slice.
+
+The CI pipeline validates VIRGO's own codebase. It is not a target-repository workflow dispatcher and does not authorize CD or deployment.
+
+## Conceptual product flow
+
+`Discover → Profile → Audit → Evaluate → Report → (future approved capabilities) → Verify`
+
+The broader remediation, promotion, deployment, and recovery lifecycle is a future product direction, not part of the read-only Auditor V1 permission boundary.
 
 ## Trust boundaries
 
-- GitHub identity and permissions.
-- VIRGO control plane and stored project metadata.
-- Per-project repository and workflow execution environments.
-- Secrets and credentials required by individual integrations.
-- External package registries, build services, deployment platforms, and notification channels.
-- Human approval boundary for consequential operations.
-
-These boundaries must be explicit in the architecture and threat model.
+- Local operator and Windows host.
+- VIRGO process and local application-data directory.
+- GitHub identity, app installation/token, and API permission boundary.
+- Selected target repositories and their untrusted metadata/content.
+- Local reports and operator-initiated export destinations.
+- Human approval boundary for consequential future capabilities.
 
 ## Design constraints
 
-1. Multi-project orchestration must not imply shared runtime or shared dependencies.
-2. Each repository gets a project-specific adapter/profile.
-3. Evidence must be traceable to repository, commit/ref, workflow run, timestamp, and tool version where applicable.
-4. Permission failures and missing data must remain unknown, not be misreported as failed controls.
-5. Changes must be isolated and attributable.
-6. Policy decisions must be explainable and auditable.
-7. Credentials must be least-privilege, scoped, and never stored in plaintext.
-8. High-impact operations require explicit authorization and a recovery plan.
-9. The platform must degrade safely when GitHub, package registries, runners, or deployment targets are unavailable.
+1. Keep target repositories independent; do not impose a universal stack or test command.
+2. Use least-privilege GitHub access and read-only scopes for Auditor V1.
+3. Preserve evidence provenance, timestamp, source identity, and limitations.
+4. Keep permission errors, unavailable data, missing data, and not-applicable states distinct.
+5. Preserve valid partial results when independent collection operations fail.
+6. Do not execute target code or dispatch target workflows in Auditor V1.
+7. Minimize retained data and enforce the ratified retention/deletion policy.
+8. Do not let a finding authorize a target mutation.
+9. Keep future write-capable capabilities separately designed, approved, and gated.
 
-## Implementation boundary
+## Architecture status and open gates
 
-This map describes intended capability areas, not an approved component architecture. Select services, modules, databases, queues, runners, and frameworks only through an architecture decision backed by requirements and trade-off analysis.
+- The local-first Windows/single-operator direction and five V1 policy choices are owner-ratified.
+- The modular-monolith and candidate module map are recommendations, not a fully approved architecture.
+- Stage 1 approval remains pending; implementation is not authorized.
+- Windows host/runtime/credential feasibility and operational benchmarks remain outstanding.
+- Privacy implementation, access control, retention/deletion/export tests, and backup-boundary validation remain outstanding.
+- Exact GitHub endpoint permissions, domain conformance, and failure/partial-result contracts remain to be validated.
 
 ## Connected notes
 
