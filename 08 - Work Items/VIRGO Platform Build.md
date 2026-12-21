@@ -19,6 +19,7 @@ The authoritative product mission and safety invariants are in `Rayenbouzaien/vi
 7. Controlled merge/deployment gates and explicit approval boundaries.
 8. Post-change health verification, monitoring, and recovery support.
 9. Consolidated reporting with traceable evidence and honest unknown states.
+10. Failure-to-Check Automation: assess whether detected failures are deterministically checkable, propose and validate reusable linters/validators/tests/CI checks, and require owner approval before activation.
 
 ## Architecture questions to resolve
 
@@ -93,4 +94,4 @@ The PStack protocol is available, but the actual PStack playbook skill files wer
 
 ## Next action
 
-The issue forms are owner-confirmed working. Keep the security disclosure limitation documented: GitHub private vulnerability reporting is unavailable for this private repository; vulnerability details must be shared through a trusted private channel. The platform PRD v0.1.0 is drafted in VIRGO PR #9 (draft, open, unmerged). Next: review the PRD against the arena baseline and auditor requirements PR #6, complete the Stage 1 system context, domain model, logical architecture, threat model, and ADRs, then request owner approval. Do not merge PR #6 or PR #9 without explicit approval, and do not begin application implementation before Stage 1 approval.
+The issue forms are owner-confirmed working. Keep the security disclosure limitation documented: GitHub private vulnerability reporting is unavailable for this private repository; vulnerability details must be shared through a trusted private channel. The platform PRD v0.2.0 is drafted in VIRGO PR #9 (draft, open, unmerged). It now specifies Failure-to-Check Automation: propose and validate deterministic reusable checks from suitable failures; activation or enforcement requires explicit owner/maintainer approval. Next: review the PRD against the arena baseline and auditor requirements PR #6, complete the Stage 1 system context, domain model, logical architecture, threat model, and ADRs, then request owner approval. Do not merge PR #6 or PR #9 without explicit approval, and do not begin application implementation before Stage 1 approval.
