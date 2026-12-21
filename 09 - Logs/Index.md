@@ -78,6 +78,11 @@ Each log note records:
 
 | 2026-12-21 | Add Failure-to-Check Automation requirements | `2a6f571be48263b5f729e2e13b9ac8b256a3ba7ec18903efc4534cf3cccc3d8e` | Product requirements / capability definition | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-0853-2a6f571b]] |
 
+| 2026-12-21 | Add system context and logical architecture | `dda17e38bb450cccea90a9d7eb1ed1e0f6e0cfdf9c4b3257d39f06ad7c3400f1` | Architecture / documentation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-1020-dda17e38]] |
+| 2026-12-21 | Align PRD version with Failure-to-Check and architecture work | `3732f9f018d4b4aac68ec8efc44a5b747cdd4d09e6f708f2a079a79fafba8e09` | Product requirements / documentation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-1021-3732f9f0]] |
+| 2026-12-21 | Link Stage 1 architecture from product README | `18b9c4be5fb88a86ac964d94add63e2c80b970fb74c3eac63edc6064b0fd11d2` | Documentation / navigation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-1022-18b9c4be]] |
+| 2026-12-21 | Correct auditor specification link in architecture | `b81b05da748348e8f2261fe5448294890833e3699d9ee4f60f65b12ffd116f78` | Architecture / documentation correction | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-1024-b81b05da]] |
+
 ## Status conventions
 
 - **Merged / mainline:** accepted into the software repository's default branch.
