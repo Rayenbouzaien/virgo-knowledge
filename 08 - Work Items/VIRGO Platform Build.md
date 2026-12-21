@@ -19,6 +19,7 @@ The authoritative product mission and safety invariants are in `Rayenbouzaien/vi
 7. Controlled merge/deployment gates and explicit approval boundaries.
 8. Post-change health verification, monitoring, and recovery support.
 9. Consolidated reporting with traceable evidence and honest unknown states.
+10. Failure-to-Check Automation: assess whether detected failures are deterministically checkable, propose and validate reusable linters/validators/tests/CI checks, and require owner approval before activation.
 
 ## Architecture questions to resolve
 
@@ -65,9 +66,13 @@ Acceptance criteria:
 - [x] Owner confirmed that all four issue forms render and work in GitHub's New Issue UI.
 - [x] Removed the unavailable private-vulnerability-reporting contact link and documented trusted-private-channel disclosure handling for this private repository.
 
+## Stage 1 architecture arena outcome — 2026-12-20
+
+Recorded in [[../07 - Architecture/Stage 1 Architecture Arena Decision Baseline|Stage 1 Architecture Arena Decision Baseline]]. Recommended product category: modular, policy-driven, evidence-first Multi-Repository Engineering Operations and Governance Platform. Recommended logical architecture: central control plane, isolated execution capabilities, project-specific adapters, explicit authorization, and evidence pipeline. Auditor V1 is read-only GitHub repository-state inspection; source-code execution/analysis is deferred to a separately threat-modeled capability. Deterministic policy and automation form the correctness foundation; AI remains optional and constrained. No implementation language, framework, database, queue, hosting, runner model, or policy-engine implementation has been selected. The baseline is a recommendation awaiting owner review.
+
 ## First bounded product-definition deliverable
 
-Produce a product requirements document and architecture decision set covering actors and use cases, functional/non-functional requirements, trust boundaries and threat model, target-project onboarding, audit/evidence lifecycle, CI/CD and remediation lifecycle, risk tiers and approvals, failure isolation and recovery, and a reasoned technology selection.
+Produce and reconcile the product-facing PRD and logical architecture in `Rayenbouzaien/virgo`, covering actors/use cases, functional and non-functional requirements, system context, trust boundaries and threat model, project/repository domain model, audit/evidence lifecycle, CI/CD and remediation lifecycle, risk tiers and approvals, failure isolation/recovery, integration contracts, unresolved architecture decisions, and stage acceptance gates. Reconcile the existing auditor requirements PR #6 against the arena baseline. The PRD v0.3.0 and System Context and Logical Architecture v0.1.0 are now drafted on PR #9; remaining architecture work includes the detailed domain/lifecycle model, threat model, integration contracts, ADRs, and final consistency review.
 
 ## Acceptance criteria
 
@@ -89,4 +94,15 @@ The PStack protocol is available, but the actual PStack playbook skill files wer
 
 ## Next action
 
-The issue forms are owner-confirmed working. Keep the security disclosure limitation documented: GitHub private vulnerability reporting is unavailable for this private repository; vulnerability details must be shared through a trusted private channel. Continue reconciling the open legacy auditor specification (PR #6) with the broader VIRGO platform PRD. Do not merge PR #6 without explicit approval, and do not begin application implementation before architecture approval.
+Five comparative architecture decision records and their index are now drafted in VIRGO PR #9 (open, draft, unmerged):
+- ADR-001: GitHub authentication and permission model.
+- ADR-002: Adapter packaging, isolation, and execution model.
+- ADR-003: Adapter contract and versioning strategy.
+- ADR-004: Credential management and evidence storage.
+- ADR-005: Scheduling, orchestration, and rate-limit management.
+
+Each ADR compares alternatives, records trade-offs and sources from official documentation, selected Reddit/Medium discussions, a software architecture book, and a research paper, proposes a technology-neutral or bounded architectural direction, defines acceptance tests, and lists remaining owner decisions. All are proposals, not approved architecture. No application stack, database, queue, secret manager, runtime, transport/schema technology, hosting model, or deployment topology has been selected.
+
+PR #9 now contains 23 commits ahead of main, zero behind, and 12 changed files. GitHub currently reports mergeable=true; the PR remains draft and requires owner review and explicit merge approval. Its five ADRs, ADR index, README navigation, and earlier Stage 1 docs were fetched back from GitHub. Ten commit-level log records have been added to the VIRGO knowledge log index.
+
+Next: reconcile Auditor PR #6 with the platform PRD and architecture; perform cross-document consistency and acceptance review; prepare an owner decision session for the remaining operating constraints; then request Stage 1 approval. Do not merge PR #6, PR #9, or knowledge PR #6 without explicit approval. Do not begin application implementation before Stage 1 approval.

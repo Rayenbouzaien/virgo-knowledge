@@ -27,7 +27,9 @@ Every AI agent, coding agent, coordinator, and subagent must read root `AGENTS.m
 - `05 - Security/Security Baseline.md` — security and supply-chain controls.
 - `06 - Learning/Official Resources.md` — primary technical documentation.
 - `07 - Templates/Repository README Template.md` — reusable documentation template.
+- `07 - Architecture/Stage 1 Architecture Arena Decision Baseline.md` — recommended Stage 1 architecture direction and decision register (awaiting owner review).
 - `08 - Work Items/` — VIRGO implementation work items.
+- `09 - Logs/Index.md` — chronological index of VIRGO software-repository commits; each commit has its own detailed log note.
 
 ## Scope rules
 
@@ -38,6 +40,7 @@ Every AI agent, coding agent, coordinator, and subagent must read root `AGENTS.m
 5. Keep the full product description and public-facing technical documentation in `Rayenbouzaien/virgo`. This vault stores internal operating knowledge.
 6. Preserve historical decisions and evidence; clearly label superseded material rather than treating it as current policy.
 7. Apply PStack to engineering work: inspect first, define acceptance criteria, implement minimally, verify, review the diff, and synchronize evidence.
+8. Keep `09 - Logs/` synchronized with every commit that changes `Rayenbouzaien/virgo`, including PR-branch commits, merge commits, and post-merge corrections. Each record must contain the full hash, title, change type, summary, changed paths, and merge/branch status.
 
 ## Repository boundary
 

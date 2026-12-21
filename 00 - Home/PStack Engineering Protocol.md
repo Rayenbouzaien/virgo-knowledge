@@ -154,7 +154,6 @@ For substantive work, record:
 
 **No inspect → no edit. No acceptance criteria → no implementation. No verification → no completion claim. No evidence → no status promotion. No explicit merge approval → no merge.**
 
-
 ## 7. Agent and subagent coordination
 
 The detailed mandatory coordination contract is [[Agent Operating Contract]]. Every coordinator and every delegated agent must independently load it before acting.
@@ -170,3 +169,27 @@ The detailed mandatory coordination contract is [[Agent Operating Contract]]. Ev
 - If the actual PStack playbook instructions are unavailable in the runtime, disclose that limitation instead of claiming the playbook was applied.
 
 **Agent quality gate:** no bootstrap → no action; no bounded task → no delegation; no evidence → no status promotion; no synchronization → no closure.
+
+## 8. VIRGO repository commit logging
+
+Every commit that changes `Rayenbouzaien/virgo` must have a dedicated historical record in `virgo-knowledge/09 - Logs/`. This requirement applies to:
+- Commits made directly on the default branch.
+- Commits made on pull-request branches, including proposals that remain open or are closed without merging.
+- Merge commits.
+- Follow-up fixes, corrections, and post-merge documentation changes.
+
+Each record must contain:
+1. A concise title that summarizes the actual change.
+2. The full commit object ID exactly as returned by GitHub, without truncation, and the commit date in UTC. Do not hard-code an assumed hash length; this repository currently returns 64-character commit IDs.
+3. A precise change type (for example: feature, fix, refactor, documentation, architecture, security, CI/CD, dependency, configuration, or merge).
+4. The repository and canonical commit link.
+5. A factual summary of the diff and all changed paths.
+6. The branch/PR context and explicit state: mainline, merged, open/unmerged, closed/unmerged, superseded, or removed.
+7. Verification evidence and limitations, only when those facts are available. Never invent test or review results.
+
+Maintain `09 - Logs/Index.md` as a chronological index of every record. Create the record and update the index as part of task closure; fetch both back from GitHub and verify them. A commit on an unmerged PR branch must never be described as accepted main-branch behavior. Historical entries are append-only: correct factual mistakes with a dated correction or supersession note rather than silently rewriting the historical event.
+
+The initial index records the 48 commits identified during the 2026-12-20 history reconstruction. If additional historical commits are discovered later, append them with their original dates and full hashes.
+
+**Logging quality gate:** no VIRGO commit is considered fully synchronized until its dedicated log entry and index row are present and verified.
+
