@@ -38,7 +38,7 @@ Verified live baseline:
 - No implementation stack or runtime has been approved.
 - The private knowledge vault is dedicated to VIRGO operational development knowledge.
 - PR #6 (legacy read-only auditor requirements) remains open and unmerged.
-- PR #9 (Stage 1 platform PRD and architecture) is open, draft, and unmerged; it now contains the PRD v0.3.0, System Context and Logical Architecture, and Domain Model and Lifecycle Architecture proposals. The branch is nine commits ahead of `main`, zero behind, and currently mergeable. No implementation is authorized.
+- PR #9 (Stage 1 platform PRD and architecture) is open, draft, and unmerged; it contains the PRD v0.3.0, System Context and Logical Architecture, Domain Model and Lifecycle Architecture, and Security Architecture and Threat Model proposals. The branch is eleven commits ahead of `main`, zero behind, and currently mergeable. No implementation is authorized.
 - PR #8 (GitHub issue forms and triage guidance) was merged to `main` on 2026-12-20 (merge commit `53d012047246bd45cb534103bec3627b24fd1fd763f8423dfa9d9c0ec545b3cd`). All six files were fetched back from `main`. Because VIRGO is private, GitHub's documented required-field enforcement is unavailable; the forms provide prompts and triage must enforce completeness. The owner confirmed that the issue forms render and work. GitHub's current documentation limits repository-level private vulnerability reporting to public repositories, so VIRGO cannot enable that feature while private.
 
 ## Product development stages
