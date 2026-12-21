@@ -101,8 +101,8 @@ Five comparative architecture decision records and their index are now drafted i
 - ADR-004: Credential management and evidence storage.
 - ADR-005: Scheduling, orchestration, and rate-limit management.
 
-Each ADR compares alternatives, records trade-offs and sources, proposes a technology-neutral or bounded architectural direction, defines acceptance tests, and lists remaining owner decisions. All are proposals, not approved architecture. No application stack, database, queue, secret manager, runtime, transport/schema technology, hosting model, or deployment topology has been selected.
+Each ADR compares alternatives, records trade-offs and sources from official documentation, selected Reddit/Medium discussions, a software architecture book, and a research paper, proposes a technology-neutral or bounded architectural direction, defines acceptance tests, and lists remaining owner decisions. All are proposals, not approved architecture. No application stack, database, queue, secret manager, runtime, transport/schema technology, hosting model, or deployment topology has been selected.
 
-PR #9 now contains 20 commits ahead of main, zero behind, and 12 changed files. Its five ADRs, ADR index, README navigation, and earlier Stage 1 docs were fetched back from GitHub. Seven commit-level log records have been added to the VIRGO knowledge log index.
+PR #9 now contains 23 commits ahead of main, zero behind, and 12 changed files. GitHub currently reports mergeable=false; this must be rechecked before any merge. Its five ADRs, ADR index, README navigation, and earlier Stage 1 docs were fetched back from GitHub. Ten commit-level log records have been added to the VIRGO knowledge log index.
 
 Next: reconcile Auditor PR #6 with the platform PRD and architecture; perform cross-document consistency and acceptance review; prepare an owner decision session for the remaining operating constraints; then request Stage 1 approval. Do not merge PR #6, PR #9, or knowledge PR #6 without explicit approval. Do not begin application implementation before Stage 1 approval.
