@@ -4,7 +4,7 @@
 
 - **Repository tracked:** `Rayenbouzaien/virgo`
 - **Index created:** 2026-12-20
-- **Coverage:** 48 commit records discovered and inspected through GitHub commit metadata/diffs and pull-request state during this initialization pass.
+- **Coverage:** 48 commit records discovered during the initial history reconstruction, plus six subsequent PR #9 commits recorded as Stage 1 product/architecture work (54 records indexed in this snapshot).
 - **Scope:** Changes to the VIRGO software repository only. Commits made solely in `virgo-knowledge` are not included.
 - **Important:** Historical records include commits later removed, superseded, or left on an unmerged proposal branch. Their state is shown explicitly; a log entry does not mean a change is present on current `main`.
 
@@ -82,6 +82,8 @@ Each log note records:
 | 2026-12-21 | Align PRD version with Failure-to-Check and architecture work | `3732f9f018d4b4aac68ec8efc44a5b747cdd4d09e6f708f2a079a79fafba8e09` | Product requirements / documentation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-1021-3732f9f0]] |
 | 2026-12-21 | Link Stage 1 architecture from product README | `18b9c4be5fb88a86ac964d94add63e2c80b970fb74c3eac63edc6064b0fd11d2` | Documentation / navigation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-1022-18b9c4be]] |
 | 2026-12-21 | Correct auditor specification link in architecture | `b81b05da748348e8f2261fe5448294890833e3699d9ee4f60f65b12ffd116f78` | Architecture / documentation correction | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-1024-b81b05da]] |
+| 2026-12-21 | Define VIRGO domain model and lifecycle architecture | `980e97af41d8c4b98e72bc99e742e3b501488bd9920f25ef85003768f6920971` | Architecture / domain modeling / documentation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-980e97af]] |
+| 2026-12-21 | Link domain model and lifecycle architecture from README | `dc0760364ab539bc7f2268697fb768765bde7da6ca6210dfa2b5d5630b850a42` | Documentation / navigation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-dc076036]] |
 
 ## Status conventions
 
