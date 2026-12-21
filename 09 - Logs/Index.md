@@ -4,7 +4,7 @@
 
 - **Repository tracked:** `Rayenbouzaien/virgo`
 - **Index created:** 2026-12-20
-- **Coverage:** 69 commit records are indexed in this snapshot. The initial history reconstruction documented 48 records; additional commits discovered during subsequent Stage 1 work have been appended with their original dates and full hashes.
+- **Coverage:** 72 commit records are indexed in this snapshot. The initial history reconstruction documented 48 records; additional commits discovered during subsequent Stage 1 work have been appended with their original dates and full hashes.
 - **Scope:** Changes to the VIRGO software repository only. Commits made solely in `virgo-knowledge` are not included.
 - **Important:** Historical records include commits later removed, superseded, or left on an unmerged proposal branch. Their state is shown explicitly; a log entry does not mean a change is present on current `main`.
 
@@ -97,6 +97,10 @@ Each log note records:
 | 2026-12-21 | Add comparative architecture decision record index | `4c199fbd6570670f4e5867145b5f6fe4ec3be74f4ecb5e6bfee54cd7ce9fc89f` | Architecture / documentation / navigation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-104928-4c199fbd]] |
 | 2026-12-21 | Link comparative architecture decision records from README | `1a4dafa660c2ecb8003ec141cd3b90b87ad64ee5623aad76fe08a0e4ba494603` | Documentation / navigation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-104937-1a4dafa6]] |
 
+| 2026-12-21 | Add implementation research context to GitHub authentication ADR | `7120042d17491e7374f3dcfe0190f25fec0bc3a973abd5613731b7d8c66f9721` | Architecture / research / documentation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-105148-7120042d]] |
+| 2026-12-21 | Add WebAssembly research and architecture book context to isolation ADR | `63b4bf86a1b38bacc12c271cd6fbeef7a04c2ad3bc49e8842e2686438062b85b` | Architecture / security research / documentation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-105151-63b4bf86]] |
+| 2026-12-21 | Expand ADR research provenance and limitations | `12b4a78a64ca799421ac510e33b1eb5ea8c381c1f40b96025ab81fc3d85deae5` | Architecture / documentation / research provenance | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-105153-12b4a78a]] |
+
 ## Status conventions
 
 - **Merged / mainline:** accepted into the software repository's default branch.
@@ -119,4 +123,4 @@ For every future change to `Rayenbouzaien/virgo`:
 
 ## Coverage limitations
 
-This baseline was reconstructed from commit search results and targeted commit fetches available through the connected GitHub integration, including PR #5, PR #6, PR #7, PR #8, and post-merge corrections. The initial reconstruction identified 48 commits; subsequent Stage 1 work added further individually identified records. The current index contains 69 commit rows. If GitHub later exposes additional historical commits, append them with their original dates and full hashes rather than rewriting existing records.
+This baseline was reconstructed from commit search results and targeted commit fetches available through the connected GitHub integration, including PR #5, PR #6, PR #7, PR #8, and post-merge corrections. The initial reconstruction identified 48 commits; subsequent Stage 1 work added further individually identified records. The current index contains 72 commit rows. If GitHub later exposes additional historical commits, append them with their original dates and full hashes rather than rewriting existing records.
