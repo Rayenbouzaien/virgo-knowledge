@@ -84,6 +84,8 @@ Each log note records:
 | 2026-12-21 | Correct auditor specification link in architecture | `b81b05da748348e8f2261fe5448294890833e3699d9ee4f60f65b12ffd116f78` | Architecture / documentation correction | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-1024-b81b05da]] |
 | 2026-12-21 | Define VIRGO domain model and lifecycle architecture | `980e97af41d8c4b98e72bc99e742e3b501488bd9920f25ef85003768f6920971` | Architecture / domain modeling / documentation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-980e97af]] |
 | 2026-12-21 | Link domain model and lifecycle architecture from README | `dc0760364ab539bc7f2268697fb768765bde7da6ca6210dfa2b5d5630b850a42` | Documentation / navigation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-dc076036]] |
+| 2026-12-21 | Define VIRGO security architecture and threat model | `3e6c944cc8d7d4bbb08d8941c411853041bf1164548c8b94bf341ab868022c70` | Security architecture / threat modeling / documentation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-3e6c944c]] |
+| 2026-12-21 | Link security architecture and threat model from README | `01eb0a8915d961d83e51cd0e11d35269e072592747a344fee52ffac8630579b7` | Documentation / navigation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-01eb0a89]] |
 
 ## Status conventions
 
@@ -107,4 +109,4 @@ For every future change to `Rayenbouzaien/virgo`:
 
 ## Coverage limitations
 
-This baseline was reconstructed from the commit search results and targeted commit fetches available through the connected GitHub integration, including PR #5, PR #6, PR #7, PR #8, and the post-merge corrections. The recorded 48 commits are individually identified; if GitHub later exposes additional historical commits not returned by the initial search, append them with their original commit dates and hashes rather than rewriting existing records.
+This baseline was reconstructed from commit search results and targeted commit fetches available through the connected GitHub integration, including PR #5, PR #6, PR #7, PR #8, and post-merge corrections. The initial reconstruction identified 48 commits; subsequent Stage 1 work added further individually identified records. The current index contains 60 commit rows. If GitHub later exposes additional historical commits, append them with their original dates and full hashes rather than rewriting existing records.
