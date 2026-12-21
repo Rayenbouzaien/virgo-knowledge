@@ -2,81 +2,103 @@
 
 > Single operational dashboard for designing, building, verifying, and maintaining the VIRGO engineering operations platform.
 
-## Product mission
+## Product identity
 
-VIRGO is the engineering operations, repository governance, and CI/CD platform for the 13-project collection. It is the first project in the collection and its engineering foundation.
+VIRGO is the engineering operations and repository-governance product being developed in `Rayenbouzaien/virgo`. The private `virgo-knowledge` repository is a temporary internal development and operations vault, not a second product.
 
-VIRGO protects the health and evolution of the other projects. It does not define their product goals, merge their roadmaps, or force them into a common technology stack. Each remains an independent system.
+The full product description and public-facing technical documentation belong in the VIRGO product repository. This vault records only the internal decisions, task state, procedures, and evidence needed to build and operate VIRGO.
 
-The full authoritative product description and safety invariants live in [`Rayenbouzaien/virgo/README.md`](https://github.com/Rayenbouzaien/virgo/blob/main/README.md).
+## Current product state — 2026-12-21
 
-## What VIRGO owns
+**Stage 1 — Product requirements and architecture: in progress.** The architecture is being discussed and reconciled. **Implementation is not authorized** until the complete Stage 1 baseline receives explicit owner approval.
 
-- Repository discovery and project-specific technical profiles.
-- Evidence-based repository, code, dependency, configuration, and security audits.
-- Per-project CI/CD design, implementation, maintenance, and workflow health.
-- Safe dependency, runtime, action, and tooling updates.
-- Risk-classified remediation and controlled fixes.
-- Regression, compatibility, build, security, and deployment-readiness verification.
-- Operational reporting, failure detection, and recovery support.
-- Cross-project blast-radius assessment for shared components and infrastructure.
+Verified and owner-confirmed status:
+- `Rayenbouzaien/virgo` is the product repository; `Rayenbouzaien/virgo-knowledge` is its temporary internal knowledge vault.
+- The product repository's `main` baseline remains documentation-only; no application implementation has started.
+- PR #9 (Stage 1 product requirements/architecture) remains the active architecture proposal and must be checked live before consequential work.
+- PR #6 (legacy read-only Auditor requirements) remains a separate capability specification requiring reconciliation with the platform PRD and architecture.
+- PR #8 (GitHub issue forms and triage guidance) was merged to product `main`; the owner confirmed that the forms render and work.
+- The five V1 policy choices and the initial deployment direction were ratified by the owner on 2026-12-21.
+- The incremental feature → tests → CI verification method was also confirmed by the owner.
+- No implementation stack, language, framework, database, process model, or CI provider has been selected.
 
-## What VIRGO does not own
+## Ratified V1 owner decisions
 
-- The product purpose, feature roadmap, or business logic of any target project.
-- A universal stack, universal test command, or identical workflow imposed on all repositories.
-- Unreviewed production changes or silent quality-gate bypasses.
-- A guarantee that failures can never happen. It reduces risk, detects failures, limits blast radius, and supports recovery.
+1. **Deployment/operator model:** local-first on Windows, initially operated by one person. Hosted or multi-user operation is a future extension.
+2. **Retention:** operational logs retained for 30 days; generated reports and evidence metadata retained for 90 days. Raw payload retention is not the default.
+3. **Privacy boundary:** read-only inspection of explicitly selected private repositories, with minimal reports stored locally on the Windows device.
+4. **Authentication:** GitHub App installed on selected repositories is preferred; a constrained fine-grained PAT is the fallback. GitHub CLI authentication is for diagnostics/bootstrap, not V1 runtime identity.
+5. **Interface:** local CLI first.
+6. **Export:** report export is initiated by the operator. Copies exported or backed up elsewhere are outside VIRGO's deletion control.
+7. **Engineering cadence:** establish the core, add one capability slice at a time, test it, validate it in CI, integrate it, then repeat. Hosting, augmentation, multi-user operation, and deployment topology are later decisions.
 
-## Current product state — 2026-12-20
+These decisions constrain the V1 proposal. They do not prove implementation safety, Windows feasibility, API permission sufficiency, or authorize coding.
 
-**Stage 1 — Product requirements and architecture is in progress.** Implementation is not authorized until architecture decisions are reviewed and approved.
+## Proposed V1 architecture direction — not fully approved
 
-Verified live baseline:
-- `Rayenbouzaien/virgo` is private; default branch is `main`.
-- Its current `main` baseline remains documentation-only; no application source, automated test suite, or CI workflow has been established.
-- No implementation stack or runtime has been approved.
-- The private knowledge vault is dedicated to VIRGO operational development knowledge.
-- PR #6 (legacy read-only auditor requirements) remains open and unmerged.
-- PR #8 (GitHub issue forms and triage guidance) was merged to `main` on 2026-12-20 (merge commit `53d012047246bd45cb534103bec3627b24fd1fd763f8423dfa9d9c0ec545b3cd`). All six files were fetched back from `main`. Because VIRGO is private, GitHub's documented required-field enforcement is unavailable; the forms provide prompts and triage must enforce completeness. The owner confirmed that the issue forms render and work. GitHub's current documentation limits repository-level private vulnerability reporting to public repositories, so VIRGO cannot enable that feature while private.
+- Local Windows application; single operator; no hosted service or inbound listener in V1.
+- Local CLI as the first interface.
+- GitHub-only, read-only repository-state inspection for Auditor V1.
+- Manual/on-demand audits with bounded in-process concurrency.
+- GitHub App preferred, constrained fine-grained PAT fallback; CLI session is not the runtime identity.
+- Reviewed first-party GitHub adapter bundled in-process.
+- No dynamic third-party plugin loader, target-code execution, local source scanning, AI, workflow dispatch, target-repository writes, merges, or deployments in Auditor V1.
+- Proposed JSON Schema Draft 2020-12 for external JSON reports.
+- Operation state in memory; reports in a per-user local application-data directory; operator-initiated export.
+- Minimal allowlisted evidence; no raw payloads by default; no automatic backup or remote telemetry.
 
-## Product development stages
+A local modular monolith is the current architectural recommendation, not yet an approved detailed component design. Candidate module boundaries and communication contracts remain under discussion.
 
-1. **Product requirements and architecture:** define system boundaries, threat model, GitHub integration, target-project profiles, execution model, policy model, and data model.
-2. **Read-only discovery and audit foundation:** discover repositories and produce evidence-backed assessments without modifying target projects.
-3. **CI and quality orchestration:** run project-specific checks and normalize results without erasing project-specific semantics.
-4. **Safe maintenance and remediation:** propose, isolate, test, and review updates and fixes with explicit risk controls.
-5. **Controlled delivery and recovery:** gated promotion, deployment verification, rollback/recovery procedures, and operational reporting.
-6. **Continuous operations:** scheduled audits, drift detection, dependency maintenance, alerting, and policy refinement.
+## Architecture and evidence gates
 
-These are product stages, not an authorization to skip architecture decisions or start implementation prematurely.
+- **G7 operational feasibility remains blocked:** Windows host/runtime/credential assessment, runtime benchmarks, and required isolation/security evidence are outstanding.
+- **G8 privacy is policy-ratified, evidence-pending:** privacy review, access-control verification, retention enforcement, deletion/export tests, and backup-boundary validation remain open.
+- Exact GitHub endpoint-to-permission mapping and API conformance remain unverified.
+- Domain field/state mapping, failure/partial-result semantics, and conformance tests remain to be completed or reviewed.
+- The complete Stage 1 baseline still requires a separate explicit owner approval.
 
-## Stage 1 work in progress
+## Incremental engineering method (after Stage 1 approval)
 
-- Product requirements and architecture baseline.
-- Reconciliation of the legacy auditor proposal in PR #6 with the broader platform mission.
-- GitHub issue workflow for the VIRGO product repository: PR #8 merged the bug, feature, architecture/design, and engineering-task forms plus triage/security guidance into `main`. The six files are present on the default branch. Static schema review is complete, and the owner confirmed that all issue forms render and work. GitHub's current documentation limits repository-level private vulnerability reporting to public repositories; the unusable contact link was removed and security reports must use a trusted private channel.
-- Issue-form rendering and operation are owner-confirmed. Keep vulnerability disclosures out of GitHub issues; use a trusted private channel because GitHub's repository-level private reporting is not available for this private repository.
+1. Establish the minimal core and test conventions.
+2. Introduce a minimal CI pipeline early to validate VIRGO's own source, tests, and build.
+3. Define one capability slice's contract, permissions, failure states, and acceptance criteria.
+4. Implement the smallest coherent slice.
+5. Add unit, contract, integration, and regression tests as appropriate.
+6. Require CI validation before integration; fix defects before proceeding.
+7. Update architecture, documentation, and evidence, then select the next slice.
 
-The issue templates are repository-governance tooling for `Rayenbouzaien/virgo`, not a runtime capability and not a requirement to impose templates on all target repositories.
+This CI pipeline is for VIRGO itself. It must not dispatch workflows in target repositories. CI does not imply automatic CD or production deployment.
+
+## Product delivery sequence
+
+0. **Architecture:** complete and approve the requirements, boundaries, threat model, domain model, integration contracts, and ADRs.
+1. **Core:** establish the minimal local application foundation, lifecycle, configuration, policy/authorization boundaries, evidence primitives, and CLI skeleton.
+2. **Repository discovery:** implement and verify the first independently useful GitHub capability.
+3. **Auditor:** add read-only repository audit collection and evidence-backed results.
+4. **Rules and findings:** add deterministic evaluation and explainable findings only after their contracts are defined.
+5. **Evidence/reporting:** implement report generation, retention, deletion, and operator-initiated export.
+6. **Further capabilities:** expand based on validated requirements.
+7. **Future review:** consider hosting, augmentation, multi-user operation, and deployment only after the local product has matured and separate approval is obtained.
+
+This is a sequencing proposal, not implementation authorization.
 
 ## Operating rules
 
-1. Follow root `AGENTS.md`, this Dashboard, the Agent Operating Contract, and PStack before acting.
+1. Follow root `AGENTS.md`, the Agent Operating Contract, this Dashboard, and PStack before acting.
 2. Inspect live source, repository, issue, PR, workflow, and permission state before consequential actions.
 3. Maintain one canonical task state and avoid repeating completed work.
 4. Distinguish verified, owner-confirmed, inferred, unknown, blocked, deferred, and decision-required facts.
-5. Treat each target project independently; discover its real stack, commands, deployment, dependencies, and constraints.
-6. Require an explicit project profile and risk policy before VIRGO can automate changes against that target.
-7. Use isolated workspaces/branches, least privilege, project-specific gates, reviewable diffs, and recovery paths.
-8. Never promote an unverified change or silently bypass a failing required check.
+5. Treat every target repository independently; discover its actual stack, commands, deployment, dependencies, and constraints.
+6. Require an explicit project profile and risk policy before VIRGO automates anything against a target.
+7. Use least privilege, reviewable changes, and recovery paths; preserve read-only Auditor V1 boundaries.
+8. Never promote an unverified change or silently bypass a failing quality gate.
 9. Never merge, deploy, delete, or alter consequential settings without the required authorization.
 10. Fetch every changed GitHub resource again and record evidence.
 11. Keep this vault exclusively about VIRGO. Other projects appear only as target systems where integration evidence is necessary.
 
 ## Current next action
 
-The issue forms are owner-confirmed working. Security reporting must use a trusted private channel because GitHub private vulnerability reporting is unavailable for this private repository. Continue the Stage 1 PRD/architecture work and reconcile PR #6; it remains open and unmerged.
+Continue the architecture discussion at the Core boundary level: responsibilities and non-responsibilities, module dependency rules, domain entities and lifecycle states, capability/adapter contracts, failure and partial-result semantics, persistence boundaries, and testability. Record decisions as proposed until explicitly ratified. Do not begin implementation before separate Stage 1 approval.
 
 ## Knowledge navigation
 
