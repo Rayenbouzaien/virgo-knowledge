@@ -1,6 +1,6 @@
 # VIRGO Knowledge Agent Instructions
 
-This repository is the private, temporary Obsidian development and operational knowledge vault for the VIRGO product. It is not a separate product and is not a general workspace for the 13-project collection.
+This repository is the private, temporary Obsidian development and operational knowledge vault for the VIRGO product. It is not a separate product and is not a general workspace for the wider project collection.
 
 ## Before doing anything
 
@@ -8,23 +8,34 @@ This repository is the private, temporary Obsidian development and operational k
 2. Read `00 - Home/Agent Operating Contract.md`.
 3. Read `00 - Home/Dashboard.md` and `00 - Home/Execution Strategy and Operating Rules.md`.
 4. For engineering work, read and follow `00 - Home/PStack Engineering Protocol.md` and the relevant PStack playbook instructions.
-5. Read only the relevant VIRGO architecture, decision, task, evidence, and roadmap notes. Do not load the entire vault indiscriminately.
+5. Read only relevant VIRGO architecture, decision, task, evidence, and roadmap notes.
 6. Check live GitHub/repository state before acting on issues, PRs, branches, workflows, settings, or files.
 7. Create a bounded task brief with acceptance criteria before implementation or delegation.
 
 ## Authoritative product definition
 
-The actual product mission and responsibility boundaries are maintained in `Rayenbouzaien/virgo/README.md`. This vault supports that product; it must not invent a competing description or expand VIRGO into ownership of other projects.
+The actual product is maintained in `Rayenbouzaien/virgo`. This vault supports that product; it must not invent a competing product definition or expand VIRGO into ownership of other projects.
 
-VIRGO is the engineering operations, repository governance, and CI/CD platform for the 13-project collection. Every target project remains independent and keeps its own purpose, architecture, technology stack, dependencies, and delivery requirements.
+- `virgo` is the actual VIRGO software/product repository.
+- `virgo-knowledge` is temporary internal development and operational memory.
+- Keep this vault exclusively about VIRGO. Other repositories appear only as target systems where verified integration profiles and operational evidence are necessary.
+
+## Current architecture and authorization constraints
+
+The Dashboard is the canonical current status. As of 2026-12-21:
+
+- The owner ratified local-first Windows deployment for one operator, local CLI first, 30-day operational-log retention, 90-day report/evidence-metadata retention, minimal local reports, read-only inspection of explicitly selected private repositories, GitHub App preferred with constrained fine-grained PAT fallback, and operator-initiated export.
+- The owner confirmed incremental delivery: establish core, add one capability slice, test, validate through CI, integrate, then repeat.
+- The current architecture proposal is not fully approved. A local modular monolith is a recommendation; detailed module boundaries and contracts remain under discussion.
+- Stage 1 requires separate explicit owner approval. No implementation is authorized before that approval.
+- Auditor V1 remains read-only GitHub API repository-state inspection. No target mutation, workflow dispatch, target-code execution, local source scan, project test execution, source-code analysis, or AI-authorized privileged action.
+- CI initially validates VIRGO's own source/tests/build; it must not dispatch target repository workflows. CI does not itself authorize CD or deployment.
+- Hosting, multi-user operation, augmentation, and deployment topology are future decisions.
+
+These constraints do not prove technical feasibility or security. Preserve open evidence gates and do not silently promote proposed architecture to approved design.
 
 ## Non-negotiable boundaries
 
-- `virgo-knowledge` is private operational memory and coordination context; it is not the VIRGO application.
-- `virgo` is the actual software repository and authoritative home of the product description.
-- This vault is dedicated exclusively to VIRGO requirements, architecture, development, testing, security, CI/CD, operations, decisions, and evidence.
-- Do not add descriptions, roadmaps, or unrelated work items for other projects.
-- Record only the target-project integration facts VIRGO needs, and verify them from live repositories or owner decisions.
 - The user's latest explicit instruction governs the current task, subject to platform safety and approval constraints.
 - Never repeat completed work merely because it appears in an older plan. Check the current Dashboard and task register.
 - Never silently resolve semantic conflicts about user intent, priority, scope, or approval.
@@ -32,6 +43,20 @@ VIRGO is the engineering operations, repository governance, and CI/CD platform f
 - No destructive action, consequential settings change, production deployment, or PR merge without explicit authorization or an explicitly approved policy.
 - Subagents default to read-only. The coordinator owns scope, task state, review, knowledge synchronization, and final reporting.
 - Do not let multiple agents write the same file, branch, or external resource concurrently.
+- Keep secrets and sensitive target data out of source, logs, reports, and this vault.
+- Preserve unknown, unavailable, missing, and not-applicable as distinct states.
+
+## Operational logs
+
+Record meaningful VIRGO changes under `09 - Logs/`. Each entry must include:
+- Date and concise title.
+- Summary of what changed and why.
+- Change type (for example: architecture, requirements, security, implementation, test, CI, operations, or documentation).
+- Affected repository and branch/PR when known.
+- Exact commit hash(es) when verified; do not invent hashes.
+- Verification performed and remaining limitations.
+
+Logs are chronological evidence, not a replacement for the canonical Dashboard, architecture decisions, or work-item state.
 
 ## Required handoff
 
