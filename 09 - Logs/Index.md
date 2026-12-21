@@ -76,6 +76,8 @@ Each log note records:
 | 2026-12-20 | Define VIRGO Stage 1 product requirements (PR #9) | `18b619afc08ee6d756b1542ebaca37c84571aa058e03d2c6ae63237aeafbab5c` | Product requirements / documentation | PR #9 branch commit; open and unmerged | [[2026-12-20-1850-18b619af]] |
 | 2026-12-20 | Link the VIRGO Stage 1 PRD from README (PR #9) | `64e9a52a02d7300cd757e4042e44743590bb20141491d5b244ff534fa2670f5e` | Documentation navigation | PR #9 branch commit; open and unmerged | [[2026-12-20-1851-64e9a52a]] |
 
+| 2026-12-21 | Add Failure-to-Check Automation requirements | `2a6f571be48263b5f729e2e13b9ac8b256a3ba7ec18903efc4534cf3cccc3d8e` | Product requirements / capability definition | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-0853-2a6f571b]] |
+
 ## Status conventions
 
 - **Merged / mainline:** accepted into the software repository's default branch.
