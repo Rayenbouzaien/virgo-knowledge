@@ -28,7 +28,7 @@ The full authoritative product description and safety invariants live in [`Rayen
 - Unreviewed production changes or silent quality-gate bypasses.
 - A guarantee that failures can never happen. It reduces risk, detects failures, limits blast radius, and supports recovery.
 
-## Current product state — 2026-12-20
+## Current product state — 2026-12-21
 
 **Stage 1 — Product requirements and architecture is in progress.** Implementation is not authorized until architecture decisions are reviewed and approved.
 
@@ -38,6 +38,7 @@ Verified live baseline:
 - No implementation stack or runtime has been approved.
 - The private knowledge vault is dedicated to VIRGO operational development knowledge.
 - PR #6 (legacy read-only auditor requirements) remains open and unmerged.
+- PR #9 (Stage 1 platform PRD and architecture) is open, draft, and unmerged; it now contains the PRD v0.3.0, System Context and Logical Architecture, and Domain Model and Lifecycle Architecture proposals. The branch is nine commits ahead of `main`, zero behind, and currently mergeable. No implementation is authorized.
 - PR #8 (GitHub issue forms and triage guidance) was merged to `main` on 2026-12-20 (merge commit `53d012047246bd45cb534103bec3627b24fd1fd763f8423dfa9d9c0ec545b3cd`). All six files were fetched back from `main`. Because VIRGO is private, GitHub's documented required-field enforcement is unavailable; the forms provide prompts and triage must enforce completeness. The owner confirmed that the issue forms render and work. GitHub's current documentation limits repository-level private vulnerability reporting to public repositories, so VIRGO cannot enable that feature while private.
 
 ## Product development stages
@@ -62,7 +63,7 @@ The issue templates are repository-governance tooling for `Rayenbouzaien/virgo`,
 
 ## VIRGO repository change history
 
-The proposed [[../09 - Logs/Index|change-log index]] in [knowledge PR #6](https://github.com/Rayenbouzaien/virgo-knowledge/pull/6) contains 48 individual commit records identified and inspected during the initial history reconstruction on 2026-12-20. Each record stores the full commit hash, title, change type, date, summary, changed paths, and historical PR/merge state. The baseline includes historical commits later removed or superseded and clearly labels the open, unmerged VIRGO PR #6 proposal. The knowledge-vault PR remains open pending owner review; the proposed folder is not yet on `main`. Additional commits must be appended as they occur; the index documents the initial discovery coverage and its limitations.
+The proposed [[../09 - Logs/Index|change-log index]] in [knowledge PR #6](https://github.com/Rayenbouzaien/virgo-knowledge/pull/6) currently contains 58 indexed VIRGO commit records. The initial history reconstruction documented 48 records; additional commits discovered during subsequent Stage 1 work have been appended with their full hashes, original dates, change types, summaries, changed paths, and PR/merge states. The baseline includes historical commits later removed or superseded and clearly labels the open, unmerged VIRGO PR #6 proposal. The knowledge-vault PR remains open pending owner review; the proposed folder is not yet on `main`. Additional commits must be appended as they occur; the index documents the initial discovery coverage and its limitations.
 
 ## Operating rules
 
