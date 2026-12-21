@@ -4,7 +4,7 @@
 
 - **Repository tracked:** `Rayenbouzaien/virgo`
 - **Index created:** 2026-12-20
-- **Coverage:** 48 commit records discovered during the initial history reconstruction, plus six subsequent PR #9 commits recorded as Stage 1 product/architecture work (54 records indexed in this snapshot).
+- **Coverage:** 58 commit records are indexed in this snapshot. The initial history reconstruction documented 48 records; additional commits discovered during subsequent Stage 1 work have been appended with their original dates and full hashes.
 - **Scope:** Changes to the VIRGO software repository only. Commits made solely in `virgo-knowledge` are not included.
 - **Important:** Historical records include commits later removed, superseded, or left on an unmerged proposal branch. Their state is shown explicitly; a log entry does not mean a change is present on current `main`.
 
