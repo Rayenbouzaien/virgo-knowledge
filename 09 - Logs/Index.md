@@ -4,7 +4,7 @@
 
 - **Repository tracked:** `Rayenbouzaien/virgo`
 - **Index created:** 2026-12-20
-- **Coverage:** 58 commit records are indexed in this snapshot. The initial history reconstruction documented 48 records; additional commits discovered during subsequent Stage 1 work have been appended with their original dates and full hashes.
+- **Coverage:** 62 commit records are indexed in this snapshot. The initial history reconstruction documented 48 records; additional commits discovered during subsequent Stage 1 work have been appended with their original dates and full hashes.
 - **Scope:** Changes to the VIRGO software repository only. Commits made solely in `virgo-knowledge` are not included.
 - **Important:** Historical records include commits later removed, superseded, or left on an unmerged proposal branch. Their state is shown explicitly; a log entry does not mean a change is present on current `main`.
 
@@ -86,6 +86,8 @@ Each log note records:
 | 2026-12-21 | Link domain model and lifecycle architecture from README | `dc0760364ab539bc7f2268697fb768765bde7da6ca6210dfa2b5d5630b850a42` | Documentation / navigation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-dc076036]] |
 | 2026-12-21 | Define VIRGO security architecture and threat model | `3e6c944cc8d7d4bbb08d8941c411853041bf1164548c8b94bf341ab868022c70` | Security architecture / threat modeling / documentation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-3e6c944c]] |
 | 2026-12-21 | Link security architecture and threat model from README | `01eb0a8915d961d83e51cd0e11d35269e072592747a344fee52ffac8630579b7` | Documentation / navigation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-01eb0a89]] |
+| 2026-12-21 | Define VIRGO integration and adapter contracts | `d44b82627d8a493575123b1907a1e0999abe5837fa968e1e360599b91d6b92ca` | Architecture / integration contracts / documentation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-d44b8262]] |
+| 2026-12-21 | Link integration and adapter contracts from README | `e9d9f6382697e680e08515c100376f29b6b6d9331a11907d5639dd7f73001bf7` | Documentation / navigation | PR #9 branch commit; open, draft, and unmerged | [[2026-12-21-e9d9f638]] |
 
 ## Status conventions
 
@@ -109,4 +111,4 @@ For every future change to `Rayenbouzaien/virgo`:
 
 ## Coverage limitations
 
-This baseline was reconstructed from commit search results and targeted commit fetches available through the connected GitHub integration, including PR #5, PR #6, PR #7, PR #8, and post-merge corrections. The initial reconstruction identified 48 commits; subsequent Stage 1 work added further individually identified records. The current index contains 60 commit rows. If GitHub later exposes additional historical commits, append them with their original dates and full hashes rather than rewriting existing records.
+This baseline was reconstructed from commit search results and targeted commit fetches available through the connected GitHub integration, including PR #5, PR #6, PR #7, PR #8, and post-merge corrections. The initial reconstruction identified 48 commits; subsequent Stage 1 work added further individually identified records. The current index contains 62 commit rows. If GitHub later exposes additional historical commits, append them with their original dates and full hashes rather than rewriting existing records.
