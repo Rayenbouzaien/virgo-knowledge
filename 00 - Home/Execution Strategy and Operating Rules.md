@@ -138,3 +138,12 @@ Every engineering task must follow [[PStack Engineering Protocol]] and the close
 ## Status vocabulary
 
 Use **verified**, **owner-confirmed**, **inferred**, **unknown**, **blocked**, **decision-required**, **deferred**, **proposed**, **in progress**, and **complete** precisely. A task is complete only when its acceptance criteria and evidence are satisfied.
+
+
+## Technology-selection correction — 2026-12-22
+
+The owner does not prefer C#. Windows is the initial V1 target; future Linux/macOS support is a long-term architecture constraint. Do not select a language by default. ADR-006 v0.3.0 defers the decision to a bounded comparative Stage 2 spike covering Go, Rust, C++, C#/.NET, Python, and justified alternatives.
+
+Evaluate identical fixtures and representative API workloads, including large paginated responses, bounded memory/concurrency, cancellation, rate limits, partial results, Windows credential protection, packaging, CI, and later Linux/macOS builds. DPAPI and other OS-specific credential mechanisms must be behind a platform interface. Do not use CPU-only microbenchmarks as the deciding evidence.
+
+The architecture and domain contracts remain technology-neutral. The language decision is not a Stage 1 approval blocker; the independent review and explicit owner approval remain Stage 1 closure gates.
