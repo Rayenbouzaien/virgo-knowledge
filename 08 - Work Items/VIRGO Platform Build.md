@@ -25,11 +25,11 @@ Project profiles, code analysis, CI/CD orchestration, dependency maintenance, re
 The following are owner-accepted or documented: local-first Windows/single operator/CLI; GitHub-only read-only V1; six-object logical domain contract; GitHub App preferred with constrained fine-grained PAT fallback; one bundled in-process adapter; manual bounded execution; and 30/90-day retention.
 
 Remaining Stage 1 decisions:
-- Owner disposition of ADR-006 (recommendation: C#/.NET 10 LTS) or explicit deferral to a bounded Stage 2 spike.
+- ADR-006 v0.3.0 records deliberate language-selection deferral; compare Go, Rust, C++, C#/.NET, Python and justified alternatives in Stage 2.
 - Owner confirmation of the default rule catalogue (Metadata: read + Contents: read); optional Actions/Admin rules remain disabled by default.
 - Independent adversarial review and explicit Stage 1 approval.
 
-Windows DPAPI/ACL proof-of-concept is a Stage 2 entry gate; App installation and endpoint conformance are Stage 3 gates. These are not claimed as completed tests.
+Windows credential-protection and comparative language feasibility are Stage 2 entry tasks; App installation and endpoint conformance are Stage 3 gates. These are not claimed as completed tests.
 
 Detailed plans: [[../10 - Delivery Stages/Stage 1 - Requirements and Architecture]], [[../10 - Delivery Stages/Stage 2 - Minimal Core]], [[../10 - Delivery Stages/Stage 3 - GitHub Auditor V1]].
 
