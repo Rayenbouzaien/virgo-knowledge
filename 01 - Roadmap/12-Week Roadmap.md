@@ -2,103 +2,73 @@
 
 > Outcome-based roadmap. The 12-week label is retained for vault compatibility only; no calendar commitment is implied. Do not begin a stage until its entry conditions and acceptance criteria are satisfied.
 
-## Stage 1 — Product requirements and architecture
+## Stage 1 — V1 requirements and architecture
 
-**Goal:** turn the VIRGO mission into an implementable, testable system design.
+**Goal:** complete and approve a coherent, testable design for the local GitHub repository auditor.
 
-- [ ] Define actors, use cases, and trust boundaries.
-- [ ] Define GitHub integration and permission model.
-- [ ] Define repository/project profile schema.
-- [ ] Define finding, evidence, severity, confidence, and status models.
-- [ ] Define policy evaluation and automation risk tiers.
-- [ ] Define execution isolation and runner model.
-- [ ] Define audit, update, remediation, CI/CD, deployment, and recovery workflows.
-- [ ] Define threat model, secret handling, audit logging, and data retention.
-- [ ] Compare implementation architectures and select stack only after requirements.
-- [ ] Record architecture decisions and acceptance criteria.
+- [ ] Reconcile PRD, README, Auditor requirements, system context, domain model, integration contract, security model, ADRs, and traceability artifacts.
+- [ ] Confirm the local-first Windows, single-operator, CLI-first operating envelope.
+- [ ] Finalize minimal Core responsibilities and dependency direction.
+- [ ] Finalize six candidate domain objects: Operation, Capability, Evidence, Finding, AuditResult, Report.
+- [ ] Finalize Operation lifecycle and separate Finding/Evidence result semantics.
+- [ ] Finalize the bundled GitHub adapter contract, permission map, API error model, pagination, rate limits, retries, and partial-result behavior.
+- [ ] Finalize local evidence/report storage, 30/90-day retention enforcement requirements, deletion/export, and backup boundaries.
+- [ ] Complete the V1 threat model and Windows credential/host validation plan.
+- [ ] Complete requirement-to-architecture traceability and Stage 1 acceptance review.
+- [ ] Obtain explicit owner approval before implementation.
 
-**Exit gate:** approved architecture and threat model; no unresolved decision that would make implementation speculative.
+**Exit gate:** all V1 requirements and architecture decisions are consistent; remaining evidence gates and owner decisions are explicit; the complete Stage 1 baseline is explicitly approved.
 
-## Stage 2 — Read-only discovery and audit foundation
+## Stage 2 — Minimal Core
 
-**Goal:** understand repositories and produce trustworthy findings without changing target projects.
+**Goal:** establish the smallest coherent local application foundation after Stage 1 approval.
 
-- [ ] Authenticate with least-privilege GitHub permissions.
-- [ ] Discover authorized repositories and metadata.
-- [ ] Build project-specific profiles from verifiable evidence.
-- [ ] Collect repository, workflow, dependency, and security metadata.
-- [ ] Normalize findings while preserving source-specific evidence and uncertainty.
-- [ ] Produce explainable reports with unknown/permission-limited states.
-- [ ] Add fixtures and tests for API errors, missing permissions, pagination, and stale data.
+- [ ] Implement the local CLI entry point and strict input validation.
+- [ ] Implement the Operation lifecycle and capability contract.
+- [ ] Implement the execution-policy boundary for explicit repository scope and read-only behavior.
+- [ ] Implement evidence/result/report contracts.
+- [ ] Establish unit and contract test conventions.
+- [ ] Add CI for VIRGO's own source, tests, and build.
+- [ ] Verify that the CLI cannot call GitHub directly and Core tests can use a fake adapter.
 
-**Exit gate:** repeatable read-only audit with traceable evidence and no target mutations.
+**Exit gate:** a runnable local foundation with tested boundaries and no target-repository mutation path.
 
-## Stage 3 — CI and quality orchestration
+## Stage 3 — GitHub Auditor V1
 
-**Goal:** run the correct checks for each project's actual stack.
+**Goal:** deliver repeatable read-only audits with honest evidence and partial-result semantics.
 
-- [ ] Define per-project workflow adapters and command discovery.
-- [ ] Trigger or observe project CI without assuming uniform commands.
-- [ ] Associate results with exact commit/ref and workflow run.
-- [ ] Normalize pass/fail/skipped/unknown/cancelled states.
-- [ ] Add quality gates and regression reporting.
-- [ ] Validate permissions and untrusted pull-request handling.
+- [ ] Implement the bundled first-party GitHub adapter using the approved App/PAT authentication model.
+- [ ] Verify endpoint-to-permission mapping against representative public and explicitly selected private repositories.
+- [ ] Implement repository-state collection, pagination, rate-limit handling, bounded retry, timeout, and cancellation.
+- [ ] Implement deterministic rule evaluation and Present/Missing/Unknown/NotApplicable semantics.
+- [ ] Preserve per-repository and per-rule partial results.
+- [ ] Generate equivalent Markdown and JSON reports with provenance and limitations.
+- [ ] Implement local storage, 30-day operational-log retention, 90-day report/evidence-metadata retention, deletion, and operator-initiated export.
+- [ ] Verify no raw payloads or credential values are retained by default.
+- [ ] Run security, regression, and Windows runtime acceptance tests.
 
-**Exit gate:** checks are reproducible, attributable, project-specific, and safely permissioned.
+**Exit gate:** all V1 acceptance tests pass; no target mutation or execution path exists; privacy and retention behavior is verified.
 
-## Stage 4 — Safe updates and remediation
+## Future capability review — not committed V1 scope
 
-**Goal:** detect and prepare maintenance changes without destabilizing projects.
+Potential future work may include additional providers, project profiles, CI/quality orchestration, dependency intelligence, remediation, merge/deployment governance, AI, hosting, multi-user operation, and recurring schedules.
 
-- [ ] Detect outdated dependencies, runtimes, GitHub Actions, and tools.
-- [ ] Evaluate advisories, compatibility, changelogs, and breaking changes.
-- [ ] Rank updates by risk and impact.
-- [ ] Create isolated branches/workspaces for bounded changes.
-- [ ] Run relevant tests, builds, static analysis, and security checks.
-- [ ] Produce reviewable pull requests and evidence summaries.
-- [ ] Define rollback and recovery steps.
-
-**Exit gate:** each proposed change has traceable rationale, compatibility assessment, verification, and recovery guidance.
-
-## Stage 5 — Controlled delivery and operations
-
-**Goal:** protect merges and deployments and verify outcomes.
-
-- [ ] Define policy-controlled merge and deployment gates.
-- [ ] Require human approval for high-impact actions.
-- [ ] Verify deployment health and critical user journeys.
-- [ ] Detect post-deployment regressions.
-- [ ] Exercise rollback/recovery in a safe environment.
-- [ ] Provide consolidated operational status and alerts.
-
-**Exit gate:** controlled delivery and tested recovery path for supported deployment targets.
-
-## Stage 6 — Continuous maintenance
-
-**Goal:** keep the platform and target project profiles current.
-
-- [ ] Schedule repository and dependency checks.
-- [ ] Detect configuration drift and failing workflows.
-- [ ] Track recurring failures and reliability indicators.
-- [ ] Refresh project profiles after meaningful repository changes.
-- [ ] Review policy effectiveness and false positives.
-- [ ] Document supported integrations and operational limitations.
-
-**Exit gate:** sustainable operation with measured reliability, bounded automation, and maintainable integrations.
+Each candidate requires a concrete requirement, separate product decision, threat model, capability contract, permission model, implementation plan, and explicit owner approval. Do not implement or design these as implicit V1 prerequisites.
 
 ## Cross-stage quality gates
 
 - Apply PStack to every engineering task.
 - Inspect before editing; define acceptance criteria before implementation.
-- Do not infer a project's stack, test command, deployment model, or risk tolerance.
-- Keep target repositories read-only until an owner-approved integration profile and policy exist.
-- Use least-privilege credentials and isolated execution.
-- Never promote changes without project-specific checks and required approvals.
-- Verify every result against the exact commit, run, or deployment.
-- Keep evidence and limitations current in this vault.
+- Do not infer target repository requirements, permissions, or settings.
+- Preserve Unknown, Missing, Present, and NotApplicable as distinct states.
+- Keep target repositories read-only for V1.
+- Use least-privilege GitHub credentials and explicit repository selection.
+- Never bypass failing tests or CI gates.
+- Verify changed GitHub resources by fetching them back.
+- Keep evidence, limitations, and knowledge synchronization current.
 
 ## Current stage
 
-**Stage 1 — Product requirements and architecture.**
+**Stage 1 — V1 requirements and architecture reconciliation.**
 
-The product mission is recorded in `Rayenbouzaien/virgo/README.md`. The implementation stack and detailed architecture are not yet approved. Start by turning the mission into bounded requirements and architecture decisions; do not begin speculative implementation.
+The PR #9 documentation branch is being revised to match the ratified Auditor V1 product boundary. PR #6 remains the detailed Auditor requirements source. No application implementation is authorized until separate explicit Stage 1 approval.
