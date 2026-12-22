@@ -1,6 +1,6 @@
 # VIRGO V1 — Product Requirements and Architecture
 
-**Status:** Stage 1 requirements and logical-architecture closeout completed (2026-12-22). Copilot Agent review findings remediated/dispositioned; five inline threads resolved. PR #9 remains open for merge process. Stage 2 implementation is not authorized until separate owner approval.
+**Status:** Stage 1 requirements and logical-architecture closeout completed (2026-12-22). Copilot Agent review findings remediated/dispositioned; five inline threads resolved. PR #9 was squash-merged to product `main` (merge commit `013bab6b755615e06ca1f6be22ed93d4e58915e5eafd0d8a600e3e4ff91aef9f`). Stage 2 implementation is not authorized until separate owner approval.
 
 ## Objective
 
@@ -64,7 +64,7 @@ Acceptance criteria:
 
 ## Stage 1 closeout
 
-Stage 1 is closed for requirements and logical-architecture scope. The formal closeout report is [published in the VIRGO product repository](https://github.com/Rayenbouzaien/virgo/blob/docs/stage-1-product-requirements/docs/architecture/reconciliation/07-stage-1-closeout-report.md). The Stage 1 acceptance issue is closed. PR #9 remains open for the repository merge process; Stage 1 closeout and PR merge are distinct decisions.
+Stage 1 is closed for requirements and logical-architecture scope. The formal closeout report is [published in the VIRGO product repository](https://github.com/Rayenbouzaien/virgo/blob/docs/stage-1-product-requirements/docs/architecture/reconciliation/07-stage-1-closeout-report.md). The Stage 1 acceptance issue is closed. PR #9 was squash-merged to product `main` (merge commit `013bab6b755615e06ca1f6be22ed93d4e58915e5eafd0d8a600e3e4ff91aef9f`). Stage 1 closeout and PR merge are complete.
 
 ## Acceptance criteria
 
