@@ -1,6 +1,6 @@
 # VIRGO V1 — Product Requirements and Architecture
 
-**Status:** Stage 1 owner-approved (2026-12-22), with formal closeout pending independent review and final PR #9 readiness. Application implementation is not authorized until closeout.
+**Status:** Stage 1 requirements and logical-architecture closeout completed (2026-12-22). Copilot Agent review findings remediated/dispositioned; five inline threads resolved. PR #9 remains open for merge process. Stage 2 implementation is not authorized until separate owner approval.
 
 ## Objective
 
@@ -24,10 +24,10 @@ Project profiles, code analysis, CI/CD orchestration, dependency maintenance, re
 
 The following are owner-accepted or documented: local-first Windows/single operator/CLI; GitHub-only read-only V1; six-object logical domain contract; GitHub App preferred with constrained fine-grained PAT fallback; one bundled in-process adapter; manual bounded execution; and 30/90-day retention.
 
-Remaining Stage 1 decisions:
+Stage 1 decisions and review closeout:
 - ADR-006 v0.3.1 records deliberate language-selection deferral; neither C# nor .NET is preferred. Give Go, Rust, C++, Python and justified alternatives primary consideration in Stage 2; include C#/.NET only as neutral comparators where technically justified.
 - Owner confirmation of the default rule catalogue is complete: Metadata: read + Contents: read; optional Actions: read and Administration: read remain disabled unless explicitly enabled.
-- Independent adversarial review, blocker/major finding disposition, and final PR #9 readiness remain open. Owner approved Stage 1 on 2026-12-22; this does not authorize Stage 2 before closeout.
+- Separate Copilot Agent adversarial review is complete; all findings were dispositioned and all five inline threads resolved. This is independent AI-agent review, not human reviewer approval. PR #9 was rechecked open, ready for review, and mergeable; no workflow runs or commit status checks exist for the current head. Owner approval and Stage 1 closeout do not authorize Stage 2.
 
 Windows credential-protection and comparative language feasibility are Stage 2 entry tasks; App installation and endpoint conformance are Stage 3 gates. These are not claimed as completed tests.
 
@@ -37,8 +37,8 @@ Detailed plans: [[../10 - Delivery Stages/Stage 1 - Requirements and Architectur
 
 This is a development-governance requirement for the **VIRGO product repository**. It is not a VIRGO runtime capability and does not imply that VIRGO will install templates into target repositories.
 
-Pull request: https://github.com/Rayenbouzaien/virgo/pull/8  
-Branch: `docs/github-issue-templates`  
+Pull request: https://github.com/Rayenbouzaien/virgo/pull/8
+Branch: `docs/github-issue-templates`
 State: **MERGED to `main` on 2026-12-20** (merge commit `53d012047246bd45cb534103bec3627b24fd1fd763f8423dfa9d9c0ec545b3cd`).
 
 Now present on the default branch (`main`):
@@ -62,9 +62,9 @@ Acceptance criteria:
 - [x] Owner confirmed that all four issue forms render and work in GitHub's New Issue UI.
 - [x] Removed the unavailable private-vulnerability-reporting contact link and documented trusted-private-channel disclosure handling for this private repository.
 
-## First bounded product-definition deliverable
+## Stage 1 closeout
 
-Approve the reconciled Stage 1 baseline, then build the Minimal Core in Stage 2 and GitHub Auditor V1 in Stage 3. Do not design future CI/CD, remediation, deployment, or checker-generation systems into V1.
+Stage 1 is closed for requirements and logical-architecture scope. The formal closeout report is [published in the VIRGO product repository](https://github.com/Rayenbouzaien/virgo/blob/docs/stage-1-product-requirements/docs/architecture/reconciliation/07-stage-1-closeout-report.md). The Stage 1 acceptance issue is closed. PR #9 remains open for the repository merge process; Stage 1 closeout and PR merge are distinct decisions.
 
 ## Acceptance criteria
 
@@ -87,7 +87,7 @@ The PStack protocol is available, but the actual PStack playbook skill files wer
 
 ## Next action
 
-The issue forms are owner-confirmed working. Keep the security disclosure limitation documented. Stage 1 is ready for final owner disposition: resolve ADR-006, complete an independent adversarial review, and record explicit approval. Do not merge PR #6 or PR #9 without explicit authorization, and do not begin application implementation before Stage 1 approval.
+The issue forms are owner-confirmed working. Keep the security disclosure limitation documented. Stage 1 documentation closeout is complete. Do not merge PR #9 without required authorization. Stage 2 remains unauthorized; after separate owner authorization, begin with the comparative language/runtime feasibility spike. Do not begin application implementation before that authorization.
 
 
 ## Technology decision correction — owner clarification (2026-12-22)
