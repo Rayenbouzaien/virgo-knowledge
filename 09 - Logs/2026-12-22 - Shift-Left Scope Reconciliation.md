@@ -102,3 +102,21 @@ Additional knowledge-vault commits:
 - PR #9 remains open and draft; PR #6 remains open and unmerged.
 - Principal edited product documents were fetched back after updates.
 - Full post-revision cross-document review, line-by-line Auditor PR #6 mapping, and owner review are still outstanding.
+
+
+## Owner technology clarification — 2026-12-22
+
+The owner clarified that C# is not preferred. Go, Rust, C++, or other languages are acceptable. Windows is the initial target, but long-term Linux/macOS support should remain feasible. The previous ADR-006 recommendation of C#/.NET 10 LTS is superseded.
+
+Actions completed in `Rayenbouzaien/virgo` on branch `docs/stage-1-product-requirements`:
+- ADR-006 revised to v0.3.0: no language selected; comparative Stage 2 feasibility spike required.
+- ADR index updated to reflect deliberate deferral.
+- Stage 1 approval-readiness report updated so language selection is not a Stage 1 blocker.
+- Cross-document consistency report updated to record and resolve the prior technology-direction mismatch.
+- Issue #16 changed to technology-neutral architecture/traceability verification.
+- Issue #18 changed from a .NET-only POC to a comparative Go/Rust/C++/C#/.NET/Python feasibility spike.
+- PR #9 description updated to reflect the owner decision.
+
+The comparative workload must reflect GitHub API-bound inspection of potentially large repositories: pagination, response streaming/parsing, bounded memory/concurrency, rate limits, cancellation, partial-result preservation, local report generation, Windows credential protection, packaging, and future platform CI. No synthetic microbenchmark alone can determine the winner.
+
+This clarification does not close Stage 1. Independent adversarial review and explicit owner approval remain open. No implementation or language selection has been authorized.
