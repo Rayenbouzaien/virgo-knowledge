@@ -23,7 +23,7 @@
 
 ## Stage 2 — Minimal Core
 
-**Goal:** establish the smallest coherent local application foundation after Stage 1 approval.
+**Goal:** establish the smallest coherent local application foundation after Stage 1 approval. Detailed work packages: [[../10 - Delivery Stages/Stage 2 - Minimal Core]].
 
 - [ ] Implement the local CLI entry point and strict input validation.
 - [ ] Implement the Operation lifecycle and capability contract.
@@ -37,7 +37,7 @@
 
 ## Stage 3 — GitHub Auditor V1
 
-**Goal:** deliver repeatable read-only audits with honest evidence and partial-result semantics.
+**Goal:** deliver repeatable read-only audits with honest evidence and partial-result semantics. Detailed work packages: [[../10 - Delivery Stages/Stage 3 - GitHub Auditor V1]].
 
 - [ ] Implement the bundled first-party GitHub adapter using the approved App/PAT authentication model.
 - [ ] Verify endpoint-to-permission mapping against representative public and explicitly selected private repositories.
@@ -52,6 +52,8 @@
 **Exit gate:** all V1 acceptance tests pass; no target mutation or execution path exists; privacy and retention behavior is verified.
 
 ## Future capability review — not committed V1 scope
+
+Admission gate: [[../10 - Delivery Stages/Stage 4 - Future Capability Review]].
 
 Potential future work may include additional providers, project profiles, CI/quality orchestration, dependency intelligence, remediation, merge/deployment governance, AI, hosting, multi-user operation, and recurring schedules.
 
@@ -71,6 +73,4 @@ Each candidate requires a concrete requirement, separate product decision, threa
 
 ## Current stage
 
-**Stage 1 — V1 requirements and architecture reconciliation.**
-
-The PR #9 documentation branch is being revised to match the ratified Auditor V1 product boundary. PR #6 remains the detailed Auditor requirements source. No application implementation is authorized until separate explicit Stage 1 approval.
+**Stage 1 — ready for final owner disposition; not yet approved.** PR #9 contains the reconciled architecture baseline; PR #6 contains the detailed Auditor requirements and linked initial rule catalogue. ADR-006 owner decision, independent adversarial review, and explicit Stage 1 approval remain open. No application implementation is authorized.
