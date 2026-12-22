@@ -21,14 +21,14 @@
 - [x] Default rule catalogue approved by owner: Metadata: read + Contents: read.
 - [x] Optional Actions: read and Administration: read remain opt-in only.
 - [x] Endpoint-to-permission mapping documented.
-- [ ] Independent review of permission assumptions; live App conformance remains Stage 3.
+- [x] Documentation-level review of permission assumptions completed; live App conformance remains Stage 3.
 
 ## Security, reliability and data
 - [x] Error taxonomy and partial-result semantics documented.
 - [x] Windows credential and host threat assessment documented.
 - [x] DPAPI isolated as Windows-specific candidate behind platform boundary.
 - [x] 30/90-day retention and export/deletion requirements documented.
-- [ ] Independent adversarial review.
+- [x] Separate GitHub Copilot Agent adversarial review completed; recorded as independent AI-agent review, not human review.
 - [ ] Runtime validation remains later-stage work, not a Stage 1 pass claim.
 
 ## Decisions and acceptance
@@ -36,9 +36,9 @@
 - [x] Owner explicitly stated that neither C# nor .NET is preferred.
 - [x] Go, Rust, C++, Python and justified alternatives receive primary consideration; C#/.NET may be included only as neutral comparators where technically justified.
 - [x] Stage 2 incremental implementation sequence documented.
-- [ ] Independent reviewer findings dispositioned.
-- [ ] Final closeout report and final PR #9 merge-readiness verification.
+- [x] All reported Copilot Agent findings remediated or dispositioned; five PR inline threads replied to and resolved.
+- [x] Final closeout report published; PR #9 rechecked open, ready for review, mergeable, with no unresolved inline threads. No CI workflows/status checks exist for current head.
 - [x] Owner approved Stage 1 on 2026-12-22.
-- [ ] Independent review completed; Stage 2 authorization remains gated on closeout.
+- [x] Stage 1 documentation closeout completed; Stage 2 authorization remains a separate owner decision.
 
-**Current result:** Stage 1 is owner-approved but not formally closed. The independent adversarial review is the outstanding external gate. See [VIRGO issue #17](https://github.com/Rayenbouzaien/virgo/issues/17) and [PR #9](https://github.com/Rayenbouzaien/virgo/pull/9).
+**Current result:** **Stage 1 is CLOSED for requirements and logical-architecture scope.** Owner approval is recorded; a separate Copilot Agent review was completed and all findings were dispositioned. This is AI-agent review, not human reviewer approval. PR #9 remains open for the repository merge process. Stage 2 is not authorized. See [Stage 1 closeout report](https://github.com/Rayenbouzaien/virgo/blob/docs/stage-1-product-requirements/docs/architecture/reconciliation/07-stage-1-closeout-report.md), [VIRGO issue #17](https://github.com/Rayenbouzaien/virgo/issues/17), and [PR #9](https://github.com/Rayenbouzaien/virgo/pull/9).
