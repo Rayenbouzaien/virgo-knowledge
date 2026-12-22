@@ -4,18 +4,20 @@
 
 ## Stage 1 — V1 requirements and architecture
 
-**Goal:** complete and approve a coherent, testable design for the local GitHub repository auditor.
+**Goal:** approve a coherent, testable design for the local GitHub repository auditor. Detailed work packages: [[../10 - Delivery Stages/Stage 1 - Requirements and Architecture]].
 
-- [ ] Reconcile PRD, README, Auditor requirements, system context, domain model, integration contract, security model, ADRs, and traceability artifacts.
-- [ ] Confirm the local-first Windows, single-operator, CLI-first operating envelope.
-- [ ] Finalize minimal Core responsibilities and dependency direction.
-- [ ] Finalize six candidate domain objects: Operation, Capability, Evidence, Finding, AuditResult, Report.
-- [ ] Finalize Operation lifecycle and separate Finding/Evidence result semantics.
-- [ ] Finalize the bundled GitHub adapter contract, permission map, API error model, pagination, rate limits, retries, and partial-result behavior.
-- [ ] Finalize local evidence/report storage, 30/90-day retention enforcement requirements, deletion/export, and backup boundaries.
-- [ ] Complete the V1 threat model and Windows credential/host validation plan.
-- [ ] Complete requirement-to-architecture traceability and Stage 1 acceptance review.
-- [ ] Obtain explicit owner approval before implementation.
+- [x] Reconcile PRD, README, Auditor requirements, system context, domain model, integration contract, security model, ADRs, and traceability artifacts.
+- [x] Confirm the local-first Windows, single-operator, CLI-first operating envelope.
+- [x] Define minimal Core responsibilities, dependency direction, and single-process modular-monolith boundary.
+- [x] Approve six domain objects: Operation, Capability, Evidence, Finding, AuditResult, Report.
+- [x] Define Operation lifecycle separately from Finding states and evidence/report lifecycle.
+- [x] Specify the bundled GitHub adapter contract, endpoint/permission map, API error model, pagination, rate-limit/retry policy, and partial-result behavior. Numeric budgets and runtime conformance remain later-stage gates.
+- [x] Specify local evidence/report storage, 30/90-day retention, deletion/export, and backup boundaries. Runtime enforcement tests remain Stage 3 gates.
+- [x] Complete the V1 threat model and Windows credential/host validation plan. Actual host/DPAPI verification is a Stage 2 gate.
+- [x] Complete Auditor-to-PRD traceability and static cross-document review.
+- [ ] Owner accepts or explicitly defers ADR-006 (.NET 10 LTS recommendation).
+- [ ] Complete independent adversarial review or record explicit owner acceptance of its absence.
+- [ ] Obtain explicit Stage 1 approval before implementation.
 
 **Exit gate:** all V1 requirements and architecture decisions are consistent; remaining evidence gates and owner decisions are explicit; the complete Stage 1 baseline is explicitly approved.
 
