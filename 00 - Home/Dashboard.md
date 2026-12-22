@@ -1,10 +1,10 @@
 # VIRGO — Dashboard
 
-> Single operational dashboard for designing, building, verifying, and maintaining the VIRGO engineering operations platform.
+> Single operational dashboard for designing, building, verifying, and maintaining the VIRGO local GitHub repository auditor.
 
 ## Product identity
 
-VIRGO is the engineering operations and repository-governance product being developed in `Rayenbouzaien/virgo`. The private `virgo-knowledge` repository is a temporary internal development and operations vault, not a second product.
+VIRGO V1 is a local-first, Windows-based, single-operator GitHub repository auditor being developed in `Rayenbouzaien/virgo`. The private `virgo-knowledge` repository is a temporary internal development and operations vault, not a second product.
 
 The full product description and public-facing technical documentation belong in the VIRGO product repository. This vault records only the internal decisions, task state, procedures, and evidence needed to build and operate VIRGO.
 
@@ -14,7 +14,7 @@ The full product description and public-facing technical documentation belong in
 
 Verified and owner-confirmed status:
 - `Rayenbouzaien/virgo` is the product repository; `Rayenbouzaien/virgo-knowledge` is its temporary internal knowledge vault.
-- The product repository's `main` baseline remains documentation-only; no application implementation has started.
+- The product repository's `main` baseline remains documentation-only; no application implementation has started. The PR #9 documentation branch is being reconciled to the ratified Auditor V1 identity and scope.
 - PR #9 (Stage 1 product requirements/architecture) remains the active architecture proposal and must be checked live before consequential work.
 - PR #6 (legacy read-only Auditor requirements) remains a separate capability specification requiring reconciliation with the platform PRD and architecture.
 - PR #8 (GitHub issue forms and triage guidance) was merged to product `main`; the owner confirmed that the forms render and work.
@@ -47,7 +47,7 @@ These decisions constrain the V1 proposal. They do not prove implementation safe
 - Operation state in memory; reports in a per-user local application-data directory; operator-initiated export.
 - Minimal allowlisted evidence; no raw payloads by default; no automatic backup or remote telemetry.
 
-A local modular monolith is the current architectural recommendation, not yet an approved detailed component design. Candidate module boundaries and communication contracts remain under discussion.
+A local modular monolith is the current architectural recommendation, not yet an approved detailed component design. The V1 capability is the GitHub repository auditor; repository discovery is part of its bounded collection flow, not a separate general-purpose product platform. Candidate module boundaries and communication contracts remain under discussion.
 
 ## Architecture and evidence gates
 
@@ -98,7 +98,7 @@ This is a sequencing proposal, not implementation authorization.
 
 ## Current next action
 
-Continue the architecture discussion at the Core boundary level: responsibilities and non-responsibilities, module dependency rules, domain entities and lifecycle states, capability/adapter contracts, failure and partial-result semantics, persistence boundaries, and testability. Record decisions as proposed until explicitly ratified. Do not begin implementation before separate Stage 1 approval.
+Complete the PR #9 shift-left reconciliation: re-review every changed document, align remaining ADR/reconciliation references, verify PR #6 requirement traceability, and synchronize this vault with the product branch. Then complete the proposed Core boundaries, six candidate V1 domain objects, GitHub adapter contract, and failure/partial-result semantics. Keep proposals distinct from ratified policy. Do not begin implementation or merge the documentation PRs before separate Stage 1 approval.
 
 ## Knowledge navigation
 
