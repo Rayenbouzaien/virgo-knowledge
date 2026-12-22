@@ -72,16 +72,12 @@ This CI pipeline is for VIRGO itself. It must not dispatch workflows in target r
 
 ## Product delivery sequence
 
-0. **Architecture:** complete and approve the requirements, boundaries, threat model, domain model, integration contracts, and ADRs.
-1. **Core:** establish the minimal local application foundation, lifecycle, configuration, policy/authorization boundaries, evidence primitives, and CLI skeleton.
-2. **Repository discovery:** implement and verify the first independently useful GitHub capability.
-3. **Auditor:** add read-only repository audit collection and evidence-backed results.
-4. **Rules and findings:** add deterministic evaluation and explainable findings only after their contracts are defined.
-5. **Evidence/reporting:** implement report generation, retention, deletion, and operator-initiated export.
-6. **Further capabilities:** expand based on validated requirements.
-7. **Future review:** consider hosting, augmentation, multi-user operation, and deployment only after the local product has matured and separate approval is obtained.
+1. **Stage 1 — Requirements and Architecture:** complete and approve the V1 product boundary, C1–C3, six-object domain model, GitHub adapter/permission contract, security model, ADRs, traceability, and acceptance gates.
+2. **Stage 2 — Minimal Core:** build the local CLI, six domain objects, operation lifecycle, execution policy, fake adapter contract, tests, and CI.
+3. **Stage 3 — GitHub Auditor V1:** add GitHub authentication, read-only collection, deterministic rule evaluation, partial-safe results, Markdown/JSON reports, and retention enforcement.
+4. **Stage 4 — Future Capability Review:** consider additional capabilities only through separate requirements, threat models, ADRs, and owner approval.
 
-This is a sequencing proposal, not implementation authorization.
+This sequence is authoritative for delivery planning. It does not authorize implementation before Stage 1 approval.
 
 ## Operating rules
 
@@ -89,8 +85,8 @@ This is a sequencing proposal, not implementation authorization.
 2. Inspect live source, repository, issue, PR, workflow, and permission state before consequential actions.
 3. Maintain one canonical task state and avoid repeating completed work.
 4. Distinguish verified, owner-confirmed, inferred, unknown, blocked, deferred, and decision-required facts.
-5. Treat every target repository independently; discover its actual stack, commands, deployment, dependencies, and constraints.
-6. Require an explicit project profile and risk policy before VIRGO automates anything against a target.
+5. Treat every target repository independently; audit only repositories explicitly selected by the operator.
+6. Do not infer target-code, build, test, deployment, or source-analysis requirements; those are outside V1.
 7. Use least privilege, reviewable changes, and recovery paths; preserve read-only Auditor V1 boundaries.
 8. Never promote an unverified change or silently bypass a failing quality gate.
 9. Never merge, deploy, delete, or alter consequential settings without the required authorization.
