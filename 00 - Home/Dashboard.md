@@ -10,7 +10,7 @@ The full product description and public-facing technical documentation belong in
 
 ## Current product state — 2026-12-21
 
-**Stage 1 — requirements and architecture: ready for final owner disposition, not approved.** Product/architecture documents are reconciled; ADR-006 stack decision, independent adversarial review, and explicit owner approval remain open. **Implementation is not authorized.**
+**Stage 1 — requirements and architecture: documentation substantially reconciled; not approved.** ADR-006 deliberately defers language selection to a comparative Stage 2 spike. Independent adversarial review, default rule-catalogue owner confirmation, final PR readiness, and explicit owner approval remain open. **Implementation is not authorized.**
 
 Verified and owner-confirmed status:
 - `Rayenbouzaien/virgo` is the product repository; `Rayenbouzaien/virgo-knowledge` is its temporary internal knowledge vault.
@@ -20,7 +20,7 @@ Verified and owner-confirmed status:
 - PR #8 (GitHub issue forms and triage guidance) was merged to product `main`; the owner confirmed that the forms render and work.
 - The five V1 policy choices and the initial deployment direction were ratified by the owner on 2026-12-21.
 - The incremental feature → tests → CI verification method was also confirmed by the owner.
-- ADR-006 recommends C#/.NET 10 LTS based on Windows support, DPAPI integration, typed domain contracts, and self-contained CLI packaging; the owner decision remains pending. No application implementation stack is approved until that decision is recorded.
+- ADR-006 v0.3.0 deliberately defers language selection to a comparative Stage 2 feasibility spike. C# is not preferred; Go, Rust, C++, C#/.NET, Python, and justified alternatives may be evaluated. No language is selected in Stage 1.
 
 ## Ratified V1 owner decisions
 
@@ -51,10 +51,10 @@ The owner accepted the single-process modular-monolith direction, the six-object
 
 ## Architecture and evidence gates
 
-- ADR-006 (.NET 10 LTS recommendation) awaits owner acceptance or explicit deferral to a Stage 2 feasibility spike.
+- ADR-006 language selection is deliberately deferred to a comparative Stage 2 feasibility spike; it is not a Stage 1 blocker.
 - Independent adversarial review of the reconciled baseline remains pending.
 - GitHub endpoint-to-permission documentation mapping and default rule catalogue are complete; actual App installation conformance is a Stage 3 gate.
-- Windows DPAPI/ACL/standard-user proof-of-concept is a Stage 2 entry gate after Stage 1 approval.
+- Windows credential-protection/ACL feasibility and comparative language/runtime prototypes are Stage 2 entry work after Stage 1 approval.
 - Retention, deletion/export, and privacy enforcement tests are Stage 3 release gates.
 - Explicit Stage 1 owner approval remains required.
 
