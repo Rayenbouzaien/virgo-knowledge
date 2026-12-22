@@ -2,7 +2,7 @@
 
 ## Primary objective
 
-Build VIRGO as a dependable engineering operations and repository-governance product. It discovers and assesses independent target repositories, preserves evidence and uncertainty, and progressively gains carefully bounded engineering capabilities.
+Build VIRGO V1 as a dependable local-first Windows GitHub repository auditor for one operator. It inspects explicitly selected repositories through read-only APIs, evaluates deterministic checks, preserves evidence and uncertainty, and produces local reports.
 
 VIRGO does not own target projects' product direction, feature prioritization, or domain logic. Each target remains an independent system with its own stack, dependencies, tests, deployment model, and risk tolerance.
 
@@ -26,7 +26,7 @@ These are policy and direction decisions. They do not establish technical feasib
 
 ## Proposed V1 product boundary
 
-The current proposal is a local, single-operator Windows application with a CLI-first interface and GitHub as the initial provider.
+The ratified V1 product boundary is a local, single-operator Windows application with a CLI-first interface and GitHub as its only provider.
 
 Auditor V1 is strictly read-only and limited to GitHub API repository-state inspection:
 - No target repository writes or mutation.
@@ -39,15 +39,16 @@ Auditor V1 is strictly read-only and limited to GitHub API repository-state insp
 
 The proposed first-party GitHub adapter is bundled in-process. Dynamic third-party plugin loading, hosted service, inbound listener, AI, merges, deployments, and target mutation are outside V1.
 
-## Product responsibilities
+## V1 product responsibilities
 
-1. Discover repositories and build verified project profiles.
-2. Audit within explicit capability and permission boundaries.
-3. Preserve evidence provenance, timestamps, confidence, limitations, and partial results.
-4. Evaluate deterministic project-specific policies when those capabilities are designed and approved.
-5. Progressively add CI/quality orchestration and safe maintenance only after separate contracts, controls, and approvals exist.
-6. Produce actionable reports and retain/delete them according to the ratified policy.
-7. Keep human authorization explicit for consequential operations.
+1. Accept explicitly selected GitHub repository identifiers and validate them.
+2. Collect only approved GitHub repository-state observations through read-only APIs.
+3. Evaluate a versioned deterministic rule catalogue.
+4. Preserve evidence provenance, timestamps, limitations, and partial results.
+5. Produce local Markdown/JSON reports and enforce the ratified retention/export policy.
+6. Protect credentials and keep access limited to selected repositories.
+
+Project profiles, CI/quality orchestration, maintenance, remediation, deployment, AI, hosting, and multi-user operation are not V1 responsibilities.
 
 ## Explicit non-goals and boundaries
 
