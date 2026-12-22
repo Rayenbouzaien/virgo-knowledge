@@ -120,3 +120,14 @@ Finish Stage 1 closure: owner disposition of ADR-006, independent adversarial re
 Large-repository suitability must be evaluated against the actual GitHub API workload: pagination, rate limits, network latency, bounded concurrency, streaming/large response parsing, memory limits, cancellation, and partial-result correctness. Windows DPAPI must remain behind a platform-specific credential boundary so it does not constrain the domain/Core architecture.
 
 **Stage 1 remains open:** independent adversarial review and explicit owner approval are still required. The comparative language spike is a Stage 2 entry task, not a Stage 1 blocker.
+
+
+## Delivery-stage documentation
+
+- [[../10 - Delivery Stages/Stage 1 - Requirements and Architecture/00 - Stage Overview]]
+- [[../10 - Delivery Stages/Stage 1 - Requirements and Architecture/01 - Stage 1 Closeout Checklist]]
+- [[../10 - Delivery Stages/Stage 2 - Minimal Core Implementation/00 - Stage Overview]]
+- [[../10 - Delivery Stages/Stage 3 - GitHub Auditor V1/00 - Stage Overview]]
+- [[../10 - Delivery Stages/Stage 4 - Hardening and Release/00 - Stage Overview]]
+
+Stage 1 remains open pending independent review, owner confirmation of the default rule catalogue, and explicit approval. Stage 2 and later documents are planning baselines only; they do not authorize implementation.
