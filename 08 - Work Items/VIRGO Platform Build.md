@@ -1,6 +1,6 @@
 # VIRGO V1 — Product Requirements and Architecture
 
-**Status:** IN PROGRESS — product requirements, architecture baseline, and repository-governance workflow are being defined. Application implementation is not authorized until architecture decisions are approved.
+**Status:** Stage 1 owner-approved (2026-12-22), with formal closeout pending independent review and final PR #9 readiness. Application implementation is not authorized until closeout.
 
 ## Objective
 
@@ -25,9 +25,9 @@ Project profiles, code analysis, CI/CD orchestration, dependency maintenance, re
 The following are owner-accepted or documented: local-first Windows/single operator/CLI; GitHub-only read-only V1; six-object logical domain contract; GitHub App preferred with constrained fine-grained PAT fallback; one bundled in-process adapter; manual bounded execution; and 30/90-day retention.
 
 Remaining Stage 1 decisions:
-- ADR-006 v0.3.0 records deliberate language-selection deferral; compare Go, Rust, C++, C#/.NET, Python and justified alternatives in Stage 2.
-- Owner confirmation of the default rule catalogue (Metadata: read + Contents: read); optional Actions/Admin rules remain disabled by default.
-- Independent adversarial review and explicit Stage 1 approval.
+- ADR-006 v0.3.1 records deliberate language-selection deferral; neither C# nor .NET is preferred. Give Go, Rust, C++, Python and justified alternatives primary consideration in Stage 2; include C#/.NET only as neutral comparators where technically justified.
+- Owner confirmation of the default rule catalogue is complete: Metadata: read + Contents: read; optional Actions: read and Administration: read remain disabled unless explicitly enabled.
+- Independent adversarial review, blocker/major finding disposition, and final PR #9 readiness remain open. Owner approved Stage 1 on 2026-12-22; this does not authorize Stage 2 before closeout.
 
 Windows credential-protection and comparative language feasibility are Stage 2 entry tasks; App installation and endpoint conformance are Stage 3 gates. These are not claimed as completed tests.
 
@@ -94,11 +94,11 @@ The issue forms are owner-confirmed working. Keep the security disclosure limita
 
 This section supersedes the earlier C#/.NET 10 LTS recommendation above.
 
-- C# is not the owner's preferred choice.
+- Neither C# nor .NET is the owner's preferred choice.
 - Windows is the initial platform; future Linux/macOS portability must remain feasible.
-- Go, Rust, C++, C#/.NET, Python, and justified alternatives may be evaluated.
+- Go, Rust, C++, Python, and justified alternatives receive primary consideration; C#/.NET may be included only as neutral comparators where technically justified.
 - No language is selected in Stage 1.
-- ADR-006 v0.3.0 intentionally defers the choice to a comparative Stage 2 feasibility spike, tracked by [Issue #18](https://github.com/Rayenbouzaien/virgo/issues/18).
+- ADR-006 v0.3.1 intentionally defers the choice to a comparative Stage 2 feasibility spike, tracked by [Issue #18](https://github.com/Rayenbouzaien/virgo/issues/18).
 - Large-repository performance evaluation must model GitHub API pagination, rate limits, network latency, bounded concurrency, memory, streaming, cancellation and partial results. V1 does not clone or scan repository source trees.
 - Windows DPAPI must be isolated behind a platform-specific credential-protection interface.
 
