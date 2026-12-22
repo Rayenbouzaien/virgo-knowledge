@@ -1,24 +1,24 @@
-# VIRGO Platform — Product Requirements and Architecture
+# VIRGO V1 — Product Requirements and Architecture
 
 **Status:** IN PROGRESS — product requirements, architecture baseline, and repository-governance workflow are being defined. Application implementation is not authorized until architecture decisions are approved.
 
 ## Objective
 
-Build VIRGO as the engineering operations, repository governance, and CI/CD platform for the 13-project collection. It must audit, verify, maintain, update, and safely remediate target projects while preserving their independence and preventing unverified changes from breaking existing functionality.
+Build VIRGO V1 as a local-first, Windows-based, single-operator GitHub repository auditor. It inspects explicitly selected repositories through read-only GitHub APIs, evaluates deterministic checks, preserves evidence and uncertainty, and produces local Markdown/JSON reports. It is not a general engineering-operations or CI/CD platform in V1.
 
 The authoritative product mission and safety invariants are in `Rayenbouzaien/virgo/README.md`.
 
-## Required product capabilities
+## Required V1 capabilities
 
-1. Repository discovery and project-specific technical profiles.
-2. Evidence-backed code, architecture, dependency, configuration, and security audits.
-3. Per-project CI/CD orchestration using verified commands and project-specific policies.
-4. Dependency/runtime/action/tool update intelligence and compatibility assessment.
-5. Defect detection, risk classification, and remediation planning.
-6. Isolated, reviewable fixes with regression and compatibility verification.
-7. Controlled merge/deployment gates and explicit approval boundaries.
-8. Post-change health verification, monitoring, and recovery support.
-9. Consolidated reporting with traceable evidence and honest unknown states.
+1. Validate explicitly selected GitHub repository identifiers.
+2. Collect approved repository metadata and selected configuration through read-only APIs.
+3. Evaluate a versioned deterministic rule catalogue.
+4. Preserve Present, Missing, Unknown, and NotApplicable result semantics.
+5. Isolate per-repository failures and preserve valid partial results.
+6. Generate equivalent Markdown and JSON reports with provenance, timestamps, versions, and limitations.
+7. Retain minimal local reports/evidence metadata under the ratified retention policy.
+
+Project profiles, code analysis, CI/CD orchestration, dependency maintenance, remediation, merge, deployment, AI, and multi-user/hosted operation are future candidates only.
 
 ## Architecture questions to resolve
 
@@ -67,7 +67,7 @@ Acceptance criteria:
 
 ## First bounded product-definition deliverable
 
-Produce a product requirements document and architecture decision set covering actors and use cases, functional/non-functional requirements, trust boundaries and threat model, target-project onboarding, audit/evidence lifecycle, CI/CD and remediation lifecycle, risk tiers and approvals, failure isolation and recovery, and a reasoned technology selection.
+Produce a V1 PRD and architecture decision set covering the single local operator, GitHub-only read-only capability, minimal Core boundaries, six candidate domain objects, GitHub adapter contract, Windows/credential threat model, evidence/report lifecycle, API failure and partial-result semantics, and Stage 1 acceptance gates. Do not design future CI/CD, remediation, deployment, or checker-generation systems into V1.
 
 ## Acceptance criteria
 
@@ -89,4 +89,4 @@ The PStack protocol is available, but the actual PStack playbook skill files wer
 
 ## Next action
 
-The issue forms are owner-confirmed working. Keep the security disclosure limitation documented: GitHub private vulnerability reporting is unavailable for this private repository; vulnerability details must be shared through a trusted private channel. Continue reconciling the open legacy auditor specification (PR #6) with the broader VIRGO platform PRD. Do not merge PR #6 without explicit approval, and do not begin application implementation before architecture approval.
+The issue forms are owner-confirmed working. Keep the security disclosure limitation documented: GitHub private vulnerability reporting is unavailable for this private repository; vulnerability details must be shared through a trusted private channel. Continue the PR #9 shift-left reconciliation against the Auditor V1 product boundary and PR #6 capability requirements. Verify all changed documents and traceability before Stage 1 review. Do not merge PR #6 or PR #9 without explicit approval, and do not begin application implementation before separate Stage 1 approval.
