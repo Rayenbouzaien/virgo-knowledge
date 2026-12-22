@@ -68,3 +68,37 @@ Knowledge main:
 5. Validate the six candidate domain objects, their fields/invariants, operation lifecycle, finding semantics, and evidence retention boundary.
 6. Complete GitHub endpoint-to-permission mapping and API conformance plan.
 7. Close remaining static-document contradictions, then reassess Stage 1 readiness. Keep implementation gated until separate explicit owner approval.
+
+
+## Second reconciliation pass — 2026-12-22
+
+Additional product-branch corrections:
+- PRD v0.4.0 now scopes actors, security, authorization, operation lifecycle, integrations, evidence/retention, failure handling, roadmap, and architecture decisions to Auditor V1.
+- PRD architecture decision table now records the V1 disposition for OD-01–OD-14 rather than presenting already-ratified decisions as unresolved alternatives.
+- Stage 1 acceptance criteria were narrowed to the local process, six candidate domain objects, read-only scope, and V1 threat model.
+- System context now states the V1 Operation Manager → Execution Policy → Auditor → GitHub adapter → Evidence Manager → Report Manager flow and dependency rules.
+- Domain model now defines minimum candidate fields/invariants for Operation, Capability, Evidence, Finding, AuditResult, and Report, plus V1 lifecycle/result semantics.
+- Integration contract now reflects the owner-ratified GitHub App preference and constrained fine-grained PAT fallback.
+- Security architecture's primary component table, trust-boundary diagram, and trust-boundary list now describe the local Windows Auditor V1 rather than future workers/AI/approval systems.
+- Stage 1 readiness report was refreshed: full post-revision review and PR #6 traceability remain pending.
+
+Additional product-branch commits:
+- PRD V1 security/lifecycle/roadmap/acceptance: `fe6ac846e61bac28efa02c5fbd889dda0f1cf022a07e45abcd24dfeb32f5885b`
+- PRD actors/metrics/decision dispositions: `35e6fd03c7dcd8fc39e17323021475ce1cc054eb72cdb4874847d02f67c87052`
+- System dependency rules and flow: `eb47c4a82fb87a18945101e5f72d45c3b8ec3f5e3f282bbd200345ab4f670169`
+- Six V1 domain object contracts: `08221212bb61d4e0bdf82283e3f37cd00b5153cadd734f9da7199706a1fa7212`
+- Integration authentication alignment: `5a627af210f6260d1ddccdb4dc487a67a0673698ca7a8534bd552ed6b0cb1ac4`
+- Security trust-boundary diagram: `208973532b17d5402b4176f2a44dc8cec50178468b6476bdd0dd4634417d12fb`
+- Stage 1 readiness refresh: `2372d1bddfcf3f0105794339f8c6feebf9e3109d640bdf8faef7f631d4d56c0c`
+
+Additional knowledge-vault commits:
+- Root AGENTS scope update: `2fb11335f6ecb0642184e0fe476e0d61e8f117a36cbd90625730a66ba0b03161`
+- VIRGO build work item: `18664896066ba64587286f0908b62b7b270caac115850517bef605c6db48fab2`
+- V1 roadmap rewrite: `2cd5339d3fb345c8bbd64d28245fd176ac5f7d3885967a2e678a717629809cf3`
+
+## Verification status
+
+- Product branch remains based on main with no behind commits at last compare.
+- PR #9 remains open and draft; PR #6 remains open and unmerged.
+- Principal edited product documents were fetched back after updates.
+- Full post-revision cross-document review, line-by-line Auditor PR #6 mapping, and owner review are still outstanding.
