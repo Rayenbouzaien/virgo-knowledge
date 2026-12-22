@@ -10,7 +10,7 @@ The full product description and public-facing technical documentation belong in
 
 ## Current product state — 2026-12-21
 
-**Stage 1 — requirements and architecture: documentation substantially reconciled; not approved.** ADR-006 deliberately defers language selection to a comparative Stage 2 spike. Independent adversarial review, default rule-catalogue owner confirmation, final PR readiness, and explicit owner approval remain open. **Implementation is not authorized.**
+**Stage 1 — requirements and architecture: owner-approved on 2026-12-22; not formally closed.** The default rule catalogue is approved (Metadata: read + Contents: read; Actions: read and Administration: read opt-in only). Neither C# nor .NET is preferred. ADR-006 defers stack selection to a comparative Stage 2 spike. Independent adversarial review, finding disposition, and final PR #9 merge-readiness verification remain open. **Stage 2 implementation is not authorized.**
 
 Verified and owner-confirmed status:
 - `Rayenbouzaien/virgo` is the product repository; `Rayenbouzaien/virgo-knowledge` is its temporary internal knowledge vault.
@@ -20,7 +20,7 @@ Verified and owner-confirmed status:
 - PR #8 (GitHub issue forms and triage guidance) was merged to product `main`; the owner confirmed that the forms render and work.
 - The five V1 policy choices and the initial deployment direction were ratified by the owner on 2026-12-21.
 - The incremental feature → tests → CI verification method was also confirmed by the owner.
-- ADR-006 v0.3.0 deliberately defers language selection to a comparative Stage 2 feasibility spike. C# is not preferred; Go, Rust, C++, C#/.NET, Python, and justified alternatives may be evaluated. No language is selected in Stage 1.
+- ADR-006 v0.3.1 deliberately defers language selection to a comparative Stage 2 feasibility spike. Neither C# nor .NET is preferred; Go, Rust, C++, Python, and justified alternatives receive primary consideration. C#/.NET may be included only as neutral comparators where technically justified. No language is selected in Stage 1.
 
 ## Ratified V1 owner decisions
 
@@ -51,12 +51,12 @@ The owner accepted the single-process modular-monolith direction, the six-object
 
 ## Architecture and evidence gates
 
-- ADR-006 language selection is deliberately deferred to a comparative Stage 2 feasibility spike; it is not a Stage 1 blocker.
+- ADR-006 v0.3.1 deliberately defers language selection to a comparative Stage 2 feasibility spike; neither C# nor .NET is preferred.
 - Independent adversarial review of the reconciled baseline remains pending.
 - GitHub endpoint-to-permission documentation mapping and default rule catalogue are complete; actual App installation conformance is a Stage 3 gate.
 - Windows credential-protection/ACL feasibility and comparative language/runtime prototypes are Stage 2 entry work after Stage 1 approval.
 - Retention, deletion/export, and privacy enforcement tests are Stage 3 release gates.
-- Explicit Stage 1 owner approval remains required.
+- Explicit Stage 1 owner approval was recorded on 2026-12-22; this does not waive the independent review gate.
 
 ## Incremental engineering method (after Stage 1 approval)
 
@@ -95,7 +95,7 @@ This sequence is authoritative for delivery planning. It does not authorize impl
 
 ## Current next action
 
-Finish Stage 1 closure: owner disposition of ADR-006, independent adversarial review, and final approval. Stage-by-stage execution plans are in [[../10 - Delivery Stages/README]]. The six-object domain contract and GitHub authentication direction are already owner-accepted. Do not start Stage 2 or merge PR #6/#9 without the required owner decision.
+Finish Stage 1 closure: obtain an independent adversarial review, disposition any blocker/major findings, then verify PR #9 merge readiness. Owner approval and default rule-catalogue approval are already recorded. Do not start Stage 2 implementation before formal closeout.
 
 ## Knowledge navigation
 
@@ -115,11 +115,11 @@ Finish Stage 1 closure: owner disposition of ADR-006, independent adversarial re
 
 ## Technology direction correction — 2026-12-22
 
-**Supersedes the earlier ADR-006/C# recommendation recorded above:** the owner does not prefer C#. Windows remains the initial V1 platform, but future Linux/macOS portability is a design constraint. Go, Rust, C++, C#/.NET, Python, and justified alternatives may be compared; no language is selected in Stage 1. ADR-006 v0.3.0 deliberately defers selection to a comparative Stage 2 feasibility spike. Do not treat the previous .NET-specific proof-of-concept issue as current; issue #18 now specifies a multi-candidate comparison.
+**Supersedes the earlier ADR-006/C#/.NET recommendation recorded above:** the owner does not prefer C# and does not prefer .NET. Windows remains the initial V1 platform, but future Linux/macOS portability is a design constraint. Go, Rust, C++, Python, and justified alternatives receive primary consideration; C#/.NET may be included only as neutral comparators where technically justified. No language is selected in Stage 1. ADR-006 v0.3.1 deliberately defers selection to a comparative Stage 2 feasibility spike. Do not treat the previous .NET-specific proof-of-concept issue as current; issue #18 now specifies a multi-candidate comparison.
 
 Large-repository suitability must be evaluated against the actual GitHub API workload: pagination, rate limits, network latency, bounded concurrency, streaming/large response parsing, memory limits, cancellation, and partial-result correctness. Windows DPAPI must remain behind a platform-specific credential boundary so it does not constrain the domain/Core architecture.
 
-**Stage 1 remains open:** independent adversarial review and explicit owner approval are still required. The comparative language spike is a Stage 2 entry task, not a Stage 1 blocker.
+**Stage 1 is owner-approved but remains open:** independent adversarial review, finding disposition, and final PR #9 merge-readiness verification are still required. The comparative language spike is a Stage 2 entry task, not a Stage 1 blocker.
 
 
 ## Delivery-stage documentation
