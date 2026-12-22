@@ -22,13 +22,14 @@ The actual product is maintained in `Rayenbouzaien/virgo`. This vault supports t
 
 ## Current architecture and authorization constraints
 
-The Dashboard is the canonical current status. As of 2026-12-21:
+The Dashboard is the canonical current status. As of 2026-12-22:
 
 - The owner ratified local-first Windows deployment for one operator, local CLI first, 30-day operational-log retention, 90-day report/evidence-metadata retention, minimal local reports, read-only inspection of explicitly selected private repositories, GitHub App preferred with constrained fine-grained PAT fallback, and operator-initiated export.
 - The owner confirmed incremental delivery: establish core, add one capability slice, test, validate through CI, integrate, then repeat.
 - The current architecture proposal is not fully approved. A local modular monolith is a recommendation; detailed module boundaries and contracts remain under discussion.
 - Stage 1 requires separate explicit owner approval. No implementation is authorized before that approval.
-- Auditor V1 remains read-only GitHub API repository-state inspection. No target mutation, workflow dispatch, target-code execution, local source scan, project test execution, source-code analysis, or AI-authorized privileged action.
+- VIRGO V1 is a local-first Windows GitHub repository auditor for one operator. It uses a local CLI, explicitly selected repositories, one bundled first-party GitHub adapter, deterministic checks, and local Markdown/JSON reports. Auditor V1 is read-only GitHub API repository-state inspection. No target mutation, workflow dispatch, target-code execution, local source scan, project test execution, source-code analysis, or AI-authorized privileged action.
+- The V1 Core proposal is intentionally minimal: Operation Manager, Capability Contract, Execution Policy, Evidence Manager, and Report Manager; six candidate domain objects are Operation, Capability, Evidence, Finding, AuditResult, and Report. These remain proposed until Stage 1 approval.
 - CI initially validates VIRGO's own source/tests/build; it must not dispatch target repository workflows. CI does not itself authorize CD or deployment.
 - Hosting, multi-user operation, augmentation, and deployment topology are future decisions.
 
