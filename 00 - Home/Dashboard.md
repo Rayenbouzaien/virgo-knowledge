@@ -10,7 +10,7 @@ The full product description and public-facing technical documentation belong in
 
 ## Current product state — 2026-12-21
 
-**Stage 1 — Product requirements and architecture: in progress.** The architecture is being discussed and reconciled. **Implementation is not authorized** until the complete Stage 1 baseline receives explicit owner approval.
+**Stage 1 — requirements and architecture: ready for final owner disposition, not approved.** Product/architecture documents are reconciled; ADR-006 stack decision, independent adversarial review, and explicit owner approval remain open. **Implementation is not authorized.**
 
 Verified and owner-confirmed status:
 - `Rayenbouzaien/virgo` is the product repository; `Rayenbouzaien/virgo-knowledge` is its temporary internal knowledge vault.
@@ -20,7 +20,7 @@ Verified and owner-confirmed status:
 - PR #8 (GitHub issue forms and triage guidance) was merged to product `main`; the owner confirmed that the forms render and work.
 - The five V1 policy choices and the initial deployment direction were ratified by the owner on 2026-12-21.
 - The incremental feature → tests → CI verification method was also confirmed by the owner.
-- No implementation stack, language, framework, database, process model, or CI provider has been selected.
+- ADR-006 recommends C#/.NET 10 LTS based on Windows support, DPAPI integration, typed domain contracts, and self-contained CLI packaging; the owner decision remains pending. No application implementation stack is approved until that decision is recorded.
 
 ## Ratified V1 owner decisions
 
@@ -34,7 +34,7 @@ Verified and owner-confirmed status:
 
 These decisions constrain the V1 proposal. They do not prove implementation safety, Windows feasibility, API permission sufficiency, or authorize coding.
 
-## Proposed V1 architecture direction — not fully approved
+## Owner-accepted V1 architecture direction
 
 - Local Windows application; single operator; no hosted service or inbound listener in V1.
 - Local CLI as the first interface.
@@ -47,15 +47,16 @@ These decisions constrain the V1 proposal. They do not prove implementation safe
 - Operation state in memory; reports in a per-user local application-data directory; operator-initiated export.
 - Minimal allowlisted evidence; no raw payloads by default; no automatic backup or remote telemetry.
 
-A local modular monolith is the current architectural recommendation, not yet an approved detailed component design. The V1 capability is the GitHub repository auditor; repository discovery is part of its bounded collection flow, not a separate general-purpose product platform. Candidate module boundaries and communication contracts remain under discussion.
+The owner accepted the single-process modular-monolith direction, the six-object logical domain contract, and the GitHub App preferred / constrained PAT fallback policy. Core module responsibilities and the adapter boundary are documented in C1–C3 and the integration contract. Concrete runtime behavior remains unverified.
 
 ## Architecture and evidence gates
 
-- **G7 operational feasibility remains blocked:** Windows host/runtime/credential assessment, runtime benchmarks, and required isolation/security evidence are outstanding.
-- **G8 privacy is policy-ratified, evidence-pending:** privacy review, access-control verification, retention enforcement, deletion/export tests, and backup-boundary validation remain open.
-- Exact GitHub endpoint-to-permission mapping and API conformance remain unverified.
-- Domain field/state mapping, failure/partial-result semantics, and conformance tests remain to be completed or reviewed.
-- The complete Stage 1 baseline still requires a separate explicit owner approval.
+- ADR-006 (.NET 10 LTS recommendation) awaits owner acceptance or explicit deferral to a Stage 2 feasibility spike.
+- Independent adversarial review of the reconciled baseline remains pending.
+- GitHub endpoint-to-permission documentation mapping and default rule catalogue are complete; actual App installation conformance is a Stage 3 gate.
+- Windows DPAPI/ACL/standard-user proof-of-concept is a Stage 2 entry gate after Stage 1 approval.
+- Retention, deletion/export, and privacy enforcement tests are Stage 3 release gates.
+- Explicit Stage 1 owner approval remains required.
 
 ## Incremental engineering method (after Stage 1 approval)
 
@@ -98,7 +99,7 @@ This is a sequencing proposal, not implementation authorization.
 
 ## Current next action
 
-Complete the PR #9 shift-left reconciliation: re-review every changed document, align remaining ADR/reconciliation references, verify PR #6 requirement traceability, and synchronize this vault with the product branch. Then complete the proposed Core boundaries, six candidate V1 domain objects, GitHub adapter contract, and failure/partial-result semantics. Keep proposals distinct from ratified policy. Do not begin implementation or merge the documentation PRs before separate Stage 1 approval.
+Finish Stage 1 closure: owner disposition of ADR-006, independent adversarial review, and final approval. Stage-by-stage execution plans are in [[../10 - Delivery Stages/README]]. The six-object domain contract and GitHub authentication direction are already owner-accepted. Do not start Stage 2 or merge PR #6/#9 without the required owner decision.
 
 ## Knowledge navigation
 
@@ -107,6 +108,8 @@ Complete the PR #9 shift-left reconciliation: re-review every changed document, 
 - [[PStack Engineering Protocol]]
 - [[Virgo Project Map]]
 - [[../01 - Roadmap/12-Week Roadmap|Product development roadmap]]
+- [[../10 - Delivery Stages/README|Stage-by-stage delivery plans]]
+- [[../10 - Delivery Stages/Architecture Vocabulary|Architecture vocabulary]]
 - [[../02 - GitHub Domains/Domain Map|Capability domain map]]
 - [[../03 - Repository Operations/Repository Audit|Target-project onboarding checklist]]
 - [[../04 - Automation and CI-CD/Workflow Catalogue|CI/CD workflow catalogue]]
