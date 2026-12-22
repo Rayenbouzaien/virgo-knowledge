@@ -10,7 +10,7 @@ The full product description and public-facing technical documentation belong in
 
 ## Current product state — 2026-12-22
 
-**Stage 1 — requirements and logical architecture: CLOSED.** Owner approval was recorded on 2026-12-22. The default rule catalogue is approved (Metadata: read + Contents: read; Actions: read and Administration: read opt-in only). Neither C# nor .NET is preferred. ADR-006 defers stack selection to a comparative Stage 2 spike. A separate Copilot Agent review was completed, all findings were dispositioned, and five PR inline threads were resolved. This is independent AI-agent review, not human reviewer approval. PR #9 is open, ready for review, and mergeable; no workflow runs or commit status checks exist for its current head. **Stage 2 implementation is not authorized.**
+**Stage 1 — requirements and logical architecture: CLOSED.** Owner approval was recorded on 2026-12-22. The default rule catalogue is approved (Metadata: read + Contents: read; Actions: read and Administration: read opt-in only). Neither C# nor .NET is preferred. ADR-006 defers stack selection to a comparative Stage 2 spike. A separate Copilot Agent review was completed, all findings were dispositioned, and five PR inline threads were resolved. This is independent AI-agent review, not human reviewer approval. PR #9 was squash-merged to product `main` on 2026-12-22 (merge commit `013bab6b755615e06ca1f6be22ed93d4e58915e5eafd0d8a600e3e4ff91aef9f`). No workflow runs or commit status checks existed for the reviewed head. **Stage 2 implementation is not authorized.**
 
 Verified and owner-confirmed status:
 - `Rayenbouzaien/virgo` is the product repository; `Rayenbouzaien/virgo-knowledge` is its temporary internal knowledge vault.
@@ -95,7 +95,7 @@ This sequence is authoritative for delivery planning. It does not authorize impl
 
 ## Current next action
 
-Stage 1 documentation and logical-architecture closeout is complete. PR #9 remains open for the repository merge process; do not merge without the required explicit authorization. Stage 2 begins only after separate owner authorization, starting with the comparative language/runtime feasibility spike. Do not begin application implementation before that authorization.
+Stage 1 documentation and logical-architecture closeout is complete. PR #9 is merged to product `main`; Stage 1 delivery is complete. Stage 2 begins only after separate owner authorization, starting with the comparative language/runtime feasibility spike. Do not begin application implementation before that authorization.
 
 ## Knowledge navigation
 
