@@ -2,7 +2,7 @@
 
 ## Product identity
 
-VIRGO is the engineering operations and repository-governance product being developed in `Rayenbouzaien/virgo`. It manages independent target repositories through explicit profiles, permissions, policies, and operational boundaries.
+VIRGO V1 is a local-first Windows GitHub repository auditor for one operator. It inspects explicitly selected repositories through read-only APIs and produces evidence-backed local reports.
 
 `Rayenbouzaien/virgo-knowledge` is a temporary internal development/operations vault, not a separate product. Keep global collection-wide project descriptions and roadmaps outside this vault.
 
@@ -19,7 +19,7 @@ VIRGO is the engineering operations and repository-governance product being deve
 
 ## Auditor V1 safety boundary
 
-Auditor V1 is proposed as a read-only GitHub API repository-state collector. It does not write to target repositories, dispatch workflows, trigger events, clone and execute target code, run target tests, scan a local workspace, or perform source-code analysis. AI and privileged actions are excluded.
+Auditor V1 is the product's first and only V1 capability: a read-only GitHub API repository-state collector. It does not write to target repositories, dispatch workflows, trigger events, clone and execute target code, run target tests, scan a local workspace, or perform source-code analysis. AI and privileged actions are excluded.
 
 Evidence must preserve source/provenance, timestamps, limitations, and partial results. Permission failures and unavailable data must not be misreported as missing controls. `Unknown`, `Missing`, and `Not applicable` remain distinct.
 
@@ -28,11 +28,8 @@ Evidence must preserve source/provenance, timestamps, limitations, and partial r
 | Sequence | Capability | Responsibility | Status |
 |---|---|---|---|
 | 0 | Architecture baseline | Requirements, threat model, domain model, integration contracts, ADRs, approval | In progress; owner approval pending |
-| 1 | Core foundation | Configuration, registry, operation lifecycle, authorization/policy boundary, evidence/report contracts | Proposed; detailed boundaries not yet approved |
-| 2 | Repository discovery | Discover selected repositories and collect basic repository metadata | First planned capability after core |
-| 3 | Read-only Auditor | Collect GitHub repository-state evidence and produce partial-result-safe audit output | V1 scope defined; contracts and implementation pending |
-| 4 | Deterministic rules/findings | Evaluate evidence against explicit rules and explain findings | Future slice; separate design/acceptance criteria required |
-| 5 | Evidence and reporting | Local report generation, retention, deletion, and operator-initiated export | Policy ratified; technical design/tests pending |
+| 1 | Minimal Core | Operation lifecycle, capability boundary, execution policy, evidence/report contracts | Proposed; detailed boundaries not yet approved |
+| 2 | GitHub Auditor V1 | Repository selection, GitHub API collection, deterministic checks, findings, partial-safe local reports | V1 scope defined; contracts and implementation pending |
 | 6 | Further capabilities | Additional quality/maintenance capabilities under separate contracts and approvals | Deferred |
 | 7 | Hosting/augmentation | Hosted, multi-user, augmented, or expanded deployment models | Future review only |
 
@@ -42,13 +39,15 @@ This sequence is a delivery proposal, not an authorization to implement.
 
 The current recommendation is a **local modular monolith**, not microservices or a distributed platform for V1.
 
-Candidate module groups:
+Candidate V1 module groups (not yet approved as implementation design):
 
-- **Core:** configuration, project/repository registry, operation lifecycle, authorization and policy, evidence management, reporting contracts.
-- **Capabilities:** repository discovery; read-only Auditor; later capabilities as separately bounded slices.
-- **Integrations:** reviewed first-party GitHub adapter bundled in-process.
-- **Interfaces:** local CLI first.
+- **Core:** Operation Manager, Capability Contract, Execution Policy, Evidence Manager, Report Manager.
+- **Capability:** one read-only GitHub Auditor.
+- **Integration:** one reviewed first-party GitHub adapter bundled in-process.
+- **Interface:** local CLI.
 - **Quality:** unit, contract, integration, regression tests, and CI validating VIRGO itself.
+
+Do not add a universal project-profile engine, dynamic plugin loader, workflow/event framework, distributed workers, database, or multi-provider abstraction without a demonstrated V1 requirement.
 
 The module dependency rules, domain entities/value objects, state transitions, persistence, error model, and capability/adapter contracts remain under architecture discussion. Do not treat this candidate map as an approved component design.
 
