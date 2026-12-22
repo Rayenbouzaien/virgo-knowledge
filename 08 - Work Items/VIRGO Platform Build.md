@@ -20,21 +20,18 @@ The authoritative product mission and safety invariants are in `Rayenbouzaien/vi
 
 Project profiles, code analysis, CI/CD orchestration, dependency maintenance, remediation, merge, deployment, AI, and multi-user/hosted operation are future candidates only.
 
-## Architecture questions to resolve
+## Architecture decisions and remaining Stage 1 items
 
-- GitHub App, OAuth, fine-grained PAT, or another integration model; permissions and installation boundaries.
-- Control-plane architecture and target-project execution isolation.
-- Project profile schema and evidence/finding data model.
-- Plugin/adapter interface for heterogeneous languages and build systems.
-- Policy engine, risk tiers, approval model, and audit trail.
-- Workflow triggering/observation and runner strategy.
-- Secret storage, credential rotation, and least privilege.
-- Scheduling, event processing, retries, idempotency, and rate-limit handling.
-- Reporting, notifications, and operational observability.
-- Recovery model, retention, and data deletion.
-- Implementation language, framework, database, hosting, and cost constraints.
+The following are owner-accepted or documented: local-first Windows/single operator/CLI; GitHub-only read-only V1; six-object logical domain contract; GitHub App preferred with constrained fine-grained PAT fallback; one bundled in-process adapter; manual bounded execution; and 30/90-day retention.
 
-Do not choose technologies before comparing them against requirements and operating constraints.
+Remaining Stage 1 decisions:
+- Owner disposition of ADR-006 (recommendation: C#/.NET 10 LTS) or explicit deferral to a bounded Stage 2 spike.
+- Owner confirmation of the default rule catalogue (Metadata: read + Contents: read); optional Actions/Admin rules remain disabled by default.
+- Independent adversarial review and explicit Stage 1 approval.
+
+Windows DPAPI/ACL proof-of-concept is a Stage 2 entry gate; App installation and endpoint conformance are Stage 3 gates. These are not claimed as completed tests.
+
+Detailed plans: [[../10 - Delivery Stages/Stage 1 - Requirements and Architecture]], [[../10 - Delivery Stages/Stage 2 - Minimal Core]], [[../10 - Delivery Stages/Stage 3 - GitHub Auditor V1]].
 
 ## Stage 1 repository-governance deliverable: GitHub issue workflow
 
@@ -67,17 +64,18 @@ Acceptance criteria:
 
 ## First bounded product-definition deliverable
 
-Produce a V1 PRD and architecture decision set covering the single local operator, GitHub-only read-only capability, minimal Core boundaries, six candidate domain objects, GitHub adapter contract, Windows/credential threat model, evidence/report lifecycle, API failure and partial-result semantics, and Stage 1 acceptance gates. Do not design future CI/CD, remediation, deployment, or checker-generation systems into V1.
+Approve the reconciled Stage 1 baseline, then build the Minimal Core in Stage 2 and GitHub Auditor V1 in Stage 3. Do not design future CI/CD, remediation, deployment, or checker-generation systems into V1.
 
 ## Acceptance criteria
 
 - Every requirement is testable or explicitly marked as a decision.
 - Every capability has a clear boundary and evidence model.
-- Target projects remain independent and are never assigned an assumed stack.
-- Default integration behavior is read-only.
-- Write automation is opt-in, risk-tiered, isolated, and reviewable.
-- High-impact actions require explicit human authorization.
-- No technology stack or implementation architecture is silently invented.
+- Target repositories are explicitly selected and remain read-only.
+- The local CLI cannot call GitHub directly; the adapter cannot bypass Core policy.
+- Unknown is never converted to Missing.
+- No target code, workflow, or project test is executed.
+- Stage 2 and Stage 3 have separate entry/exit criteria.
+- No stack is implemented before ADR-006 is accepted or explicitly deferred to a spike.
 - Architecture decisions identify trade-offs, failure modes, and recovery behavior.
 - Repository-governance deliverables for the VIRGO product repository are tracked separately from runtime product capabilities.
 
@@ -89,4 +87,4 @@ The PStack protocol is available, but the actual PStack playbook skill files wer
 
 ## Next action
 
-The issue forms are owner-confirmed working. Keep the security disclosure limitation documented: GitHub private vulnerability reporting is unavailable for this private repository; vulnerability details must be shared through a trusted private channel. Continue the PR #9 shift-left reconciliation against the Auditor V1 product boundary and PR #6 capability requirements. Verify all changed documents and traceability before Stage 1 review. Do not merge PR #6 or PR #9 without explicit approval, and do not begin application implementation before separate Stage 1 approval.
+The issue forms are owner-confirmed working. Keep the security disclosure limitation documented. Stage 1 is ready for final owner disposition: resolve ADR-006, complete an independent adversarial review, and record explicit approval. Do not merge PR #6 or PR #9 without explicit authorization, and do not begin application implementation before Stage 1 approval.
