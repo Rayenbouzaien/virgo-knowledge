@@ -80,7 +80,7 @@ Freeze a coherent, bounded, testable V1 design for the local-first Windows GitHu
 - [x] Product, Auditor, domain, integration, security, and ADR documents reconciled.
 - [x] Cross-document consistency report refreshed.
 - [x] Stage 1 approval-readiness report refreshed.
-- [x] ADR-006 compares .NET 10 LTS, Go 1.25, and Python 3.14; recommends .NET 10 LTS.
+- [x] ADR-006 compares .NET 10 LTS/.NET 11 STS, Go 1.27.5, and Python 3.15.3; recommends .NET 10 LTS.
 - [ ] Owner accepts/rejects ADR-006 or explicitly defers to a bounded Stage 2 spike.
 - [ ] Independent adversarial reviewer challenges requirements, C1–C3, domain invariants, permissions, and threat coverage.
 - [ ] Owner explicitly approves the complete Stage 1 baseline.
