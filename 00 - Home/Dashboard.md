@@ -119,7 +119,7 @@ Stage 1 documentation and logical-architecture closeout is complete. PR #9 remai
 
 Large-repository suitability must be evaluated against the actual GitHub API workload: pagination, rate limits, network latency, bounded concurrency, streaming/large response parsing, memory limits, cancellation, and partial-result correctness. Windows DPAPI must remain behind a platform-specific credential boundary so it does not constrain the domain/Core architecture.
 
-**Stage 1 is owner-approved but remains open:** independent adversarial review, finding disposition, and final PR #9 merge-readiness verification are still required. The comparative language spike is a Stage 2 entry task, not a Stage 1 blocker.
+**Stage 1 is closed for requirements and logical-architecture scope.** Copilot Agent review findings are dispositioned, all five inline threads are resolved, and PR #9 is mergeable. No CI workflows/status checks exist for the current head. The comparative language spike is the first Stage 2 task, but Stage 2 is not authorized.
 
 
 ## Delivery-stage documentation
