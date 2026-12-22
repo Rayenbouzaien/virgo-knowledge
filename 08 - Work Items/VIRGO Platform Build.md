@@ -102,4 +102,4 @@ This section supersedes the earlier C#/.NET 10 LTS recommendation above.
 - Large-repository performance evaluation must model GitHub API pagination, rate limits, network latency, bounded concurrency, memory, streaming, cancellation and partial results. V1 does not clone or scan repository source trees.
 - Windows DPAPI must be isolated behind a platform-specific credential-protection interface.
 
-The language spike is a Stage 2 entry activity after Stage 1 approval. It is not a reason to reopen the approved six-object domain model or other ratified product policies.
+The language spike is a Stage 2 entry activity after separate explicit Stage 2 authorization. It is not a reason to reopen the approved six-object domain model or other ratified product policies.
