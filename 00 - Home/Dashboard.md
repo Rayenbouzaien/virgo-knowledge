@@ -111,3 +111,12 @@ Finish Stage 1 closure: owner disposition of ADR-006, independent adversarial re
 - [[../04 - Automation and CI-CD/Workflow Catalogue|CI/CD workflow catalogue]]
 - [[../05 - Security/Security Baseline|Security baseline]]
 - [[../06 - Learning/Official Resources|Official resources]]
+
+
+## Technology direction correction — 2026-12-22
+
+**Supersedes the earlier ADR-006/C# recommendation recorded above:** the owner does not prefer C#. Windows remains the initial V1 platform, but future Linux/macOS portability is a design constraint. Go, Rust, C++, C#/.NET, Python, and justified alternatives may be compared; no language is selected in Stage 1. ADR-006 v0.3.0 deliberately defers selection to a comparative Stage 2 feasibility spike. Do not treat the previous .NET-specific proof-of-concept issue as current; issue #18 now specifies a multi-candidate comparison.
+
+Large-repository suitability must be evaluated against the actual GitHub API workload: pagination, rate limits, network latency, bounded concurrency, streaming/large response parsing, memory limits, cancellation, and partial-result correctness. Windows DPAPI must remain behind a platform-specific credential boundary so it does not constrain the domain/Core architecture.
+
+**Stage 1 remains open:** independent adversarial review and explicit owner approval are still required. The comparative language spike is a Stage 2 entry task, not a Stage 1 blocker.
