@@ -88,3 +88,18 @@ The PStack protocol is available, but the actual PStack playbook skill files wer
 ## Next action
 
 The issue forms are owner-confirmed working. Keep the security disclosure limitation documented. Stage 1 is ready for final owner disposition: resolve ADR-006, complete an independent adversarial review, and record explicit approval. Do not merge PR #6 or PR #9 without explicit authorization, and do not begin application implementation before Stage 1 approval.
+
+
+## Technology decision correction — owner clarification (2026-12-22)
+
+This section supersedes the earlier C#/.NET 10 LTS recommendation above.
+
+- C# is not the owner's preferred choice.
+- Windows is the initial platform; future Linux/macOS portability must remain feasible.
+- Go, Rust, C++, C#/.NET, Python, and justified alternatives may be evaluated.
+- No language is selected in Stage 1.
+- ADR-006 v0.3.0 intentionally defers the choice to a comparative Stage 2 feasibility spike, tracked by [Issue #18](https://github.com/Rayenbouzaien/virgo/issues/18).
+- Large-repository performance evaluation must model GitHub API pagination, rate limits, network latency, bounded concurrency, memory, streaming, cancellation and partial results. V1 does not clone or scan repository source trees.
+- Windows DPAPI must be isolated behind a platform-specific credential-protection interface.
+
+The language spike is a Stage 2 entry activity after Stage 1 approval. It is not a reason to reopen the approved six-object domain model or other ratified product policies.
