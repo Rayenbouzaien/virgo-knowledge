@@ -8,15 +8,15 @@ VIRGO V1 is a local-first, Windows-based, single-operator GitHub repository audi
 
 The full product description and public-facing technical documentation belong in the VIRGO product repository. This vault records only the internal decisions, task state, procedures, and evidence needed to build and operate VIRGO.
 
-## Current product state — 2026-12-21
+## Current product state — 2026-12-22
 
-**Stage 1 — requirements and architecture: owner-approved on 2026-12-22; not formally closed.** The default rule catalogue is approved (Metadata: read + Contents: read; Actions: read and Administration: read opt-in only). Neither C# nor .NET is preferred. ADR-006 defers stack selection to a comparative Stage 2 spike. Independent adversarial review, finding disposition, and final PR #9 merge-readiness verification remain open. **Stage 2 implementation is not authorized.**
+**Stage 1 — requirements and logical architecture: CLOSED.** Owner approval was recorded on 2026-12-22. The default rule catalogue is approved (Metadata: read + Contents: read; Actions: read and Administration: read opt-in only). Neither C# nor .NET is preferred. ADR-006 defers stack selection to a comparative Stage 2 spike. A separate Copilot Agent review was completed, all findings were dispositioned, and five PR inline threads were resolved. This is independent AI-agent review, not human reviewer approval. PR #9 is open, ready for review, and mergeable; no workflow runs or commit status checks exist for its current head. **Stage 2 implementation is not authorized.**
 
 Verified and owner-confirmed status:
 - `Rayenbouzaien/virgo` is the product repository; `Rayenbouzaien/virgo-knowledge` is its temporary internal knowledge vault.
 - The product repository's `main` baseline remains documentation-only; no application implementation has started. The PR #9 documentation branch is being reconciled to the ratified Auditor V1 identity and scope.
 - PR #9 (Stage 1 product requirements/architecture) remains the active architecture proposal and must be checked live before consequential work.
-- PR #6 (legacy read-only Auditor requirements) remains a separate capability specification requiring reconciliation with the platform PRD and architecture.
+- PR #6 (legacy read-only Auditor requirements) is closed as superseded by the consolidated v0.3.1 specification in PR #9.
 - PR #8 (GitHub issue forms and triage guidance) was merged to product `main`; the owner confirmed that the forms render and work.
 - The five V1 policy choices and the initial deployment direction were ratified by the owner on 2026-12-21.
 - The incremental feature → tests → CI verification method was also confirmed by the owner.
@@ -52,11 +52,11 @@ The owner accepted the single-process modular-monolith direction, the six-object
 ## Architecture and evidence gates
 
 - ADR-006 v0.3.1 deliberately defers language selection to a comparative Stage 2 feasibility spike; neither C# nor .NET is preferred.
-- Independent adversarial review of the reconciled baseline remains pending.
+- Separate Copilot Agent adversarial review is complete; all reported findings are dispositioned. This is not human reviewer approval.
 - GitHub endpoint-to-permission documentation mapping and default rule catalogue are complete; actual App installation conformance is a Stage 3 gate.
 - Windows credential-protection/ACL feasibility and comparative language/runtime prototypes are Stage 2 entry work after Stage 1 approval.
 - Retention, deletion/export, and privacy enforcement tests are Stage 3 release gates.
-- Explicit Stage 1 owner approval was recorded on 2026-12-22; this does not waive the independent review gate.
+- Explicit Stage 1 owner approval was recorded on 2026-12-22; formal documentation closeout is published in the product repository.
 
 ## Incremental engineering method (after Stage 1 approval)
 
@@ -95,7 +95,7 @@ This sequence is authoritative for delivery planning. It does not authorize impl
 
 ## Current next action
 
-Finish Stage 1 closure: obtain an independent adversarial review, disposition any blocker/major findings, then verify PR #9 merge readiness. Owner approval and default rule-catalogue approval are already recorded. Do not start Stage 2 implementation before formal closeout.
+Stage 1 documentation and logical-architecture closeout is complete. PR #9 remains open for the repository merge process; do not merge without the required explicit authorization. Stage 2 begins only after separate owner authorization, starting with the comparative language/runtime feasibility spike. Do not begin application implementation before that authorization.
 
 ## Knowledge navigation
 
@@ -130,4 +130,4 @@ Large-repository suitability must be evaluated against the actual GitHub API wor
 - [[../10 - Delivery Stages/Stage 3 - GitHub Auditor V1/00 - Stage Overview]]
 - [[../10 - Delivery Stages/Stage 4 - Hardening and Release/00 - Stage Overview]]
 
-Stage 1 remains open pending independent review, owner confirmation of the default rule catalogue, and explicit approval. Stage 2 and later documents are planning baselines only; they do not authorize implementation.
+Stage 1 documentation closeout is complete. Stage 2 and later documents are planning baselines only; they do not authorize implementation.
