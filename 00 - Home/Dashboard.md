@@ -8,19 +8,17 @@ VIRGO V1 is a local-first, Windows-based, single-operator GitHub repository audi
 
 The full product description and public-facing technical documentation belong in the VIRGO product repository. This vault records only the internal decisions, task state, procedures, and evidence needed to build and operate VIRGO.
 
-## Current product state — 2026-12-22
+## Current product state — 2026-12-23
 
-**Stage 1 — requirements and logical architecture: CLOSED.** Owner approval was recorded on 2026-12-22. The default rule catalogue is approved (Metadata: read + Contents: read; Actions: read and Administration: read opt-in only). Neither C# nor .NET is preferred. ADR-006 defers stack selection to a comparative Stage 2 spike. A separate Copilot Agent review was completed, all findings were dispositioned, and five PR inline threads were resolved. This is independent AI-agent review, not human reviewer approval. PR #9 was squash-merged to product `main` on 2026-12-22 (merge commit `013bab6b755615e06ca1f6be22ed93d4e58915e5eafd0d8a600e3e4ff91aef9f`). No workflow runs or commit status checks existed for the reviewed head. **Stage 2 implementation is not authorized.**
+**Stage 1 — Requirements and logical architecture: CLOSED.** Owner approval was recorded on 2026-12-22. PR #9 was squash-merged to product `main` on 2026-12-22 (merge commit `013bab6b755615e06ca1f6be22ed93d4e58915e5eafd0d8a600e3e4ff91aef9f`). The closeout report records the completed requirements, C1–C3 architecture, six-object domain model, security and integration contracts, ADR dispositions, AI-agent adversarial review, and findings disposition. Five inline threads were resolved. This was independent AI-agent review, not human reviewer approval. No CI workflow/status evidence existed for the reviewed head; absence of CI is not a passing result.
 
-Verified and owner-confirmed status:
-- `Rayenbouzaien/virgo` is the product repository; `Rayenbouzaien/virgo-knowledge` is its temporary internal knowledge vault.
-- The product repository's `main` baseline remains documentation-only; no application implementation has started. The PR #9 documentation branch is being reconciled to the ratified Auditor V1 identity and scope.
-- PR #9 (Stage 1 product requirements/architecture) remains the active architecture proposal and must be checked live before consequential work.
-- PR #6 (legacy read-only Auditor requirements) is closed as superseded by the consolidated v0.3.1 specification in PR #9.
-- PR #8 (GitHub issue forms and triage guidance) was merged to product `main`; the owner confirmed that the forms render and work.
-- The five V1 policy choices and the initial deployment direction were ratified by the owner on 2026-12-21.
-- The incremental feature → tests → CI verification method was also confirmed by the owner.
-- ADR-006 v0.3.1 deliberately defers language selection to a comparative Stage 2 feasibility spike. Neither C# nor .NET is preferred; Go, Rust, C++, Python, and justified alternatives receive primary consideration. C#/.NET may be included only as neutral comparators where technically justified. No language is selected in Stage 1.
+Verified current state:
+- `Rayenbouzaien/virgo` is the product/specification repository; `virgo-knowledge` is the private operational knowledge vault.
+- PR #6 was closed as superseded by PR #9; PR #8 and PR #7 were merged.
+- Stage 1 is complete for its defined documentation and logical-architecture scope. Runtime, host, GitHub App, retention, and implementation proof remain later-stage gates.
+- On 2026-12-23, the owner selected **Go** as the V1 implementation language after reviewing the Go/Rust benchmark. ADR-006 v0.4.0 records the decision and limitations.
+- Issue #18 now tracks Go-specific Windows feasibility and acceptance work. The Linux benchmark does not prove Windows/DPAPI or live GitHub behavior.
+- Full Minimal Core implementation remains unauthorized until the owner separately authorizes it.
 
 ## Ratified V1 owner decisions
 
@@ -51,7 +49,7 @@ The owner accepted the single-process modular-monolith direction, the six-object
 
 ## Architecture and evidence gates
 
-- ADR-006 v0.3.1 deliberately defers language selection to a comparative Stage 2 feasibility spike; neither C# nor .NET is preferred.
+- ADR-006 v0.4.0 records the owner-selected Go V1 direction (2026-12-23); Go-specific Windows feasibility evidence remains open.
 - Separate Copilot Agent adversarial review is complete; all reported findings are dispositioned. This is not human reviewer approval.
 - GitHub endpoint-to-permission documentation mapping and default rule catalogue are complete; actual App installation conformance is a Stage 3 gate.
 - Windows credential-protection/ACL feasibility and comparative language/runtime prototypes are Stage 2 entry work after Stage 1 approval.
@@ -72,8 +70,8 @@ This CI pipeline is for VIRGO itself. It must not dispatch workflows in target r
 
 ## Product delivery sequence
 
-1. **Stage 1 — Requirements and Architecture:** complete and approve the V1 product boundary, C1–C3, six-object domain model, GitHub adapter/permission contract, security model, ADRs, traceability, and acceptance gates.
-2. **Stage 2 — Minimal Core:** build the local CLI, six domain objects, operation lifecycle, execution policy, fake adapter contract, tests, and CI.
+1. **Stage 1 — Requirements and Architecture:** complete and approve the V1 product boundary, C1–C3, six-object domain model, GitHub adapter/permission contract, security model, ADRs, traceability, and acceptance gates. CLOSED on 2026-12-22.
+2. **Stage 2 — Minimal Core:** after separate owner authorization, build the Go local CLI, six domain objects, operation lifecycle, execution policy, fake adapter contract, tests, and CI. Go-specific Windows feasibility work is the current bounded preparation task.
 3. **Stage 3 — GitHub Auditor V1:** add GitHub authentication, read-only collection, deterministic rule evaluation, partial-safe results, Markdown/JSON reports, and retention enforcement.
 4. **Stage 4 — Future Capability Review:** consider additional capabilities only through separate requirements, threat models, ADRs, and owner approval.
 
@@ -95,7 +93,7 @@ This sequence is authoritative for delivery planning. It does not authorize impl
 
 ## Current next action
 
-Stage 1 documentation and logical-architecture closeout is complete. PR #9 is merged to product `main`; Stage 1 delivery is complete. Stage 2 begins only after separate owner authorization, starting with the comparative language/runtime feasibility spike. Do not begin application implementation before that authorization.
+Stage 1 documentation and logical-architecture closeout is complete. PR #9 is merged to product `main`. Go is selected for V1 and the bounded Go-specific Windows feasibility work is tracked in product issue #18. Do not begin the full Minimal Core implementation until the owner separately authorizes it.
 
 ## Knowledge navigation
 
@@ -113,14 +111,19 @@ Stage 1 documentation and logical-architecture closeout is complete. PR #9 is me
 - [[../06 - Learning/Official Resources|Official resources]]
 
 
-## Technology direction correction — 2026-12-22
+## Technology decision — 2026-12-23
 
-**Supersedes the earlier ADR-006/C#/.NET recommendation recorded above:** the owner does not prefer C# and does not prefer .NET. Windows remains the initial V1 platform, but future Linux/macOS portability is a design constraint. Go, Rust, C++, Python, and justified alternatives receive primary consideration; C#/.NET may be included only as neutral comparators where technically justified. No language is selected in Stage 1. ADR-006 v0.3.1 deliberately defers selection to a comparative Stage 2 feasibility spike. Do not treat the previous .NET-specific proof-of-concept issue as current; issue #18 now specifies a multi-candidate comparison.
+**Go is selected as the sole V1 application language/runtime direction.** The owner selected Go after reviewing the comparative benchmark. ADR-006 v0.4.0 in `Rayenbouzaien/virgo` records the decision, trade-offs, and benchmark limitations. Rust is not part of the V1 stack; reconsider it only for a future isolated component if profiling demonstrates a material advantage and a separate ADR is approved.
 
-Large-repository suitability must be evaluated against the actual GitHub API workload: pagination, rate limits, network latency, bounded concurrency, streaming/large response parsing, memory limits, cancellation, and partial-result correctness. Windows DPAPI must remain behind a platform-specific credential boundary so it does not constrain the domain/Core architecture.
+Benchmark interpretation:
+- Linux x86-64, one CPU core, local mock server; not a Windows or live GitHub test.
+- Rust was materially faster at local JSON decoding and used less measured memory.
+- Go and Rust were nearly equal in the 100 ms network-latency scenario.
+- Go had a shorter measured cold release build, zero third-party dependencies in the prototype, and better cancellation behavior in the tested request path.
+- Go's permissive missing-field decoding requires strict schema/domain validation.
+- Windows 11 standard-user behavior, DPAPI CurrentUser, real GitHub/TLS/rate limits, multi-core scaling, and Linux/macOS portability remain unverified.
 
-**Stage 1 is closed for requirements and logical-architecture scope.** Copilot Agent review findings are dispositioned, all five inline threads are resolved, and PR #9 is mergeable. No CI workflows/status checks exist for the current head. The comparative language spike is the first Stage 2 task, but Stage 2 is not authorized.
-
+The bounded Go-specific feasibility tasks are tracked in [product issue #18](https://github.com/Rayenbouzaien/virgo/issues/18). This language decision does not authorize the full Minimal Core implementation. Linux/macOS support is not claimed.
 
 ## Delivery-stage documentation
 
