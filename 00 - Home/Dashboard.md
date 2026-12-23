@@ -52,11 +52,11 @@ The owner accepted the single-process modular-monolith direction, the six-object
 - ADR-006 v0.4.0 records the owner-selected Go V1 direction (2026-12-23); Go-specific Windows feasibility evidence remains open.
 - Separate Copilot Agent adversarial review is complete; all reported findings are dispositioned. This is not human reviewer approval.
 - GitHub endpoint-to-permission documentation mapping and default rule catalogue are complete; actual App installation conformance is a Stage 3 gate.
-- Windows credential-protection/ACL feasibility and comparative language/runtime prototypes are Stage 2 entry work after Stage 1 approval.
+- Go-specific Windows credential-protection/ACL feasibility and runtime validation are tracked in Stage 2 issue #18; the comparative language selection is complete.
 - Retention, deletion/export, and privacy enforcement tests are Stage 3 release gates.
 - Explicit Stage 1 owner approval was recorded on 2026-12-22; formal documentation closeout is published in the product repository.
 
-## Incremental engineering method (after Stage 1 approval)
+## Incremental engineering method (after separate Stage 2 implementation authorization)
 
 1. Establish the minimal core and test conventions.
 2. Introduce a minimal CI pipeline early to validate VIRGO's own source, tests, and build.
