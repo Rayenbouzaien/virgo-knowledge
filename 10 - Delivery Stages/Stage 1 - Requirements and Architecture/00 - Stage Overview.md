@@ -1,52 +1,48 @@
 # Stage 1 — Requirements and Architecture
 
-**Status:** Documentation baseline substantially reconciled; not approved or closed.  
-**Product:** VIRGO V1 — local-first Windows GitHub repository auditor.  
-**Authority:** Product decisions belong to the owner; the product repository is authoritative for public/product specifications.
+**Status: CLOSED — 2026-12-22**
+**Product:** VIRGO V1 — local-first Windows GitHub repository auditor.
+**Authority:** Product requirements and architecture are authoritative in `Rayenbouzaien/virgo`; this file records operational status.
 
-## Objective
+## Objective and disposition
 
-Establish an implementation-ready, technology-neutral foundation. Stage 1 defines what V1 does, its boundaries, domain contracts, architecture, GitHub access, security/reliability requirements, and verification strategy. It does not implement the application.
+Stage 1 established the owner-approved, implementation-ready, technology-neutral V1 requirements and logical architecture. It did not implement the application.
 
-## Fixed decisions
+**Stage 1 is complete for its defined documentation and logical-design scope.** Owner approval was recorded on 2026-12-22. Product PR #9 was squash-merged to `main` on 2026-12-22 (merge commit `013bab6b755615e06ca1f6be22ed93d4e58915e5eafd0d8a600e3e4ff91aef9f`). The formal closeout report records the acceptance matrix, review provenance, findings disposition, and deferred evidence gates.
 
-- Windows first, one local operator, local CLI.
-- Preserve a credible future path to Linux and macOS.
-- Read-only GitHub API inspection of explicitly selected repositories.
-- GitHub App preferred; constrained fine-grained PAT fallback.
-- Six approved domain objects: Operation, Capability, Evidence, Finding, AuditResult, Report.
-- 30-day operational logs; 90-day reports/evidence metadata; no raw payload retention by default.
-- No target-code execution, source-tree scanning, repository mutation, hosted service, multi-user V1, or dynamic plugins.
-- No language selected. ADR-006 defers selection to a comparative Stage 2 spike.
+## Completed deliverables
 
-## Deliverables
+- Owner-approved V1 product boundary, goals, non-goals, and requirements.
+- C1 System Context, C2 Container, and C3 Component logical architecture; C4 deferred until source code exists.
+- Six-object domain contract: Operation, Capability, Evidence, Finding, AuditResult, Report.
+- Core/adapter dependency direction and GitHub read-only integration contract.
+- Default rule catalogue and endpoint/permission mapping.
+- Error taxonomy, unknown semantics, and partial-result behavior.
+- Security/threat model, Windows credential/host assessment, retention and privacy design.
+- ADRs, requirements traceability, decision disposition register, and Stage 2 sequence.
+- Owner policy decisions ratified.
+- Separate Copilot Agent adversarial review completed; findings dispositioned and all five PR inline threads resolved. This is AI-agent review, not human reviewer approval.
+- Closeout report published and PR #9 merged. No CI workflow/status evidence existed for the reviewed head; no CI pass is claimed.
 
-- Approved PRD and Auditor requirements.
-- C1 System Context, C2 Container, C3 Component diagrams; C4 deferred until source exists.
-- Six-object logical domain contract and Core/adapter boundaries.
-- Rule catalogue and endpoint/permission matrix.
-- Failure/partial-result semantics.
-- Windows security, credential, retention, and privacy design.
-- ADRs, requirements traceability, and independent review.
-- Stage 2 incremental build sequence.
+## Historical Stage 1 technology disposition
 
-## Current exit blockers
+At Stage 1 closeout, ADR-006 deliberately deferred language selection to Stage 2. That was correct for the 2026-12-22 closeout record. On 2026-12-23, the owner selected **Go** after reviewing the comparative benchmark. The current decision is recorded in product ADR-006 v0.4.0. This later decision does not reopen or invalidate Stage 1.
 
-1. Independent adversarial review by a reviewer other than the author.
-2. Owner confirmation of the default rule catalogue (Metadata: read + Contents: read; Actions/Admin remain opt-in).
-3. Resolve/disposition review findings.
-4. Final Stage 1 closeout report and explicit owner approval.
+## Deferred evidence gates
 
-## Deferred to later stages
-
-- Comparative language/runtime spike and Windows credential POC: Stage 2.
-- Live GitHub App endpoint conformance and retention enforcement tests: Stage 3.
-- C4 code-level diagram: after implementation structure exists.
+These were intentionally outside Stage 1 acceptance and remain later-stage work:
+- Go Windows 11 x64 standard-user runtime and packaging validation.
+- DPAPI CurrentUser and filesystem ACL validation behind platform interfaces.
+- GitHub App permission/token conformance and real API behavior.
+- Retention/deletion/export enforcement.
+- Runtime, contract, integration, negative-permission, pagination, rate-limit, cancellation, and partial-result tests.
+- Distribution signing, SBOM, release provenance, and future Linux/macOS portability evidence.
 
 ## Authoritative tracking
 
-- Product PR: https://github.com/Rayenbouzaien/virgo/pull/9
-- Stage 1 acceptance issue: https://github.com/Rayenbouzaien/virgo/issues/17
-- Technology feasibility spike: https://github.com/Rayenbouzaien/virgo/issues/18
+- [Product repository](https://github.com/Rayenbouzaien/virgo)
+- [Stage 1 closeout report](https://github.com/Rayenbouzaien/virgo/blob/main/docs/architecture/reconciliation/07-stage-1-closeout-report.md)
+- [Merged Stage 1 PR #9](https://github.com/Rayenbouzaien/virgo/pull/9)
+- [Go feasibility issue #18](https://github.com/Rayenbouzaien/virgo/issues/18)
 
-No Stage 2 implementation begins before explicit Stage 1 approval.
+**Exit result:** Stage 1 CLOSED. Stage 2 implementation is not authorized by Stage 1 closeout. The owner-selected Go direction and bounded Go feasibility work are recorded separately; full Minimal Core implementation requires separate explicit owner authorization.
